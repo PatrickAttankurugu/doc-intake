@@ -3,7 +3,10 @@ import { master, processed } from "@/lib/data";
 import { extractDocument } from "@/lib/gemini";
 import { processSingle } from "@/lib/pipeline";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
+
+const ATTEMPT_TIMEOUT_MS = 35_000; // one slow model must not eat the whole budget
+const BUDGET_MS = 95_000; // stop starting new attempts after this
 
 const MAX_BYTES = 4 * 1024 * 1024; // stays under the platform request body limit
 // Tried in order; on a busy or quota-exhausted model the next one is used.
@@ -50,14 +53,18 @@ export async function POST(request: Request) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   const documentId = `upload-${randomUUID().slice(0, 8)}`;
   let lastError = "";
+  const started = Date.now();
   for (const model of MODELS) {
+    if (Date.now() - started > BUDGET_MS - ATTEMPT_TIMEOUT_MS) break;
     try {
-      const record = await extractDocument({ documentId, bytes, mimeType: file.type, model, apiKey });
+      const record = await extractDocument({
+        documentId, bytes, mimeType: file.type, model, apiKey, signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+      });
       // Checked against the demo supplier master and inbox, so a re-upload of a sample is caught as a duplicate.
       const result = processSingle(record, master, processed);
       return Response.json({ result });
     } catch (e) {
-      lastError = (e as Error).message;
+      lastError = (e as Error).name === "TimeoutError" ? "timeout 503" : (e as Error).message;
       console.error(`[extract] ${documentId} ${model}: ${lastError.slice(0, 300)}`);
       if (!/\b(429|500|503)\b/.test(lastError)) break; // not a capacity problem: another model will not help
     }

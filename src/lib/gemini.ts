@@ -21,6 +21,7 @@ export async function extractDocument(opts: {
   mimeType: string;
   model?: string;
   apiKey: string;
+  signal?: AbortSignal;
 }): Promise<ExtractionRecord> {
   const model = opts.model ?? DEFAULT_MODEL;
   const started = Date.now();
@@ -28,6 +29,7 @@ export async function extractDocument(opts: {
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
+      signal: opts.signal,
       headers: { "content-type": "application/json", "x-goog-api-key": opts.apiKey },
       body: JSON.stringify({
         contents: [
