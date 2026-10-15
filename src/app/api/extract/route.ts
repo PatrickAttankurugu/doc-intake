@@ -5,8 +5,10 @@ import { processSingle } from "@/lib/pipeline";
 
 export const maxDuration = 120;
 
-const ATTEMPT_TIMEOUT_MS = 35_000; // one slow model must not eat the whole budget
-const BUDGET_MS = 95_000; // stop starting new attempts after this
+// One shared time budget across model fallbacks, inside the function limit.
+const BUDGET_MS = 110_000;
+const MAX_ATTEMPT_MS = 55_000;
+const MIN_ATTEMPT_MS = 15_000; // not worth starting a model with less time than this
 
 const MAX_BYTES = 4 * 1024 * 1024; // stays under the platform request body limit
 // Tried in order; on a busy or quota-exhausted model the next one is used.
@@ -55,10 +57,11 @@ export async function POST(request: Request) {
   let lastError = "";
   const started = Date.now();
   for (const model of MODELS) {
-    if (Date.now() - started > BUDGET_MS - ATTEMPT_TIMEOUT_MS) break;
+    const remaining = BUDGET_MS - (Date.now() - started);
+    if (remaining < MIN_ATTEMPT_MS) break;
     try {
       const record = await extractDocument({
-        documentId, bytes, mimeType: file.type, model, apiKey, signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS),
+        documentId, bytes, mimeType: file.type, model, apiKey, signal: AbortSignal.timeout(Math.min(MAX_ATTEMPT_MS, remaining)),
       });
       // Checked against the demo supplier master and inbox, so a re-upload of a sample is caught as a duplicate.
       const result = processSingle(record, master, processed);
