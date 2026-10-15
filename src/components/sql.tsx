@@ -27,7 +27,18 @@ export function Sql({ code }: { code: string }) {
 
 type Cell = string | number | boolean | null;
 
-export function ResultTable({ columns, rows, caption }: { columns: string[]; rows: Cell[][]; caption?: string }) {
+export function ResultTable({
+  columns,
+  rows,
+  caption,
+  tone,
+}: {
+  columns: string[];
+  rows: Cell[][];
+  caption?: string;
+  // Optional per-cell class, used to colour the answer column of a business query.
+  tone?: (column: string, value: Cell) => string;
+}) {
   const numeric = columns.map((_, c) => rows.length > 0 && rows.every((r) => r[c] === null || typeof r[c] === "number" || /^-?\d+(\.\d+)?$/.test(String(r[c]))));
   return (
     <div className="overflow-x-auto rounded-md border border-line bg-card">
@@ -43,7 +54,7 @@ export function ResultTable({ columns, rows, caption }: { columns: string[]; row
           {rows.map((r, i) => (
             <tr key={i}>
               {r.map((v, j) => (
-                <td key={j} className={`px-3 py-1.5 align-top ${numeric[j] ? "text-right whitespace-nowrap" : ""} ${v === null ? "text-faint" : ""} ${String(v).length > 60 ? "min-w-[280px]" : "whitespace-nowrap"}`}>
+                <td key={j} className={`px-3 py-1.5 align-top ${numeric[j] ? "text-right whitespace-nowrap" : ""} ${v === null ? "text-faint" : ""} ${String(v).length > 60 ? "min-w-[280px]" : "whitespace-nowrap"} ${tone?.(columns[j], v) ?? ""}`}>
                   {v === null ? "null" : String(v)}
                 </td>
               ))}

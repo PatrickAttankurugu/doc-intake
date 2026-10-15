@@ -66,10 +66,8 @@ export default function ArchitecturePage() {
       <section className="max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight">Architecture</h1>
         <p className="mt-2 text-muted leading-relaxed">
-          The core idea is a clean split between what the language model is good at (reading messy, multilingual,
-          badly photographed documents) and what it should never be trusted with (deciding whether money moves). Every
-          number on this site was produced by the code described here. Extraction ran on <span className="font-mono text-xs">{PRIMARY_MODEL}</span> with
-          prompt <span className="font-mono text-xs">{PROMPT_VERSION}</span>.
+          The model reads messy documents. It never decides whether money moves. Extraction ran on{" "}
+          <span className="font-mono text-xs">{PRIMARY_MODEL}</span>, prompt <span className="font-mono text-xs">{PROMPT_VERSION}</span>.
         </p>
       </section>
 

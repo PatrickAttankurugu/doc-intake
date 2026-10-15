@@ -8,20 +8,25 @@ const START_HERE = [
     id: "inv-007",
     route: "hold" as const,
     title: "A supplier \"changed banks\"",
-    body: "Valid IBAN, real supplier, correct amounts. It is held because that account has never been on file. Clear it by recording a verified call-back and watch the supplier history gain a new version.",
+    body: "Valid IBAN, real supplier, but that account was never on file. Payment is held.",
   },
   {
     id: "inv-006",
     route: "hold" as const,
     title: "The same invoice, twice",
-    body: "A phone photo of a payment reminder for an invoice already in the system. Both look legitimate; paying both pays twice.",
+    body: "A reminder for an invoice already in the system. Paying both pays twice.",
   },
   {
     id: "inv-005",
     route: "review" as const,
     title: "The supplier's arithmetic is wrong",
-    body: "The lines sum to 1'240 but the invoice charges VAT on 1'420. The model reported what was printed instead of fixing it, so the rule caught it.",
+    body: "Lines sum to 1'240, VAT is charged on 1'420. The model read it faithfully; a rule caught it.",
   },
+];
+
+const DATA_SIDE = [
+  { href: "/data-model", title: "Data model", body: "System boundary, star schema, SCD2 supplier history, lineage." },
+  { href: "/warehouse", title: "Warehouse", body: "Versioned SQL in DuckDB, data tests that gate the build, auditor queries." },
 ];
 
 export default function InboxPage() {
@@ -35,11 +40,8 @@ export default function InboxPage() {
           Messy supplier documents in. Checked, auditable ledger rows out.
         </h1>
         <p className="mt-4 text-muted leading-relaxed">
-          Twelve documents from the accounts-payable inbox of a fictional Lausanne company: clean PDFs, skewed scans,
-          phone photos and a crumpled receipt, in German and French, in CHF and EUR. An LLM reads each one into a fixed
-          schema. Deterministic rules then check what it read: the arithmetic, Swiss VAT rates, IBAN and QR-reference
-          check digits, duplicate payments, and whether the bank account matches the supplier&apos;s history. Each document is then
-          routed. Nothing is paid on the model&apos;s word alone.
+          Twelve synthetic Swiss supplier documents (scans, photos, German and French). An LLM reads them; deterministic
+          rules decide. Nothing is paid on the model&apos;s word alone.
         </p>
       </section>
 
@@ -50,14 +52,13 @@ export default function InboxPage() {
         <Stat
           label="Routed to the right queue"
           value={`${Math.round(primaryEval.routeAccuracy * inbox.length)} / ${inbox.length}`}
-          note={`${Math.round(primaryEval.flagRecall * flagsPlanted)}/${flagsPlanted} planted problems caught · ${pct(primaryEval.fieldAccuracy)} of fields read correctly. See how this is measured.`}
+          note={`${Math.round(primaryEval.flagRecall * flagsPlanted)}/${flagsPlanted} planted problems caught · ${pct(primaryEval.fieldAccuracy)} of fields correct`}
           href="/accuracy"
         />
       </section>
 
       <section>
-        <h2 className="text-base font-semibold tracking-tight mb-1">Start here: three documents, two minutes</h2>
-        <p className="text-sm text-muted mb-3">Each shows a different control. Open one, then try resolving it in the review panel.</p>
+        <h2 className="text-base font-semibold tracking-tight mb-3">Start here: three documents, two minutes</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {START_HERE.map((s) => (
             <Link key={s.id} href={`/documents/${s.id}`} className="group rounded-lg border border-line bg-card p-4 hover:border-faint transition-colors">
@@ -71,10 +72,18 @@ export default function InboxPage() {
             </Link>
           ))}
         </div>
-        <p className="text-sm text-muted mt-3">
-          For the data side, see the <Link href="/data-model" className="text-accent underline">data model</Link> and the{" "}
-          <Link href="/warehouse" className="text-accent underline">warehouse SQL with its results</Link>.
-        </p>
+      </section>
+
+      <section>
+        <h2 className="text-base font-semibold tracking-tight mb-3">The data architecture</h2>
+        <div className="grid gap-3 md:grid-cols-2">
+          {DATA_SIDE.map((d) => (
+            <Link key={d.href} href={d.href} className="group rounded-lg border border-line bg-card p-4 hover:border-faint transition-colors">
+              <div className="font-medium">{d.title} <span className="text-accent">→</span></div>
+              <p className="text-sm text-muted mt-1">{d.body}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section>
@@ -84,7 +93,7 @@ export default function InboxPage() {
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
           <h2 className="text-base font-semibold tracking-tight">Inbox, in order of arrival</h2>
-          <span className="text-xs text-muted">Extraction by {PRIMARY_MODEL}. Open any document to see every field, check and audit record.</span>
+          <span className="text-xs text-muted">Extraction by {PRIMARY_MODEL}</span>
         </div>
         <Card className="overflow-hidden">
           <ul className="divide-y divide-line">

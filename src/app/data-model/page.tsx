@@ -45,22 +45,20 @@ export default function DataModelPage() {
       <section className="max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight">Data model</h1>
         <p className="mt-2 text-muted leading-relaxed">
-          Two stores with different jobs. The operational store records what happened, append-only, so any decision can
-          be explained later. The warehouse reshapes that history for questions: a star schema at line grain, with
-          supplier history kept as a type 2 dimension. Every table below exists and was built; see the{" "}
-          <Link href="/warehouse" className="text-accent underline">warehouse</Link> for the SQL and the rows.
+          An append-only operational store records what happened. A star schema reshapes it for questions. Every table
+          below was built; the <Link href="/warehouse" className="text-accent underline">warehouse</Link> shows the SQL and rows.
         </p>
       </section>
 
       <section>
-        <SectionTitle sub="Where data lives and moves. Everything that touches document content stays inside one region, which keeps the Swiss data protection story simple.">
+        <SectionTitle sub="Document content stays inside one Swiss or EU region.">
           System
         </SectionTitle>
         <SystemDiagram />
       </section>
 
       <section>
-        <SectionTitle sub="Three fact tables at different grains share two conformed dimensions. Supplier keys are resolved to the version valid on the document date.">
+        <SectionTitle sub="Three fact tables, two conformed dimensions.">
           Warehouse star schema
         </SectionTitle>
         <Card className="p-3 sm:p-4">
@@ -69,21 +67,21 @@ export default function DataModelPage() {
         <div className="grid gap-3 mt-3 md:grid-cols-3 text-sm">
           <Card className="p-3">
             <div className="font-medium">Why line grain</div>
-            <p className="text-muted mt-1 leading-relaxed">VAT is set per line and mixed-rate invoices are normal. Lines roll up to documents; documents can never be split back into lines.</p>
+            <p className="text-muted mt-1 leading-relaxed">VAT is set per line. Lines roll up; totals never split down.</p>
           </Card>
           <Card className="p-3">
             <div className="font-medium">Why a type 2 supplier</div>
-            <p className="text-muted mt-1 leading-relaxed">Bank details change. Keeping every version answers &ldquo;which account was on file when we paid?&rdquo; and caught inv-012.</p>
+            <p className="text-muted mt-1 leading-relaxed">Answers &ldquo;which account was on file when we paid?&rdquo;</p>
           </Card>
           <Card className="p-3">
             <div className="font-medium">Why keep check results</div>
-            <p className="text-muted mt-1 leading-relaxed">Rule outcomes are data: failure rates by supplier or channel show where extraction or suppliers need attention.</p>
+            <p className="text-muted mt-1 leading-relaxed">Failure rates by supplier or channel show where to look.</p>
           </Card>
         </div>
       </section>
 
       <section>
-        <SectionTitle sub={`Each model in build order, with the tables it reads. ${testsPassed} of ${warehouse.tests.length} data tests pass on the result.`}>
+        <SectionTitle sub={`Build order. ${testsPassed} of ${warehouse.tests.length} data tests pass.`}>
           Lineage
         </SectionTitle>
         <Card className="p-3 sm:p-4">
@@ -92,27 +90,33 @@ export default function DataModelPage() {
       </section>
 
       <section>
-        <SectionTitle sub="Append-only tables written by the pipeline and by reviewers. Exported as the raw layer for the warehouse.">
-          Operational tables
-        </SectionTitle>
+        <SectionTitle sub="Append-only. Open a table for its keys and purpose.">Operational tables</SectionTitle>
         <Card>
           <ul className="divide-y divide-line">
             {OPERATIONAL.map((t) => (
-              <li key={t.name} className="px-4 py-3 grid gap-1 md:grid-cols-[200px_1fr] md:gap-6 text-sm">
-                <div className="font-mono text-xs font-semibold pt-0.5">{t.name}</div>
-                <div>
-                  <div><span className="text-muted">Grain:</span> {t.grain} <span className="text-faint">· {t.keys}</span></div>
-                  <p className="text-muted mt-0.5 leading-relaxed">{t.note}</p>
-                </div>
+              <li key={t.name} className="px-4 py-3 text-sm">
+                <details>
+                  <summary className="cursor-pointer list-none grid gap-1 md:grid-cols-[200px_1fr] md:gap-6">
+                    <span className="font-mono text-xs font-semibold pt-0.5">{t.name}</span>
+                    <span><span className="text-muted">Grain:</span> {t.grain}</span>
+                  </summary>
+                  <div className="md:pl-[224px] mt-1">
+                    <div className="text-faint text-xs">{t.keys}</div>
+                    <p className="text-muted mt-0.5 leading-relaxed">{t.note}</p>
+                  </div>
+                </details>
               </li>
             ))}
           </ul>
         </Card>
       </section>
 
-      <section>
-        <SectionTitle sub="Generated from the warehouse build: every column and its type.">Warehouse catalogue</SectionTitle>
-        <div className="grid gap-3 md:grid-cols-2">
+      <details className="group">
+        <summary className="cursor-pointer list-none">
+          <span className="text-base font-semibold tracking-tight">Warehouse catalogue</span>{" "}
+          <span className="text-sm text-accent">(show every column and type)</span>
+        </summary>
+        <div className="grid gap-3 md:grid-cols-2 mt-3">
           {tables.map((m) => (
             <Card key={m.name} className="p-4">
               <div className="flex flex-wrap items-baseline gap-2">
@@ -130,7 +134,7 @@ export default function DataModelPage() {
             </Card>
           ))}
         </div>
-      </section>
+      </details>
     </div>
   );
 }
