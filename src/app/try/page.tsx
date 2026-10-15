@@ -21,8 +21,7 @@ export default function TryPage() {
           first arrived.
         </p>
         <p className="mt-3 text-xs text-muted">
-          Files are sent to the Anthropic API for extraction and are not stored by this site. Use sample or anonymised
-          documents.
+          Files are sent to the Anthropic API for extraction and are not stored by this site.
         </p>
       </section>
       <TryClient samples={SAMPLES} />

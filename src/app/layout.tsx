@@ -41,11 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-10">{children}</main>
-        <footer className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 text-xs text-muted">
-            Built by Patrick Attankurugu. Every company, VAT number, IBAN and document in the inbox is synthetic.
-          </div>
-        </footer>
       </body>
     </html>
   );
