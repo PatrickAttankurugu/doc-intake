@@ -238,17 +238,17 @@ export function runChecks(ctx: CheckContext): { checks: CheckResult[]; supplier:
   if (x.document_type === "credit_note") {
     const orig = x.related_document ? sameSupplier.find((s) => s.invoice_number && compact(s.invoice_number) === compact(x.related_document!)) : null;
     checks.push(orig
-      ? pass("duplicate", "Not a duplicate", `Credit note linked to ${x.related_document} (${orig.id}); it will reduce that payable.`)
-      : note("duplicate", "Not a duplicate", `Credit note refers to ${x.related_document ?? "no invoice"}, which is not in the system yet.`));
+      ? pass("duplicate", "Duplicate check", `Credit note linked to ${x.related_document} (${orig.id}); it will reduce that payable.`)
+      : note("duplicate", "Duplicate check", `Credit note refers to ${x.related_document ?? "no invoice"}, which is not in the system yet.`));
   } else if (byNumber) {
-    checks.push(fail("duplicate", "Not a duplicate",
+    checks.push(fail("duplicate", "Duplicate check",
       `${x.document_type === "payment_reminder" ? "Reminder for" : "Same number as"} invoice ${x.invoice_number}, already received as ${byNumber.id}. Paying this would pay twice.`, "hold"));
   } else if (byAmount) {
-    checks.push(fail("duplicate", "Not a duplicate", `Same supplier and amount as ${byAmount.id} within 14 days. Possible duplicate.`, "hold"));
+    checks.push(fail("duplicate", "Duplicate check", `Same supplier and amount as ${byAmount.id} within 14 days. Possible duplicate.`, "hold"));
   } else if (x.document_type === "payment_reminder") {
-    checks.push(fail("duplicate", "Not a duplicate", `Reminder for invoice ${x.invoice_number}, which never reached the system. Find the original first.`));
+    checks.push(fail("duplicate", "Duplicate check", `Reminder for invoice ${x.invoice_number}, which never reached the system. Find the original first.`));
   } else {
-    checks.push(pass("duplicate", "Not a duplicate", `No earlier document from this supplier with the same number or amount.`, "hold"));
+    checks.push(pass("duplicate", "Duplicate check", `No earlier document from this supplier with the same number or amount.`, "hold"));
   }
 
   // 13. Accounting notes (never block)
