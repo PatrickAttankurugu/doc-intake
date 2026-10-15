@@ -1,0 +1,73 @@
+{
+  "document_id": "inv-010",
+  "source_sha256": "7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1",
+  "source_bytes": 28010,
+  "mime_type": "image/jpeg",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:23:30.433Z",
+  "latency_ms": 9077,
+  "input_tokens": 1540,
+  "output_tokens": 338,
+  "raw_response": "{\"document_type\":\"receipt\",\"language\":\"fr\",\"supplier_name\":\"KIOSK DE LA GARE\",\"supplier_address\":\"Place de la Gare 1\\n1003 Lausanne\",\"supplier_vat_id\":\"CHE-721.590.108\",\"buyer_name\":null,\"invoice_number\":\"004417\",\"invoice_date\":\"2026-10-06\",\"due_date\":null,\"currency\":\"CHF\",\"prices_include_vat\":true,\"reverse_charge\":false,\"lines\":[{\"description\":\"Café crème\",\"quantity\":2.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":8.4},{\"description\":\"Croissant\",\"quantity\":2.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":4.6},{\"description\":\"Eau minérale 50 cl\",\"quantity\":1.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":2.9}],\"vat_summary\":[{\"rate\":2.6,\"base\":null,\"vat_amount\":0.4}],\"subtotal_net\":null,\"total_vat\":0.4,\"total_gross\":15.9,\"iban\":null,\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":0.99,\"invoice_number\":0.98,\"invoice_date\":0.99,\"total_gross\":0.99,\"iban\":1.0,\"lines\":0.98},\"uncertain\":[]}",
+  "parsed": {
+    "document_type": "receipt",
+    "language": "fr",
+    "supplier_name": "KIOSK DE LA GARE",
+    "supplier_address": "Place de la Gare 1\n1003 Lausanne",
+    "supplier_vat_id": "CHE-721.590.108",
+    "buyer_name": null,
+    "invoice_number": "004417",
+    "invoice_date": "2026-10-06",
+    "due_date": null,
+    "currency": "CHF",
+    "prices_include_vat": true,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Café crème",
+        "quantity": 2,
+        "unit_price": null,
+        "vat_rate": null,
+        "line_amount": 8.4
+      },
+      {
+        "description": "Croissant",
+        "quantity": 2,
+        "unit_price": null,
+        "vat_rate": null,
+        "line_amount": 4.6
+      },
+      {
+        "description": "Eau minérale 50 cl",
+        "quantity": 1,
+        "unit_price": null,
+        "vat_rate": null,
+        "line_amount": 2.9
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 2.6,
+        "base": null,
+        "vat_amount": 0.4
+      }
+    ],
+    "subtotal_net": null,
+    "total_vat": 0.4,
+    "total_gross": 15.9,
+    "iban": null,
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.99,
+      "total_gross": 0.99,
+      "iban": 1,
+      "lines": 0.98
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

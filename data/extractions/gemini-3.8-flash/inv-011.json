@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-011",
+  "source_sha256": "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+  "source_bytes": 99452,
+  "mime_type": "image/jpeg",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:24:14.378Z",
+  "latency_ms": 12020,
+  "input_tokens": 1522,
+  "output_tokens": 380,
+  "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Transports Rhône SA\",\"supplier_address\":\"Rue du Simplon 19 · 1920 Martigny\",\"supplier_vat_id\":\"CHE-617.603.138 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"TR-2026-2291\",\"invoice_date\":\"2026-10-07\",\"due_date\":\"2026-11-06\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Transport mobilier Lausanne - Genève\",\"quantity\":1.0,\"unit_price\":780.0,\"vat_rate\":8.1,\"line_amount\":780.0},{\"description\":\"Manutention (2 personnes, 3 h)\",\"quantity\":6.0,\"unit_price\":65.0,\"vat_rate\":8.1,\"line_amount\":390.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":1170.0,\"vat_amount\":94.77}],\"subtotal_net\":1170.0,\"total_vat\":94.77,\"total_gross\":1264.77,\"iban\":\"CH1608440959289078666\",\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Transports Rhône SA",
+    "supplier_address": "Rue du Simplon 19 · 1920 Martigny",
+    "supplier_vat_id": "CHE-617.603.138 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "TR-2026-2291",
+    "invoice_date": "2026-10-07",
+    "due_date": "2026-11-06",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Transport mobilier Lausanne - Genève",
+        "quantity": 1,
+        "unit_price": 780,
+        "vat_rate": 8.1,
+        "line_amount": 780
+      },
+      {
+        "description": "Manutention (2 personnes, 3 h)",
+        "quantity": 6,
+        "unit_price": 65,
+        "vat_rate": 8.1,
+        "line_amount": 390
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1170,
+        "vat_amount": 94.77
+      }
+    ],
+    "subtotal_net": 1170,
+    "total_vat": 94.77,
+    "total_gross": 1264.77,
+    "iban": "CH1608440959289078666",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

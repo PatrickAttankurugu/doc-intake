@@ -1,0 +1,92 @@
+{
+  "document_id": "inv-002",
+  "source_sha256": "e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede",
+  "source_bytes": 106008,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:17:27.530Z",
+  "latency_ms": 12195,
+  "input_tokens": 688,
+  "output_tokens": 801,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Boulangerie du Flon Sàrl\",\n  \"supplier_address\": \"Rue de Genève 41 - 1003 Lausanne\",\n  \"supplier_vat_id\": \"CHE-948.219.932\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"F-26-1187\",\n  \"invoice_date\": \"2026-09-08\",\n  \"due_date\": \"2026-10-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Plateaux de mini-sandwiches (40 pièces)\",\n      \"quantity\": 3.0,\n      \"unit_price\": 64.0,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 192.0\n    },\n    {\n      \"description\": \"Viennoiseries assorties\",\n      \"quantity\": 60.0,\n      \"unit_price\": 2.2,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 132.0\n    },\n    {\n      \"description\": \"Jus de fruits frais 1 L\",\n      \"quantity\": 12.0,\n      \"unit_price\": 4.5,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 54.0\n    },\n    {\n      \"description\": \"Service traiteur et mise en place (heures)\",\n      \"quantity\": 2.0,\n      \"unit_price\": 55.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 110.0\n    },\n    {\n      \"description\": \"Livraison\",\n      \"quantity\": 1.0,\n      \"unit_price\": 25.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 25.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 135.0,\n      \"vat_amount\": 10.94\n    },\n    {\n      \"rate\": 2.6,\n      \"base\": 378.0,\n      \"vat_amount\": 9.83\n    }\n  ],\n  \"subtotal_net\": 513.0,\n  \"total_vat\": 20.77,\n  \"total_gross\": 533.77,\n  \"iban\": \"CH8909000609139099603\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Boulangerie du Flon Sàrl",
+    "supplier_address": "Rue de Genève 41 - 1003 Lausanne",
+    "supplier_vat_id": "CHE-948.219.932",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "F-26-1187",
+    "invoice_date": "2026-09-08",
+    "due_date": "2026-10-08",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Plateaux de mini-sandwiches (40 pièces)",
+        "quantity": 3,
+        "unit_price": 64,
+        "vat_rate": 2.6,
+        "line_amount": 192
+      },
+      {
+        "description": "Viennoiseries assorties",
+        "quantity": 60,
+        "unit_price": 2.2,
+        "vat_rate": 2.6,
+        "line_amount": 132
+      },
+      {
+        "description": "Jus de fruits frais 1 L",
+        "quantity": 12,
+        "unit_price": 4.5,
+        "vat_rate": 2.6,
+        "line_amount": 54
+      },
+      {
+        "description": "Service traiteur et mise en place (heures)",
+        "quantity": 2,
+        "unit_price": 55,
+        "vat_rate": 8.1,
+        "line_amount": 110
+      },
+      {
+        "description": "Livraison",
+        "quantity": 1,
+        "unit_price": 25,
+        "vat_rate": 8.1,
+        "line_amount": 25
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 135,
+        "vat_amount": 10.94
+      },
+      {
+        "rate": 2.6,
+        "base": 378,
+        "vat_amount": 9.83
+      }
+    ],
+    "subtotal_net": 513,
+    "total_vat": 20.77,
+    "total_gross": 533.77,
+    "iban": "CH8909000609139099603",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

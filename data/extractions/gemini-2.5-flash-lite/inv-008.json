@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-008",
+  "source_sha256": "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+  "source_bytes": 85196,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash-lite",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:17:04.785Z",
+  "latency_ms": 2647,
+  "input_tokens": 688,
+  "output_tokens": 579,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Softwarehaus Nord GmbH\",\n  \"supplier_address\": \"Großer Burstah 31 · 20457 Hamburg · Deutschland\",\n  \"supplier_vat_id\": \"DE842684656\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-1093\",\n  \"invoice_date\": \"2026-10-01\",\n  \"due_date\": \"2026-10-15\",\n  \"currency\": \"EUR\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": true,\n  \"lines\": [\n    {\n      \"description\": \"Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027\",\n      \"quantity\": 10.0,\n      \"unit_price\": 240.0,\n      \"vat_rate\": 0.0,\n      \"line_amount\": 2400.0\n    },\n    {\n      \"description\": \"Onboarding-Workshop (remote, 1 Tag)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 600.0,\n      \"vat_rate\": 0.0,\n      \"line_amount\": 600.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 0.0,\n      \"base\": 3000.0,\n      \"vat_amount\": 0.0\n    }\n  ],\n  \"subtotal_net\": 3000.0,\n  \"total_vat\": 0.0,\n  \"total_gross\": 3000.0,\n  \"iban\": \"DE68321223307924402685\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "de",
+    "supplier_name": "Softwarehaus Nord GmbH",
+    "supplier_address": "Großer Burstah 31 · 20457 Hamburg · Deutschland",
+    "supplier_vat_id": "DE842684656",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-1093",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-10-15",
+    "currency": "EUR",
+    "prices_include_vat": false,
+    "reverse_charge": true,
+    "lines": [
+      {
+        "description": "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+        "quantity": 10,
+        "unit_price": 240,
+        "vat_rate": 0,
+        "line_amount": 2400
+      },
+      {
+        "description": "Onboarding-Workshop (remote, 1 Tag)",
+        "quantity": 1,
+        "unit_price": 600,
+        "vat_rate": 0,
+        "line_amount": 600
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 0,
+        "base": 3000,
+        "vat_amount": 0
+      }
+    ],
+    "subtotal_net": 3000,
+    "total_vat": 0,
+    "total_gross": 3000,
+    "iban": "DE68321223307924402685",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

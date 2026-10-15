@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-012",
+  "source_sha256": "15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746",
+  "source_bytes": 59937,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash-lite",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:11:00.923Z",
+  "latency_ms": 3202,
+  "input_tokens": 646,
+  "output_tokens": 563,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Papeterie Rive SA\",\n  \"supplier_address\": \"Rue du Rhône 88 · 1204 Genève\",\n  \"supplier_vat_id\": \"CHE-710.497.462 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026/601\",\n  \"invoice_date\": \"2026-10-09\",\n  \"due_date\": \"2026-11-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Enveloppes C5, boîte de 500\",\n      \"quantity\": 10.0,\n      \"unit_price\": 12.00,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 120.00\n    },\n    {\n      \"description\": \"Stylos à bille bleus\",\n      \"quantity\": 50.0,\n      \"unit_price\": 1.80,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 90.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 210.00,\n      \"vat_amount\": 17.01\n    }\n  ],\n  \"subtotal_net\": 210.00,\n  \"total_vat\": 17.01,\n  \"total_gross\": 227.01,\n  \"iban\": \"CH3900483928159013962\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Papeterie Rive SA",
+    "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+    "supplier_vat_id": "CHE-710.497.462 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026/601",
+    "invoice_date": "2026-10-09",
+    "due_date": "2026-11-08",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Enveloppes C5, boîte de 500",
+        "quantity": 10,
+        "unit_price": 12,
+        "vat_rate": 8.1,
+        "net_amount": 120
+      },
+      {
+        "description": "Stylos à bille bleus",
+        "quantity": 50,
+        "unit_price": 1.8,
+        "vat_rate": 8.1,
+        "net_amount": 90
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 210,
+        "vat_amount": 17.01
+      }
+    ],
+    "subtotal_net": 210,
+    "total_vat": 17.01,
+    "total_gross": 227.01,
+    "iban": "CH3900483928159013962",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

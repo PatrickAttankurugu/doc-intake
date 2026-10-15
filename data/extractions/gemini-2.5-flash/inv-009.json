@@ -1,0 +1,59 @@
+{
+  "document_id": "inv-009",
+  "source_sha256": "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+  "source_bytes": 65489,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:12:45.744Z",
+  "latency_ms": 8928,
+  "input_tokens": 646,
+  "output_tokens": 375,
+  "raw_response": "{\"document_type\": \"credit_note\", \"language\": \"de\", \"supplier_name\": \"Elektro Brunner GmbH\", \"supplier_address\": \"Hardstrasse 210 8005 Zürich\", \"supplier_vat_id\": \"CHE-625.276.018\", \"buyer_name\": \"Atelier Lémanique Sàrl\", \"invoice_number\": \"GS-26-0044\", \"invoice_date\": \"2026-10-05\", \"due_date\": null, \"currency\": \"CHF\", \"prices_include_vat\": false, \"reverse_charge\": false, \"lines\": [{\"description\": \"Rücknahme Leuchten (2 Stk., unbenutzt)\", \"quantity\": -2.0, \"unit_price\": 85.0, \"vat_rate\": 8.1, \"net_amount\": -170.0}], \"vat_summary\": [{\"rate\": 8.1, \"base\": -170.0, \"vat_amount\": -13.77}], \"subtotal_net\": -170.0, \"total_vat\": -13.77, \"total_gross\": -183.77, \"iban\": null, \"payment_reference\": null, \"related_document\": \"RE-26-00731\", \"field_confidence\": {\"supplier_name\": 1.0, \"invoice_number\": 1.0, \"invoice_date\": 1.0, \"total_gross\": 1.0, \"iban\": 1.0, \"lines\": 1.0}, \"uncertain\": []}",
+  "parsed": {
+    "document_type": "credit_note",
+    "language": "de",
+    "supplier_name": "Elektro Brunner GmbH",
+    "supplier_address": "Hardstrasse 210 8005 Zürich",
+    "supplier_vat_id": "CHE-625.276.018",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "GS-26-0044",
+    "invoice_date": "2026-10-05",
+    "due_date": null,
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Rücknahme Leuchten (2 Stk., unbenutzt)",
+        "quantity": -2,
+        "unit_price": 85,
+        "vat_rate": 8.1,
+        "net_amount": -170
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": -170,
+        "vat_amount": -13.77
+      }
+    ],
+    "subtotal_net": -170,
+    "total_vat": -13.77,
+    "total_gross": -183.77,
+    "iban": null,
+    "payment_reference": null,
+    "related_document": "RE-26-00731",
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

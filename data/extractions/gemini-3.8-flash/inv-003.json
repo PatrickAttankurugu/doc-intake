@@ -1,0 +1,92 @@
+{
+  "document_id": "inv-003",
+  "source_sha256": "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+  "source_bytes": 56034,
+  "mime_type": "image/jpeg",
+  "model": "gemini-3.8-flash",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:21:22.939Z",
+  "latency_ms": 19219,
+  "input_tokens": 1494,
+  "output_tokens": 764,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Hôtel des Alpes SA\",\n  \"supplier_address\": \"Avenue de la Gare 7 · 1950 Sion\",\n  \"supplier_vat_id\": \"CHE-797.543.236 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"88213\",\n  \"invoice_date\": \"2026-09-14\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Chambre double, 2 nuits\",\n      \"quantity\": 2.0,\n      \"unit_price\": 185.0,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 370.0\n    },\n    {\n      \"description\": \"Petit-déjeuner\",\n      \"quantity\": 4.0,\n      \"unit_price\": 22.0,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 88.0\n    },\n    {\n      \"description\": \"Minibar\",\n      \"quantity\": 1.0,\n      \"unit_price\": 18.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 18.5\n    },\n    {\n      \"description\": \"Parking\",\n      \"quantity\": 2.0,\n      \"unit_price\": 15.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 30.0\n    },\n    {\n      \"description\": \"Taxe de séjour (non soumise à la TVA)\",\n      \"quantity\": 4.0,\n      \"unit_price\": 3.5,\n      \"vat_rate\": 0.0,\n      \"line_amount\": 14.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 48.5,\n      \"vat_amount\": 3.93\n    },\n    {\n      \"rate\": 3.8,\n      \"base\": 458.0,\n      \"vat_amount\": 17.4\n    }\n  ],\n  \"subtotal_net\": 520.5,\n  \"total_vat\": null,\n  \"total_gross\": 541.83,\n  \"iban\": \"CH9800765518190937865\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Hôtel des Alpes SA",
+    "supplier_address": "Avenue de la Gare 7 · 1950 Sion",
+    "supplier_vat_id": "CHE-797.543.236 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "88213",
+    "invoice_date": "2026-09-14",
+    "due_date": null,
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Chambre double, 2 nuits",
+        "quantity": 2,
+        "unit_price": 185,
+        "vat_rate": 3.8,
+        "line_amount": 370
+      },
+      {
+        "description": "Petit-déjeuner",
+        "quantity": 4,
+        "unit_price": 22,
+        "vat_rate": 3.8,
+        "line_amount": 88
+      },
+      {
+        "description": "Minibar",
+        "quantity": 1,
+        "unit_price": 18.5,
+        "vat_rate": 8.1,
+        "line_amount": 18.5
+      },
+      {
+        "description": "Parking",
+        "quantity": 2,
+        "unit_price": 15,
+        "vat_rate": 8.1,
+        "line_amount": 30
+      },
+      {
+        "description": "Taxe de séjour (non soumise à la TVA)",
+        "quantity": 4,
+        "unit_price": 3.5,
+        "vat_rate": 0,
+        "line_amount": 14
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 48.5,
+        "vat_amount": 3.93
+      },
+      {
+        "rate": 3.8,
+        "base": 458,
+        "vat_amount": 17.4
+      }
+    ],
+    "subtotal_net": 520.5,
+    "total_vat": null,
+    "total_gross": 541.83,
+    "iban": "CH9800765518190937865",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

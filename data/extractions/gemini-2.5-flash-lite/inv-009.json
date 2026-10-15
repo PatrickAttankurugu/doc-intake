@@ -1,0 +1,59 @@
+{
+  "document_id": "inv-009",
+  "source_sha256": "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+  "source_bytes": 65489,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash-lite",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:17:32.958Z",
+  "latency_ms": 2777,
+  "input_tokens": 688,
+  "output_tokens": 465,
+  "raw_response": "{\n  \"document_type\": \"credit_note\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Elektro Brunner GmbH\",\n  \"supplier_address\": \"Hardstrasse 210 · 8005 Zürich\",\n  \"supplier_vat_id\": \"CHE-625.276.018 MWST\",\n  \"buyer_name\": null,\n  \"invoice_number\": \"GS-26-0044\",\n  \"invoice_date\": \"2026-10-05\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Rücknahme Leuchten (2 Stk., unbenutzt)\",\n      \"quantity\": -2.0,\n      \"unit_price\": 85.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": -170.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": -170.0,\n      \"vat_amount\": -13.77\n    }\n  ],\n  \"subtotal_net\": -170.0,\n  \"total_vat\": -13.77,\n  \"total_gross\": -183.77,\n  \"iban\": null,\n  \"payment_reference\": null,\n  \"related_document\": \"RE-26-00731\",\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 0.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "credit_note",
+    "language": "de",
+    "supplier_name": "Elektro Brunner GmbH",
+    "supplier_address": "Hardstrasse 210 · 8005 Zürich",
+    "supplier_vat_id": "CHE-625.276.018 MWST",
+    "buyer_name": null,
+    "invoice_number": "GS-26-0044",
+    "invoice_date": "2026-10-05",
+    "due_date": null,
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Rücknahme Leuchten (2 Stk., unbenutzt)",
+        "quantity": -2,
+        "unit_price": 85,
+        "vat_rate": 8.1,
+        "line_amount": -170
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": -170,
+        "vat_amount": -13.77
+      }
+    ],
+    "subtotal_net": -170,
+    "total_vat": -13.77,
+    "total_gross": -183.77,
+    "iban": null,
+    "payment_reference": null,
+    "related_document": "RE-26-00731",
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 0,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

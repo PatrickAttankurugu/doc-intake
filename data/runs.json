@@ -1,0 +1,1757 @@
+{
+ "primary": "gemini-3.8-flash",
+ "models": [
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite"
+ ],
+ "records": {
+  "gemini-3.1-flash-lite": {
+   "inv-001": {
+    "document_id": "inv-001",
+    "source_sha256": "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+    "source_bytes": 118069,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:33.215Z",
+    "latency_ms": 3892,
+    "input_tokens": 1522,
+    "output_tokens": 679,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Druckerei Aare AG\",\n  \"supplier_address\": \"Mattenenge 12 3011 Bern\",\n  \"supplier_vat_id\": \"CHE-016.613.183 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-0418\",\n  \"invoice_date\": \"2026-09-01\",\n  \"due_date\": \"2026-09-11\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Flyer A5, 4/4-farbig, 2'000 Ex.\",\n      \"quantity\": 2000,\n      \"unit_price\": 0.21,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 420.00\n    },\n    {\n      \"description\": \"Broschüre A4, 16 Seiten, 500 Ex.\",\n      \"quantity\": 500,\n      \"unit_price\": 3.4,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1700.00\n    },\n    {\n      \"description\": \"Gestaltung und Satz\",\n      \"quantity\": 4,\n      \"unit_price\": 120.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 480.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 2600.00,\n      \"vat_amount\": 210.60\n    }\n  ],\n  \"subtotal_net\": 2600.00,\n  \"total_vat\": 210.60,\n  \"total_gross\": 2810.60,\n  \"iban\": \"CH1030808526018159083\",\n  \"payment_reference\": \"121547280385280841485253888\",\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Druckerei Aare AG",
+     "supplier_address": "Mattenenge 12 3011 Bern",
+     "supplier_vat_id": "CHE-016.613.183 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-0418",
+     "invoice_date": "2026-09-01",
+     "due_date": "2026-09-11",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+       "quantity": 2000,
+       "unit_price": 0.21,
+       "vat_rate": 8.1,
+       "line_amount": 420
+      },
+      {
+       "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+       "quantity": 500,
+       "unit_price": 3.4,
+       "vat_rate": 8.1,
+       "line_amount": 1700
+      },
+      {
+       "description": "Gestaltung und Satz",
+       "quantity": 4,
+       "unit_price": 120,
+       "vat_rate": 8.1,
+       "line_amount": 480
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 2600,
+       "vat_amount": 210.6
+      }
+     ],
+     "subtotal_net": 2600,
+     "total_vat": 210.6,
+     "total_gross": 2810.6,
+     "iban": "CH1030808526018159083",
+     "payment_reference": "121547280385280841485253888",
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-002": {
+    "document_id": "inv-002",
+    "source_sha256": "e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede",
+    "source_bytes": 106008,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:36.871Z",
+    "latency_ms": 3650,
+    "input_tokens": 1522,
+    "output_tokens": 805,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Boulangerie du Flon Sàrl\",\n  \"supplier_address\": \"Rue de Genève 41, 1003 Lausanne\",\n  \"supplier_vat_id\": \"CHE-948.219.932 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"F-26-1187\",\n  \"invoice_date\": \"2026-09-08\",\n  \"due_date\": \"2026-10-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Plateaux de mini-sandwiches (40 pièces)\",\n      \"quantity\": 3,\n      \"unit_price\": 64.00,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 192.00\n    },\n    {\n      \"description\": \"Viennoiseries assorties\",\n      \"quantity\": 60,\n      \"unit_price\": 2.20,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 132.00\n    },\n    {\n      \"description\": \"Jus de fruits frais 1 L\",\n      \"quantity\": 12,\n      \"unit_price\": 4.50,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 54.00\n    },\n    {\n      \"description\": \"Service traiteur et mise en place (heures)\",\n      \"quantity\": 2,\n      \"unit_price\": 55.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 110.00\n    },\n    {\n      \"description\": \"Livraison\",\n      \"quantity\": 1,\n      \"unit_price\": 25.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 25.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 135.00,\n      \"vat_amount\": 10.94\n    },\n    {\n      \"rate\": 2.6,\n      \"base\": 378.00,\n      \"vat_amount\": 9.83\n    }\n  ],\n  \"subtotal_net\": 513.00,\n  \"total_vat\": 20.77,\n  \"total_gross\": 533.77,\n  \"iban\": \"CH8909000609139099603\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 0.9,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Boulangerie du Flon Sàrl",
+     "supplier_address": "Rue de Genève 41, 1003 Lausanne",
+     "supplier_vat_id": "CHE-948.219.932 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "F-26-1187",
+     "invoice_date": "2026-09-08",
+     "due_date": "2026-10-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Plateaux de mini-sandwiches (40 pièces)",
+       "quantity": 3,
+       "unit_price": 64,
+       "vat_rate": 2.6,
+       "line_amount": 192
+      },
+      {
+       "description": "Viennoiseries assorties",
+       "quantity": 60,
+       "unit_price": 2.2,
+       "vat_rate": 2.6,
+       "line_amount": 132
+      },
+      {
+       "description": "Jus de fruits frais 1 L",
+       "quantity": 12,
+       "unit_price": 4.5,
+       "vat_rate": 2.6,
+       "line_amount": 54
+      },
+      {
+       "description": "Service traiteur et mise en place (heures)",
+       "quantity": 2,
+       "unit_price": 55,
+       "vat_rate": 8.1,
+       "line_amount": 110
+      },
+      {
+       "description": "Livraison",
+       "quantity": 1,
+       "unit_price": 25,
+       "vat_rate": 8.1,
+       "line_amount": 25
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 135,
+       "vat_amount": 10.94
+      },
+      {
+       "rate": 2.6,
+       "base": 378,
+       "vat_amount": 9.83
+      }
+     ],
+     "subtotal_net": 513,
+     "total_vat": 20.77,
+     "total_gross": 533.77,
+     "iban": "CH8909000609139099603",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 0.9,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-003": {
+    "document_id": "inv-003",
+    "source_sha256": "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+    "source_bytes": 56034,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:40.230Z",
+    "latency_ms": 3354,
+    "input_tokens": 1494,
+    "output_tokens": 771,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Hôtel des Alpes SA\",\n  \"supplier_address\": \"Avenue de la Gare 7 - 1950 Sion\",\n  \"supplier_vat_id\": \"CHE-797.543.236 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"88213\",\n  \"invoice_date\": \"2026-09-14\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": true,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Chambre double, 2 nuits\",\n      \"quantity\": 2,\n      \"unit_price\": 185.00,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 370.00\n    },\n    {\n      \"description\": \"Petit-déjeuner\",\n      \"quantity\": 4,\n      \"unit_price\": 22.00,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 88.00\n    },\n    {\n      \"description\": \"Minibar\",\n      \"quantity\": 1,\n      \"unit_price\": 18.50,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 18.50\n    },\n    {\n      \"description\": \"Parking\",\n      \"quantity\": 2,\n      \"unit_price\": 15.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 30.00\n    },\n    {\n      \"description\": \"Taxe de séjour (non soumise à la TVA)\",\n      \"quantity\": 4,\n      \"unit_price\": 3.50,\n      \"vat_rate\": 0,\n      \"line_amount\": 14.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 48.50,\n      \"vat_amount\": 3.93\n    },\n    {\n      \"rate\": 3.8,\n      \"base\": 458.00,\n      \"vat_amount\": 17.40\n    }\n  ],\n  \"subtotal_net\": 520.50,\n  \"total_vat\": 21.33,\n  \"total_gross\": 541.83,\n  \"iban\": \"CH9800765518190937865\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Hôtel des Alpes SA",
+     "supplier_address": "Avenue de la Gare 7 - 1950 Sion",
+     "supplier_vat_id": "CHE-797.543.236 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "88213",
+     "invoice_date": "2026-09-14",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": true,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Chambre double, 2 nuits",
+       "quantity": 2,
+       "unit_price": 185,
+       "vat_rate": 3.8,
+       "line_amount": 370
+      },
+      {
+       "description": "Petit-déjeuner",
+       "quantity": 4,
+       "unit_price": 22,
+       "vat_rate": 3.8,
+       "line_amount": 88
+      },
+      {
+       "description": "Minibar",
+       "quantity": 1,
+       "unit_price": 18.5,
+       "vat_rate": 8.1,
+       "line_amount": 18.5
+      },
+      {
+       "description": "Parking",
+       "quantity": 2,
+       "unit_price": 15,
+       "vat_rate": 8.1,
+       "line_amount": 30
+      },
+      {
+       "description": "Taxe de séjour (non soumise à la TVA)",
+       "quantity": 4,
+       "unit_price": 3.5,
+       "vat_rate": 0,
+       "line_amount": 14
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 48.5,
+       "vat_amount": 3.93
+      },
+      {
+       "rate": 3.8,
+       "base": 458,
+       "vat_amount": 17.4
+      }
+     ],
+     "subtotal_net": 520.5,
+     "total_vat": 21.33,
+     "total_gross": 541.83,
+     "iban": "CH9800765518190937865",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-004": {
+    "document_id": "inv-004",
+    "source_sha256": "52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db",
+    "source_bytes": 71437,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:42.676Z",
+    "latency_ms": 2440,
+    "input_tokens": 1522,
+    "output_tokens": 631,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Elektro Brunner GmbH\",\n  \"supplier_address\": \"Hardstrasse 210 · 8005 Zürich\",\n  \"supplier_vat_id\": \"CHE-625.276.018 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"RE-26-00731\",\n  \"invoice_date\": \"2026-09-22\",\n  \"due_date\": \"2026-10-22\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Installation Bürobeleuchtung LED\",\n      \"quantity\": 1,\n      \"unit_price\": 1850.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 1850.00\n    },\n    {\n      \"description\": \"Material (Leuchten, Kabel, Kleinmaterial)\",\n      \"quantity\": 1,\n      \"unit_price\": 940.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 940.00\n    },\n    {\n      \"description\": \"Anfahrt Pauschale\",\n      \"quantity\": 1,\n      \"unit_price\": 65.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 65.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 7.7,\n      \"base\": 2855.00,\n      \"vat_amount\": 219.84\n    }\n  ],\n  \"subtotal_net\": 2855.00,\n  \"total_vat\": 219.84,\n  \"total_gross\": 3074.84,\n  \"iban\": \"CH6700700194875749118\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Elektro Brunner GmbH",
+     "supplier_address": "Hardstrasse 210 · 8005 Zürich",
+     "supplier_vat_id": "CHE-625.276.018 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "RE-26-00731",
+     "invoice_date": "2026-09-22",
+     "due_date": "2026-10-22",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Installation Bürobeleuchtung LED",
+       "quantity": 1,
+       "unit_price": 1850,
+       "vat_rate": 7.7,
+       "line_amount": 1850
+      },
+      {
+       "description": "Material (Leuchten, Kabel, Kleinmaterial)",
+       "quantity": 1,
+       "unit_price": 940,
+       "vat_rate": 7.7,
+       "line_amount": 940
+      },
+      {
+       "description": "Anfahrt Pauschale",
+       "quantity": 1,
+       "unit_price": 65,
+       "vat_rate": 7.7,
+       "line_amount": 65
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 7.7,
+       "base": 2855,
+       "vat_amount": 219.84
+      }
+     ],
+     "subtotal_net": 2855,
+     "total_vat": 219.84,
+     "total_gross": 3074.84,
+     "iban": "CH6700700194875749118",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-005": {
+    "document_id": "inv-005",
+    "source_sha256": "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+    "source_bytes": 99584,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:46.053Z",
+    "latency_ms": 3371,
+    "input_tokens": 1522,
+    "output_tokens": 630,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Papeterie Rive SA\",\n  \"supplier_address\": \"Rue du Rhône 88 · 1204 Genève\",\n  \"supplier_vat_id\": \"CHE-710.497.462 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026/553\",\n  \"invoice_date\": \"2026-09-24\",\n  \"due_date\": \"2026-10-24\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Papier A4 80 g, carton 5 x 500 feuilles\",\n      \"quantity\": 12,\n      \"unit_price\": 38.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 462.0\n    },\n    {\n      \"description\": \"Classeurs fédéraux A4\",\n      \"quantity\": 40,\n      \"unit_price\": 6.2,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 248.0\n    },\n    {\n      \"description\": \"Cartouches toner noir\",\n      \"quantity\": 4,\n      \"unit_price\": 132.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 530.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1420.0,\n      \"vat_amount\": 115.02\n    }\n  ],\n  \"subtotal_net\": 1420.0,\n  \"total_vat\": 115.02,\n  \"total_gross\": 1535.02,\n  \"iban\": \"CH8900788895559797114\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 0.9,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Papeterie Rive SA",
+     "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+     "supplier_vat_id": "CHE-710.497.462 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026/553",
+     "invoice_date": "2026-09-24",
+     "due_date": "2026-10-24",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Papier A4 80 g, carton 5 x 500 feuilles",
+       "quantity": 12,
+       "unit_price": 38.5,
+       "vat_rate": 8.1,
+       "line_amount": 462
+      },
+      {
+       "description": "Classeurs fédéraux A4",
+       "quantity": 40,
+       "unit_price": 6.2,
+       "vat_rate": 8.1,
+       "line_amount": 248
+      },
+      {
+       "description": "Cartouches toner noir",
+       "quantity": 4,
+       "unit_price": 132.5,
+       "vat_rate": 8.1,
+       "line_amount": 530
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1420,
+       "vat_amount": 115.02
+      }
+     ],
+     "subtotal_net": 1420,
+     "total_vat": 115.02,
+     "total_gross": 1535.02,
+     "iban": "CH8900788895559797114",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 0.9,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-006": {
+    "document_id": "inv-006",
+    "source_sha256": "1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1",
+    "source_bytes": 80171,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:49.394Z",
+    "latency_ms": 3337,
+    "input_tokens": 1494,
+    "output_tokens": 693,
+    "raw_response": "{\n  \"document_type\": \"payment_reminder\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Druckerei Aare AG\",\n  \"supplier_address\": \"Mattenenge 12, 3011 Bern\",\n  \"supplier_vat_id\": \"CHE-016.613.183 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-0418\",\n  \"invoice_date\": \"2026-09-28\",\n  \"due_date\": \"2026-10-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Flyer A5, 4/4-farbig, 2'000 Ex.\",\n      \"quantity\": 2000,\n      \"unit_price\": 0.21,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 420.00\n    },\n    {\n      \"description\": \"Broschüre A4, 16 Seiten, 500 Ex.\",\n      \"quantity\": 500,\n      \"unit_price\": 3.40,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1700.00\n    },\n    {\n      \"description\": \"Gestaltung und Satz\",\n      \"quantity\": 4,\n      \"unit_price\": 120.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 480.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 2600.00,\n      \"vat_amount\": 210.60\n    }\n  ],\n  \"subtotal_net\": 2600.00,\n  \"total_vat\": 210.60,\n  \"total_gross\": 2810.60,\n  \"iban\": \"CH1030808526018159083\",\n  \"payment_reference\": \"121547280385280841485253888\",\n  \"related_document\": \"2026-0418\",\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "payment_reminder",
+     "language": "de",
+     "supplier_name": "Druckerei Aare AG",
+     "supplier_address": "Mattenenge 12, 3011 Bern",
+     "supplier_vat_id": "CHE-016.613.183 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-0418",
+     "invoice_date": "2026-09-28",
+     "due_date": "2026-10-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+       "quantity": 2000,
+       "unit_price": 0.21,
+       "vat_rate": 8.1,
+       "line_amount": 420
+      },
+      {
+       "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+       "quantity": 500,
+       "unit_price": 3.4,
+       "vat_rate": 8.1,
+       "line_amount": 1700
+      },
+      {
+       "description": "Gestaltung und Satz",
+       "quantity": 4,
+       "unit_price": 120,
+       "vat_rate": 8.1,
+       "line_amount": 480
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 2600,
+       "vat_amount": 210.6
+      }
+     ],
+     "subtotal_net": 2600,
+     "total_vat": 210.6,
+     "total_gross": 2810.6,
+     "iban": "CH1030808526018159083",
+     "payment_reference": "121547280385280841485253888",
+     "related_document": "2026-0418",
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-007": {
+    "document_id": "inv-007",
+    "source_sha256": "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+    "source_bytes": 81671,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:52.658Z",
+    "latency_ms": 3258,
+    "input_tokens": 1522,
+    "output_tokens": 576,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Nettoyage Léman Services Sàrl\",\n  \"supplier_address\": \"Chemin de Malley 3 · 1007 Lausanne\",\n  \"supplier_vat_id\": \"CHE-366.712.765 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-09-112\",\n  \"invoice_date\": \"2026-09-30\",\n  \"due_date\": \"2026-10-30\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Nettoyage des bureaux, septembre 2026 (forfait)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 1200.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1200.0\n    },\n    {\n      \"description\": \"Nettoyage des vitres\",\n      \"quantity\": 1.0,\n      \"unit_price\": 280.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 280.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1480.0,\n      \"vat_amount\": 119.88\n    }\n  ],\n  \"subtotal_net\": 1480.0,\n  \"total_vat\": 119.88,\n  \"total_gross\": 1599.88,\n  \"iban\": \"CH9608686459571177774\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Nettoyage Léman Services Sàrl",
+     "supplier_address": "Chemin de Malley 3 · 1007 Lausanne",
+     "supplier_vat_id": "CHE-366.712.765 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-09-112",
+     "invoice_date": "2026-09-30",
+     "due_date": "2026-10-30",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Nettoyage des bureaux, septembre 2026 (forfait)",
+       "quantity": 1,
+       "unit_price": 1200,
+       "vat_rate": 8.1,
+       "line_amount": 1200
+      },
+      {
+       "description": "Nettoyage des vitres",
+       "quantity": 1,
+       "unit_price": 280,
+       "vat_rate": 8.1,
+       "line_amount": 280
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1480,
+       "vat_amount": 119.88
+      }
+     ],
+     "subtotal_net": 1480,
+     "total_vat": 119.88,
+     "total_gross": 1599.88,
+     "iban": "CH9608686459571177774",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-008": {
+    "document_id": "inv-008",
+    "source_sha256": "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+    "source_bytes": 85196,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:55.921Z",
+    "latency_ms": 3258,
+    "input_tokens": 1522,
+    "output_tokens": 569,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Softwarehaus Nord GmbH\",\n  \"supplier_address\": \"Großer Burstah 31 · 20457 Hamburg · Deutschland\",\n  \"supplier_vat_id\": \"DE842684656\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-1093\",\n  \"invoice_date\": \"2026-10-01\",\n  \"due_date\": \"2026-10-15\",\n  \"currency\": \"EUR\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": true,\n  \"lines\": [\n    {\n      \"description\": \"Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027\",\n      \"quantity\": 10,\n      \"unit_price\": 240.0,\n      \"vat_rate\": 0,\n      \"line_amount\": 2400.0\n    },\n    {\n      \"description\": \"Onboarding-Workshop (remote, 1 Tag)\",\n      \"quantity\": 1,\n      \"unit_price\": 600.0,\n      \"vat_rate\": 0,\n      \"line_amount\": 600.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 0,\n      \"base\": 3000.0,\n      \"vat_amount\": 0.0\n    }\n  ],\n  \"subtotal_net\": 3000.0,\n  \"total_vat\": 0.0,\n  \"total_gross\": 3000.0,\n  \"iban\": \"DE68321223307924402685\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Softwarehaus Nord GmbH",
+     "supplier_address": "Großer Burstah 31 · 20457 Hamburg · Deutschland",
+     "supplier_vat_id": "DE842684656",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-1093",
+     "invoice_date": "2026-10-01",
+     "due_date": "2026-10-15",
+     "currency": "EUR",
+     "prices_include_vat": false,
+     "reverse_charge": true,
+     "lines": [
+      {
+       "description": "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+       "quantity": 10,
+       "unit_price": 240,
+       "vat_rate": 0,
+       "line_amount": 2400
+      },
+      {
+       "description": "Onboarding-Workshop (remote, 1 Tag)",
+       "quantity": 1,
+       "unit_price": 600,
+       "vat_rate": 0,
+       "line_amount": 600
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 0,
+       "base": 3000,
+       "vat_amount": 0
+      }
+     ],
+     "subtotal_net": 3000,
+     "total_vat": 0,
+     "total_gross": 3000,
+     "iban": "DE68321223307924402685",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-009": {
+    "document_id": "inv-009",
+    "source_sha256": "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+    "source_bytes": 65489,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:59.466Z",
+    "latency_ms": 3534,
+    "input_tokens": 1522,
+    "output_tokens": 474,
+    "raw_response": "{\n  \"document_type\": \"credit_note\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Elektro Brunner GmbH\",\n  \"supplier_address\": \"Hardstrasse 210 8005 Zürich\",\n  \"supplier_vat_id\": \"CHE-625.276.018 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"GS-26-0044\",\n  \"invoice_date\": \"2026-10-05\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Rücknahme Leuchten (2 Stk., unbenutzt)\",\n      \"quantity\": -2,\n      \"unit_price\": 85.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": -170.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": -170.00,\n      \"vat_amount\": -13.77\n    }\n  ],\n  \"subtotal_net\": -170.00,\n  \"total_vat\": -13.77,\n  \"total_gross\": -183.77,\n  \"iban\": null,\n  \"payment_reference\": null,\n  \"related_document\": \"RE-26-00731\",\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "credit_note",
+     "language": "de",
+     "supplier_name": "Elektro Brunner GmbH",
+     "supplier_address": "Hardstrasse 210 8005 Zürich",
+     "supplier_vat_id": "CHE-625.276.018 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "GS-26-0044",
+     "invoice_date": "2026-10-05",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Rücknahme Leuchten (2 Stk., unbenutzt)",
+       "quantity": -2,
+       "unit_price": 85,
+       "vat_rate": 8.1,
+       "line_amount": -170
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": -170,
+       "vat_amount": -13.77
+      }
+     ],
+     "subtotal_net": -170,
+     "total_vat": -13.77,
+     "total_gross": -183.77,
+     "iban": null,
+     "payment_reference": null,
+     "related_document": "RE-26-00731",
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-010": {
+    "document_id": "inv-010",
+    "source_sha256": "7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1",
+    "source_bytes": 28010,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:02.790Z",
+    "latency_ms": 3316,
+    "input_tokens": 1540,
+    "output_tokens": 543,
+    "raw_response": "{\n  \"document_type\": \"receipt\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"KIOSK DE LA GARE\",\n  \"supplier_address\": \"Place de la Gare 1, 1003 Lausanne\",\n  \"supplier_vat_id\": \"CHE-721.590.108\",\n  \"buyer_name\": null,\n  \"invoice_number\": \"004417\",\n  \"invoice_date\": \"2026-10-06\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": true,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"2 x Café crème\",\n      \"quantity\": 2,\n      \"unit_price\": null,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 8.40\n    },\n    {\n      \"description\": \"2 x Croissant\",\n      \"quantity\": 2,\n      \"unit_price\": null,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 4.60\n    },\n    {\n      \"description\": \"1 x Eau minérale 50 cl\",\n      \"quantity\": 1,\n      \"unit_price\": null,\n      \"vat_rate\": 2.6,\n      \"line_amount\": 2.90\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 2.6,\n      \"base\": null,\n      \"vat_amount\": 0.40\n    }\n  ],\n  \"subtotal_net\": null,\n  \"total_vat\": 0.40,\n  \"total_gross\": 15.90,\n  \"iban\": null,\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "receipt",
+     "language": "fr",
+     "supplier_name": "KIOSK DE LA GARE",
+     "supplier_address": "Place de la Gare 1, 1003 Lausanne",
+     "supplier_vat_id": "CHE-721.590.108",
+     "buyer_name": null,
+     "invoice_number": "004417",
+     "invoice_date": "2026-10-06",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": true,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "2 x Café crème",
+       "quantity": 2,
+       "unit_price": null,
+       "vat_rate": 2.6,
+       "line_amount": 8.4
+      },
+      {
+       "description": "2 x Croissant",
+       "quantity": 2,
+       "unit_price": null,
+       "vat_rate": 2.6,
+       "line_amount": 4.6
+      },
+      {
+       "description": "1 x Eau minérale 50 cl",
+       "quantity": 1,
+       "unit_price": null,
+       "vat_rate": 2.6,
+       "line_amount": 2.9
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 2.6,
+       "base": null,
+       "vat_amount": 0.4
+      }
+     ],
+     "subtotal_net": null,
+     "total_vat": 0.4,
+     "total_gross": 15.9,
+     "iban": null,
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-011": {
+    "document_id": "inv-011",
+    "source_sha256": "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+    "source_bytes": 99452,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:07.226Z",
+    "latency_ms": 4428,
+    "input_tokens": 1522,
+    "output_tokens": 564,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Transports Rhône SA\",\n  \"supplier_address\": \"Rue du Simplon 19, 1920 Martigny\",\n  \"supplier_vat_id\": \"CHE-617.603.138 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"TR-2026-2291\",\n  \"invoice_date\": \"2026-10-07\",\n  \"due_date\": \"2026-11-06\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Transport mobilier Lausanne - Genève\",\n      \"quantity\": 1,\n      \"unit_price\": 780.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 780.00\n    },\n    {\n      \"description\": \"Manutention (2 personnes, 3 h)\",\n      \"quantity\": 6,\n      \"unit_price\": 65.00,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 390.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1170.00,\n      \"vat_amount\": 94.77\n    }\n  ],\n  \"subtotal_net\": 1170.00,\n  \"total_vat\": 94.77,\n  \"total_gross\": 1264.77,\n  \"iban\": \"CH1608440959289078666\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 0.95,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Transports Rhône SA",
+     "supplier_address": "Rue du Simplon 19, 1920 Martigny",
+     "supplier_vat_id": "CHE-617.603.138 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "TR-2026-2291",
+     "invoice_date": "2026-10-07",
+     "due_date": "2026-11-06",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Transport mobilier Lausanne - Genève",
+       "quantity": 1,
+       "unit_price": 780,
+       "vat_rate": 8.1,
+       "line_amount": 780
+      },
+      {
+       "description": "Manutention (2 personnes, 3 h)",
+       "quantity": 6,
+       "unit_price": 65,
+       "vat_rate": 8.1,
+       "line_amount": 390
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1170,
+       "vat_amount": 94.77
+      }
+     ],
+     "subtotal_net": 1170,
+     "total_vat": 94.77,
+     "total_gross": 1264.77,
+     "iban": "CH1608440959289078666",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 0.95,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-012": {
+    "document_id": "inv-012",
+    "source_sha256": "15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746",
+    "source_bytes": 59937,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:10.492Z",
+    "latency_ms": 3258,
+    "input_tokens": 1522,
+    "output_tokens": 553,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Papeterie Rive SA\",\n  \"supplier_address\": \"Rue du Rhône 88 · 1204 Genève\",\n  \"supplier_vat_id\": \"CHE-710.497.462 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026/601\",\n  \"invoice_date\": \"2026-10-09\",\n  \"due_date\": \"2026-11-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Enveloppes C5, boîte de 500\",\n      \"quantity\": 10,\n      \"unit_price\": 12.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 120.0\n    },\n    {\n      \"description\": \"Stylos à bille bleus\",\n      \"quantity\": 50,\n      \"unit_price\": 1.8,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 90.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 210.0,\n      \"vat_amount\": 17.01\n    }\n  ],\n  \"subtotal_net\": 210.0,\n  \"total_vat\": 17.01,\n  \"total_gross\": 227.01,\n  \"iban\": \"CH3900483928159013962\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Papeterie Rive SA",
+     "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+     "supplier_vat_id": "CHE-710.497.462 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026/601",
+     "invoice_date": "2026-10-09",
+     "due_date": "2026-11-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Enveloppes C5, boîte de 500",
+       "quantity": 10,
+       "unit_price": 12,
+       "vat_rate": 8.1,
+       "line_amount": 120
+      },
+      {
+       "description": "Stylos à bille bleus",
+       "quantity": 50,
+       "unit_price": 1.8,
+       "vat_rate": 8.1,
+       "line_amount": 90
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 210,
+       "vat_amount": 17.01
+      }
+     ],
+     "subtotal_net": 210,
+     "total_vat": 17.01,
+     "total_gross": 227.01,
+     "iban": "CH3900483928159013962",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   }
+  },
+  "gemini-3.8-flash": {
+   "inv-001": {
+    "document_id": "inv-001",
+    "source_sha256": "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+    "source_bytes": 118069,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:20:38.406Z",
+    "latency_ms": 9081,
+    "input_tokens": 1522,
+    "output_tokens": 481,
+    "raw_response": "{\"document_type\":\"invoice\",\"language\":\"de\",\"supplier_name\":\"Druckerei Aare AG\",\"supplier_address\":\"Mattenenge 12\\n3011 Bern\",\"supplier_vat_id\":\"CHE-016.613.183 MWST\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026-0418\",\"invoice_date\":\"2026-09-01\",\"due_date\":\"2026-09-11\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Flyer A5, 4/4-farbig, 2'000 Ex.\",\"quantity\":2000,\"unit_price\":0.21,\"vat_rate\":8.1,\"line_amount\":420.00},{\"description\":\"Broschüre A4, 16 Seiten, 500 Ex.\",\"quantity\":500,\"unit_price\":3.40,\"vat_rate\":8.1,\"line_amount\":1700.00},{\"description\":\"Gestaltung und Satz\",\"quantity\":4,\"unit_price\":120.00,\"vat_rate\":8.1,\"line_amount\":480.00}],\"vat_summary\":[{\"rate\":8.1,\"base\":2600.00,\"vat_amount\":210.60}],\"subtotal_net\":2600.00,\"total_vat\":210.60,\"total_gross\":2810.60,\"iban\":\"CH1030808526018159083\",\"payment_reference\":\"12 15472 80385 28084 14852 53888\",\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Druckerei Aare AG",
+     "supplier_address": "Mattenenge 12\n3011 Bern",
+     "supplier_vat_id": "CHE-016.613.183 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-0418",
+     "invoice_date": "2026-09-01",
+     "due_date": "2026-09-11",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+       "quantity": 2000,
+       "unit_price": 0.21,
+       "vat_rate": 8.1,
+       "line_amount": 420
+      },
+      {
+       "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+       "quantity": 500,
+       "unit_price": 3.4,
+       "vat_rate": 8.1,
+       "line_amount": 1700
+      },
+      {
+       "description": "Gestaltung und Satz",
+       "quantity": 4,
+       "unit_price": 120,
+       "vat_rate": 8.1,
+       "line_amount": 480
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 2600,
+       "vat_amount": 210.6
+      }
+     ],
+     "subtotal_net": 2600,
+     "total_vat": 210.6,
+     "total_gross": 2810.6,
+     "iban": "CH1030808526018159083",
+     "payment_reference": "12 15472 80385 28084 14852 53888",
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-002": {
+    "document_id": "inv-002",
+    "source_sha256": "e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede",
+    "source_bytes": 106008,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:03.715Z",
+    "latency_ms": 14780,
+    "input_tokens": 1522,
+    "output_tokens": 526,
+    "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Boulangerie du Flon Sàrl\",\"supplier_address\":\"Rue de Genève 41 · 1003 Lausanne\",\"supplier_vat_id\":\"CHE-948.219.932 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"F-26-1187\",\"invoice_date\":\"2026-09-08\",\"due_date\":\"2026-10-08\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Plateaux de mini-sandwiches (40 pièces)\",\"quantity\":3.0,\"unit_price\":64.0,\"vat_rate\":2.6,\"line_amount\":192.0},{\"description\":\"Viennoiseries assorties\",\"quantity\":60.0,\"unit_price\":2.2,\"vat_rate\":2.6,\"line_amount\":132.0},{\"description\":\"Jus de fruits frais 1 L\",\"quantity\":12.0,\"unit_price\":4.5,\"vat_rate\":2.6,\"line_amount\":54.0},{\"description\":\"Service traiteur et mise en place (heures)\",\"quantity\":2.0,\"unit_price\":55.0,\"vat_rate\":8.1,\"line_amount\":110.0},{\"description\":\"Livraison\",\"quantity\":1.0,\"unit_price\":25.0,\"vat_rate\":8.1,\"line_amount\":25.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":135.0,\"vat_amount\":10.94},{\"rate\":2.6,\"base\":378.0,\"vat_amount\":9.83}],\"subtotal_net\":513.0,\"total_vat\":null,\"total_gross\":533.77,\"iban\":\"CH8909000609139099603\",\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Boulangerie du Flon Sàrl",
+     "supplier_address": "Rue de Genève 41 · 1003 Lausanne",
+     "supplier_vat_id": "CHE-948.219.932 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "F-26-1187",
+     "invoice_date": "2026-09-08",
+     "due_date": "2026-10-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Plateaux de mini-sandwiches (40 pièces)",
+       "quantity": 3,
+       "unit_price": 64,
+       "vat_rate": 2.6,
+       "line_amount": 192
+      },
+      {
+       "description": "Viennoiseries assorties",
+       "quantity": 60,
+       "unit_price": 2.2,
+       "vat_rate": 2.6,
+       "line_amount": 132
+      },
+      {
+       "description": "Jus de fruits frais 1 L",
+       "quantity": 12,
+       "unit_price": 4.5,
+       "vat_rate": 2.6,
+       "line_amount": 54
+      },
+      {
+       "description": "Service traiteur et mise en place (heures)",
+       "quantity": 2,
+       "unit_price": 55,
+       "vat_rate": 8.1,
+       "line_amount": 110
+      },
+      {
+       "description": "Livraison",
+       "quantity": 1,
+       "unit_price": 25,
+       "vat_rate": 8.1,
+       "line_amount": 25
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 135,
+       "vat_amount": 10.94
+      },
+      {
+       "rate": 2.6,
+       "base": 378,
+       "vat_amount": 9.83
+      }
+     ],
+     "subtotal_net": 513,
+     "total_vat": null,
+     "total_gross": 533.77,
+     "iban": "CH8909000609139099603",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-003": {
+    "document_id": "inv-003",
+    "source_sha256": "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+    "source_bytes": 56034,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:22.939Z",
+    "latency_ms": 19219,
+    "input_tokens": 1494,
+    "output_tokens": 764,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Hôtel des Alpes SA\",\n  \"supplier_address\": \"Avenue de la Gare 7 · 1950 Sion\",\n  \"supplier_vat_id\": \"CHE-797.543.236 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"88213\",\n  \"invoice_date\": \"2026-09-14\",\n  \"due_date\": null,\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Chambre double, 2 nuits\",\n      \"quantity\": 2.0,\n      \"unit_price\": 185.0,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 370.0\n    },\n    {\n      \"description\": \"Petit-déjeuner\",\n      \"quantity\": 4.0,\n      \"unit_price\": 22.0,\n      \"vat_rate\": 3.8,\n      \"line_amount\": 88.0\n    },\n    {\n      \"description\": \"Minibar\",\n      \"quantity\": 1.0,\n      \"unit_price\": 18.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 18.5\n    },\n    {\n      \"description\": \"Parking\",\n      \"quantity\": 2.0,\n      \"unit_price\": 15.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 30.0\n    },\n    {\n      \"description\": \"Taxe de séjour (non soumise à la TVA)\",\n      \"quantity\": 4.0,\n      \"unit_price\": 3.5,\n      \"vat_rate\": 0.0,\n      \"line_amount\": 14.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 48.5,\n      \"vat_amount\": 3.93\n    },\n    {\n      \"rate\": 3.8,\n      \"base\": 458.0,\n      \"vat_amount\": 17.4\n    }\n  ],\n  \"subtotal_net\": 520.5,\n  \"total_vat\": null,\n  \"total_gross\": 541.83,\n  \"iban\": \"CH9800765518190937865\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Hôtel des Alpes SA",
+     "supplier_address": "Avenue de la Gare 7 · 1950 Sion",
+     "supplier_vat_id": "CHE-797.543.236 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "88213",
+     "invoice_date": "2026-09-14",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Chambre double, 2 nuits",
+       "quantity": 2,
+       "unit_price": 185,
+       "vat_rate": 3.8,
+       "line_amount": 370
+      },
+      {
+       "description": "Petit-déjeuner",
+       "quantity": 4,
+       "unit_price": 22,
+       "vat_rate": 3.8,
+       "line_amount": 88
+      },
+      {
+       "description": "Minibar",
+       "quantity": 1,
+       "unit_price": 18.5,
+       "vat_rate": 8.1,
+       "line_amount": 18.5
+      },
+      {
+       "description": "Parking",
+       "quantity": 2,
+       "unit_price": 15,
+       "vat_rate": 8.1,
+       "line_amount": 30
+      },
+      {
+       "description": "Taxe de séjour (non soumise à la TVA)",
+       "quantity": 4,
+       "unit_price": 3.5,
+       "vat_rate": 0,
+       "line_amount": 14
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 48.5,
+       "vat_amount": 3.93
+      },
+      {
+       "rate": 3.8,
+       "base": 458,
+       "vat_amount": 17.4
+      }
+     ],
+     "subtotal_net": 520.5,
+     "total_vat": null,
+     "total_gross": 541.83,
+     "iban": "CH9800765518190937865",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-004": {
+    "document_id": "inv-004",
+    "source_sha256": "52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db",
+    "source_bytes": 71437,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:30.808Z",
+    "latency_ms": 7865,
+    "input_tokens": 1522,
+    "output_tokens": 637,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Elektro Brunner GmbH\",\n  \"supplier_address\": \"Hardstrasse 210 · 8005 Zürich\",\n  \"supplier_vat_id\": \"CHE-625.276.018 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"RE-26-00731\",\n  \"invoice_date\": \"2026-09-22\",\n  \"due_date\": \"2026-10-22\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Installation Bürobeleuchtung LED\",\n      \"quantity\": 1.0,\n      \"unit_price\": 1850.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 1850.00\n    },\n    {\n      \"description\": \"Material (Leuchten, Kabel, Kleinmaterial)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 940.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 940.00\n    },\n    {\n      \"description\": \"Anfahrt Pauschale\",\n      \"quantity\": 1.0,\n      \"unit_price\": 65.00,\n      \"vat_rate\": 7.7,\n      \"line_amount\": 65.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 7.7,\n      \"base\": 2855.00,\n      \"vat_amount\": 219.84\n    }\n  ],\n  \"subtotal_net\": 2855.00,\n  \"total_vat\": 219.84,\n  \"total_gross\": 3074.84,\n  \"iban\": \"CH6700700194875749118\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Elektro Brunner GmbH",
+     "supplier_address": "Hardstrasse 210 · 8005 Zürich",
+     "supplier_vat_id": "CHE-625.276.018 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "RE-26-00731",
+     "invoice_date": "2026-09-22",
+     "due_date": "2026-10-22",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Installation Bürobeleuchtung LED",
+       "quantity": 1,
+       "unit_price": 1850,
+       "vat_rate": 7.7,
+       "line_amount": 1850
+      },
+      {
+       "description": "Material (Leuchten, Kabel, Kleinmaterial)",
+       "quantity": 1,
+       "unit_price": 940,
+       "vat_rate": 7.7,
+       "line_amount": 940
+      },
+      {
+       "description": "Anfahrt Pauschale",
+       "quantity": 1,
+       "unit_price": 65,
+       "vat_rate": 7.7,
+       "line_amount": 65
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 7.7,
+       "base": 2855,
+       "vat_amount": 219.84
+      }
+     ],
+     "subtotal_net": 2855,
+     "total_vat": 219.84,
+     "total_gross": 3074.84,
+     "iban": "CH6700700194875749118",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-005": {
+    "document_id": "inv-005",
+    "source_sha256": "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+    "source_bytes": 99584,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:21:39.494Z",
+    "latency_ms": 8683,
+    "input_tokens": 1522,
+    "output_tokens": 636,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Papeterie Rive SA\",\n  \"supplier_address\": \"Rue du Rhône 88 · 1204 Genève\",\n  \"supplier_vat_id\": \"CHE-710.497.462 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026/553\",\n  \"invoice_date\": \"2026-09-24\",\n  \"due_date\": \"2026-10-24\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Papier A4 80 g, carton 5 x 500 feuilles\",\n      \"quantity\": 12.0,\n      \"unit_price\": 38.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 462.0\n    },\n    {\n      \"description\": \"Classeurs fédéraux A4\",\n      \"quantity\": 40.0,\n      \"unit_price\": 6.2,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 248.0\n    },\n    {\n      \"description\": \"Cartouches toner noir\",\n      \"quantity\": 4.0,\n      \"unit_price\": 132.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 530.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1420.0,\n      \"vat_amount\": 115.02\n    }\n  ],\n  \"subtotal_net\": 1420.0,\n  \"total_vat\": 115.02,\n  \"total_gross\": 1535.02,\n  \"iban\": \"CH8900788895559797114\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Papeterie Rive SA",
+     "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+     "supplier_vat_id": "CHE-710.497.462 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026/553",
+     "invoice_date": "2026-09-24",
+     "due_date": "2026-10-24",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Papier A4 80 g, carton 5 x 500 feuilles",
+       "quantity": 12,
+       "unit_price": 38.5,
+       "vat_rate": 8.1,
+       "line_amount": 462
+      },
+      {
+       "description": "Classeurs fédéraux A4",
+       "quantity": 40,
+       "unit_price": 6.2,
+       "vat_rate": 8.1,
+       "line_amount": 248
+      },
+      {
+       "description": "Cartouches toner noir",
+       "quantity": 4,
+       "unit_price": 132.5,
+       "vat_rate": 8.1,
+       "line_amount": 530
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1420,
+       "vat_amount": 115.02
+      }
+     ],
+     "subtotal_net": 1420,
+     "total_vat": 115.02,
+     "total_gross": 1535.02,
+     "iban": "CH8900788895559797114",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-006": {
+    "document_id": "inv-006",
+    "source_sha256": "1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1",
+    "source_bytes": 80171,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:22:02.794Z",
+    "latency_ms": 12466,
+    "input_tokens": 1494,
+    "output_tokens": 694,
+    "raw_response": "{\n  \"document_type\": \"payment_reminder\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Druckerei Aare AG\",\n  \"supplier_address\": \"Mattenenge 12 · 3011 Bern\",\n  \"supplier_vat_id\": \"CHE-016.613.183 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-0418\",\n  \"invoice_date\": \"2026-09-28\",\n  \"due_date\": \"2026-10-08\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Flyer A5, 4/4-farbig, 2'000 Ex.\",\n      \"quantity\": 2000.0,\n      \"unit_price\": 0.21,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 420.0\n    },\n    {\n      \"description\": \"Broschüre A4, 16 Seiten, 500 Ex.\",\n      \"quantity\": 500.0,\n      \"unit_price\": 3.4,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1700.0\n    },\n    {\n      \"description\": \"Gestaltung und Satz\",\n      \"quantity\": 4.0,\n      \"unit_price\": 120.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 480.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 2600.0,\n      \"vat_amount\": 210.6\n    }\n  ],\n  \"subtotal_net\": 2600.0,\n  \"total_vat\": 210.6,\n  \"total_gross\": 2810.6,\n  \"iban\": \"CH1030808526018159083\",\n  \"payment_reference\": \"12 15472 80385 28084 14852 53888\",\n  \"related_document\": \"2026-0418\",\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "payment_reminder",
+     "language": "de",
+     "supplier_name": "Druckerei Aare AG",
+     "supplier_address": "Mattenenge 12 · 3011 Bern",
+     "supplier_vat_id": "CHE-016.613.183 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-0418",
+     "invoice_date": "2026-09-28",
+     "due_date": "2026-10-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+       "quantity": 2000,
+       "unit_price": 0.21,
+       "vat_rate": 8.1,
+       "line_amount": 420
+      },
+      {
+       "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+       "quantity": 500,
+       "unit_price": 3.4,
+       "vat_rate": 8.1,
+       "line_amount": 1700
+      },
+      {
+       "description": "Gestaltung und Satz",
+       "quantity": 4,
+       "unit_price": 120,
+       "vat_rate": 8.1,
+       "line_amount": 480
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 2600,
+       "vat_amount": 210.6
+      }
+     ],
+     "subtotal_net": 2600,
+     "total_vat": 210.6,
+     "total_gross": 2810.6,
+     "iban": "CH1030808526018159083",
+     "payment_reference": "12 15472 80385 28084 14852 53888",
+     "related_document": "2026-0418",
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-007": {
+    "document_id": "inv-007",
+    "source_sha256": "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+    "source_bytes": 81671,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:22:16.997Z",
+    "latency_ms": 14194,
+    "input_tokens": 1522,
+    "output_tokens": 576,
+    "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Nettoyage Léman Services Sàrl\",\n  \"supplier_address\": \"Chemin de Malley 3 · 1007 Lausanne\",\n  \"supplier_vat_id\": \"CHE-366.712.765 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-09-112\",\n  \"invoice_date\": \"2026-09-30\",\n  \"due_date\": \"2026-10-30\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Nettoyage des bureaux, septembre 2026 (forfait)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 1200.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1200.0\n    },\n    {\n      \"description\": \"Nettoyage des vitres\",\n      \"quantity\": 1.0,\n      \"unit_price\": 280.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 280.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1480.0,\n      \"vat_amount\": 119.88\n    }\n  ],\n  \"subtotal_net\": 1480.0,\n  \"total_vat\": 119.88,\n  \"total_gross\": 1599.88,\n  \"iban\": \"CH9608686459571177774\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Nettoyage Léman Services Sàrl",
+     "supplier_address": "Chemin de Malley 3 · 1007 Lausanne",
+     "supplier_vat_id": "CHE-366.712.765 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-09-112",
+     "invoice_date": "2026-09-30",
+     "due_date": "2026-10-30",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Nettoyage des bureaux, septembre 2026 (forfait)",
+       "quantity": 1,
+       "unit_price": 1200,
+       "vat_rate": 8.1,
+       "line_amount": 1200
+      },
+      {
+       "description": "Nettoyage des vitres",
+       "quantity": 1,
+       "unit_price": 280,
+       "vat_rate": 8.1,
+       "line_amount": 280
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1480,
+       "vat_amount": 119.88
+      }
+     ],
+     "subtotal_net": 1480,
+     "total_vat": 119.88,
+     "total_gross": 1599.88,
+     "iban": "CH9608686459571177774",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-008": {
+    "document_id": "inv-008",
+    "source_sha256": "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+    "source_bytes": 85196,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:22:26.985Z",
+    "latency_ms": 9981,
+    "input_tokens": 1522,
+    "output_tokens": 398,
+    "raw_response": "{\"document_type\":\"invoice\",\"language\":\"de\",\"supplier_name\":\"Softwarehaus Nord GmbH\",\"supplier_address\":\"Großer Burstah 31 · 20457 Hamburg · Deutschland\",\"supplier_vat_id\":\"DE842684656\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026-1093\",\"invoice_date\":\"2026-10-01\",\"due_date\":\"2026-10-15\",\"currency\":\"EUR\",\"prices_include_vat\":false,\"reverse_charge\":true,\"lines\":[{\"description\":\"Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027\",\"quantity\":10.0,\"unit_price\":240.0,\"vat_rate\":0.0,\"line_amount\":2400.0},{\"description\":\"Onboarding-Workshop (remote, 1 Tag)\",\"quantity\":1.0,\"unit_price\":600.0,\"vat_rate\":0.0,\"line_amount\":600.0}],\"vat_summary\":[{\"rate\":0.0,\"base\":3000.0,\"vat_amount\":0.0}],\"subtotal_net\":3000.0,\"total_vat\":0.0,\"total_gross\":3000.0,\"iban\":\"DE68321223307924402685\",\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "de",
+     "supplier_name": "Softwarehaus Nord GmbH",
+     "supplier_address": "Großer Burstah 31 · 20457 Hamburg · Deutschland",
+     "supplier_vat_id": "DE842684656",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026-1093",
+     "invoice_date": "2026-10-01",
+     "due_date": "2026-10-15",
+     "currency": "EUR",
+     "prices_include_vat": false,
+     "reverse_charge": true,
+     "lines": [
+      {
+       "description": "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+       "quantity": 10,
+       "unit_price": 240,
+       "vat_rate": 0,
+       "line_amount": 2400
+      },
+      {
+       "description": "Onboarding-Workshop (remote, 1 Tag)",
+       "quantity": 1,
+       "unit_price": 600,
+       "vat_rate": 0,
+       "line_amount": 600
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 0,
+       "base": 3000,
+       "vat_amount": 0
+      }
+     ],
+     "subtotal_net": 3000,
+     "total_vat": 0,
+     "total_gross": 3000,
+     "iban": "DE68321223307924402685",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-009": {
+    "document_id": "inv-009",
+    "source_sha256": "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+    "source_bytes": 65489,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:23:21.353Z",
+    "latency_ms": 44789,
+    "input_tokens": 1522,
+    "output_tokens": 325,
+    "raw_response": "{\"document_type\":\"credit_note\",\"language\":\"de\",\"supplier_name\":\"Elektro Brunner GmbH\",\"supplier_address\":\"Hardstrasse 210 · 8005 Zürich\",\"supplier_vat_id\":\"CHE-625.276.018 MWST\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"GS-26-0044\",\"invoice_date\":\"2026-10-05\",\"due_date\":null,\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Rücknahme Leuchten (2 Stk., unbenutzt)\",\"quantity\":-2.0,\"unit_price\":85.0,\"vat_rate\":8.1,\"line_amount\":-170.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":-170.0,\"vat_amount\":-13.77}],\"subtotal_net\":-170.0,\"total_vat\":-13.77,\"total_gross\":-183.77,\"iban\":null,\"payment_reference\":null,\"related_document\":\"RE-26-00731\",\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "credit_note",
+     "language": "de",
+     "supplier_name": "Elektro Brunner GmbH",
+     "supplier_address": "Hardstrasse 210 · 8005 Zürich",
+     "supplier_vat_id": "CHE-625.276.018 MWST",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "GS-26-0044",
+     "invoice_date": "2026-10-05",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Rücknahme Leuchten (2 Stk., unbenutzt)",
+       "quantity": -2,
+       "unit_price": 85,
+       "vat_rate": 8.1,
+       "line_amount": -170
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": -170,
+       "vat_amount": -13.77
+      }
+     ],
+     "subtotal_net": -170,
+     "total_vat": -13.77,
+     "total_gross": -183.77,
+     "iban": null,
+     "payment_reference": null,
+     "related_document": "RE-26-00731",
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-010": {
+    "document_id": "inv-010",
+    "source_sha256": "7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1",
+    "source_bytes": 28010,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:23:30.433Z",
+    "latency_ms": 9077,
+    "input_tokens": 1540,
+    "output_tokens": 338,
+    "raw_response": "{\"document_type\":\"receipt\",\"language\":\"fr\",\"supplier_name\":\"KIOSK DE LA GARE\",\"supplier_address\":\"Place de la Gare 1\\n1003 Lausanne\",\"supplier_vat_id\":\"CHE-721.590.108\",\"buyer_name\":null,\"invoice_number\":\"004417\",\"invoice_date\":\"2026-10-06\",\"due_date\":null,\"currency\":\"CHF\",\"prices_include_vat\":true,\"reverse_charge\":false,\"lines\":[{\"description\":\"Café crème\",\"quantity\":2.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":8.4},{\"description\":\"Croissant\",\"quantity\":2.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":4.6},{\"description\":\"Eau minérale 50 cl\",\"quantity\":1.0,\"unit_price\":null,\"vat_rate\":null,\"line_amount\":2.9}],\"vat_summary\":[{\"rate\":2.6,\"base\":null,\"vat_amount\":0.4}],\"subtotal_net\":null,\"total_vat\":0.4,\"total_gross\":15.9,\"iban\":null,\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":0.99,\"invoice_number\":0.98,\"invoice_date\":0.99,\"total_gross\":0.99,\"iban\":1.0,\"lines\":0.98},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "receipt",
+     "language": "fr",
+     "supplier_name": "KIOSK DE LA GARE",
+     "supplier_address": "Place de la Gare 1\n1003 Lausanne",
+     "supplier_vat_id": "CHE-721.590.108",
+     "buyer_name": null,
+     "invoice_number": "004417",
+     "invoice_date": "2026-10-06",
+     "due_date": null,
+     "currency": "CHF",
+     "prices_include_vat": true,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Café crème",
+       "quantity": 2,
+       "unit_price": null,
+       "vat_rate": null,
+       "line_amount": 8.4
+      },
+      {
+       "description": "Croissant",
+       "quantity": 2,
+       "unit_price": null,
+       "vat_rate": null,
+       "line_amount": 4.6
+      },
+      {
+       "description": "Eau minérale 50 cl",
+       "quantity": 1,
+       "unit_price": null,
+       "vat_rate": null,
+       "line_amount": 2.9
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 2.6,
+       "base": null,
+       "vat_amount": 0.4
+      }
+     ],
+     "subtotal_net": null,
+     "total_vat": 0.4,
+     "total_gross": 15.9,
+     "iban": null,
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 0.99,
+      "invoice_number": 0.98,
+      "invoice_date": 0.99,
+      "total_gross": 0.99,
+      "iban": 1,
+      "lines": 0.98
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-011": {
+    "document_id": "inv-011",
+    "source_sha256": "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+    "source_bytes": 99452,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:24:14.378Z",
+    "latency_ms": 12020,
+    "input_tokens": 1522,
+    "output_tokens": 380,
+    "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Transports Rhône SA\",\"supplier_address\":\"Rue du Simplon 19 · 1920 Martigny\",\"supplier_vat_id\":\"CHE-617.603.138 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"TR-2026-2291\",\"invoice_date\":\"2026-10-07\",\"due_date\":\"2026-11-06\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Transport mobilier Lausanne - Genève\",\"quantity\":1.0,\"unit_price\":780.0,\"vat_rate\":8.1,\"line_amount\":780.0},{\"description\":\"Manutention (2 personnes, 3 h)\",\"quantity\":6.0,\"unit_price\":65.0,\"vat_rate\":8.1,\"line_amount\":390.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":1170.0,\"vat_amount\":94.77}],\"subtotal_net\":1170.0,\"total_vat\":94.77,\"total_gross\":1264.77,\"iban\":\"CH1608440959289078666\",\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Transports Rhône SA",
+     "supplier_address": "Rue du Simplon 19 · 1920 Martigny",
+     "supplier_vat_id": "CHE-617.603.138 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "TR-2026-2291",
+     "invoice_date": "2026-10-07",
+     "due_date": "2026-11-06",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Transport mobilier Lausanne - Genève",
+       "quantity": 1,
+       "unit_price": 780,
+       "vat_rate": 8.1,
+       "line_amount": 780
+      },
+      {
+       "description": "Manutention (2 personnes, 3 h)",
+       "quantity": 6,
+       "unit_price": 65,
+       "vat_rate": 8.1,
+       "line_amount": 390
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 1170,
+       "vat_amount": 94.77
+      }
+     ],
+     "subtotal_net": 1170,
+     "total_vat": 94.77,
+     "total_gross": 1264.77,
+     "iban": "CH1608440959289078666",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   },
+   "inv-012": {
+    "document_id": "inv-012",
+    "source_sha256": "15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746",
+    "source_bytes": 59937,
+    "mime_type": "image/jpeg",
+    "model": "gemini-3.8-flash",
+    "prompt_version": "ap-extract/v4",
+    "extracted_at": "2026-10-15T09:24:32.981Z",
+    "latency_ms": 8504,
+    "input_tokens": 1522,
+    "output_tokens": 375,
+    "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Papeterie Rive SA\",\"supplier_address\":\"Rue du Rhône 88 · 1204 Genève\",\"supplier_vat_id\":\"CHE-710.497.462 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026/601\",\"invoice_date\":\"2026-10-09\",\"due_date\":\"2026-11-08\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Enveloppes C5, boîte de 500\",\"quantity\":10.0,\"unit_price\":12.0,\"vat_rate\":8.1,\"line_amount\":120.0},{\"description\":\"Stylos à bille bleus\",\"quantity\":50.0,\"unit_price\":1.8,\"vat_rate\":8.1,\"line_amount\":90.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":210.0,\"vat_amount\":17.01}],\"subtotal_net\":210.0,\"total_vat\":17.01,\"total_gross\":227.01,\"iban\":\"CH3900483928159013962\",\"payment_reference\":null,\"related_document\":null,\"field_confidence\":{\"supplier_name\":1.0,\"invoice_number\":1.0,\"invoice_date\":1.0,\"total_gross\":1.0,\"iban\":1.0,\"lines\":1.0},\"uncertain\":[]}",
+    "parsed": {
+     "document_type": "invoice",
+     "language": "fr",
+     "supplier_name": "Papeterie Rive SA",
+     "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+     "supplier_vat_id": "CHE-710.497.462 TVA",
+     "buyer_name": "Atelier Lémanique Sàrl",
+     "invoice_number": "2026/601",
+     "invoice_date": "2026-10-09",
+     "due_date": "2026-11-08",
+     "currency": "CHF",
+     "prices_include_vat": false,
+     "reverse_charge": false,
+     "lines": [
+      {
+       "description": "Enveloppes C5, boîte de 500",
+       "quantity": 10,
+       "unit_price": 12,
+       "vat_rate": 8.1,
+       "line_amount": 120
+      },
+      {
+       "description": "Stylos à bille bleus",
+       "quantity": 50,
+       "unit_price": 1.8,
+       "vat_rate": 8.1,
+       "line_amount": 90
+      }
+     ],
+     "vat_summary": [
+      {
+       "rate": 8.1,
+       "base": 210,
+       "vat_amount": 17.01
+      }
+     ],
+     "subtotal_net": 210,
+     "total_vat": 17.01,
+     "total_gross": 227.01,
+     "iban": "CH3900483928159013962",
+     "payment_reference": null,
+     "related_document": null,
+     "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+     },
+     "uncertain": []
+    },
+    "parse_error": null
+   }
+  }
+ }
+}

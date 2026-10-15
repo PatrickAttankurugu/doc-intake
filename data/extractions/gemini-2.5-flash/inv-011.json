@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-011",
+  "source_sha256": "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+  "source_bytes": 99452,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:13:18.422Z",
+  "latency_ms": 10310,
+  "input_tokens": 646,
+  "output_tokens": 567,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Transports Rhône SA\",\n  \"supplier_address\": \"Rue du Simplon 19 - 1920 Martigny\",\n  \"supplier_vat_id\": \"CHE-617.603.138 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"TR-2026-2291\",\n  \"invoice_date\": \"2026-10-07\",\n  \"due_date\": \"2026-11-06\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Transport mobilier Lausanne - Genève\",\n      \"quantity\": 1.0,\n      \"unit_price\": 780.00,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 780.00\n    },\n    {\n      \"description\": \"Manutention (2 personnes, 3 h)\",\n      \"quantity\": 6.0,\n      \"unit_price\": 65.00,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 390.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1170.00,\n      \"vat_amount\": 94.77\n    }\n  ],\n  \"subtotal_net\": 1170.00,\n  \"total_vat\": 94.77,\n  \"total_gross\": 1264.77,\n  \"iban\": \"CH1608440959289078666\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Transports Rhône SA",
+    "supplier_address": "Rue du Simplon 19 - 1920 Martigny",
+    "supplier_vat_id": "CHE-617.603.138 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "TR-2026-2291",
+    "invoice_date": "2026-10-07",
+    "due_date": "2026-11-06",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Transport mobilier Lausanne - Genève",
+        "quantity": 1,
+        "unit_price": 780,
+        "vat_rate": 8.1,
+        "net_amount": 780
+      },
+      {
+        "description": "Manutention (2 personnes, 3 h)",
+        "quantity": 6,
+        "unit_price": 65,
+        "vat_rate": 8.1,
+        "net_amount": 390
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1170,
+        "vat_amount": 94.77
+      }
+    ],
+    "subtotal_net": 1170,
+    "total_vat": 94.77,
+    "total_gross": 1264.77,
+    "iban": "CH1608440959289078666",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

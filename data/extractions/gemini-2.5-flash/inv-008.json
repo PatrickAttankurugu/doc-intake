@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-008",
+  "source_sha256": "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+  "source_bytes": 85196,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:12:36.813Z",
+  "latency_ms": 9413,
+  "input_tokens": 646,
+  "output_tokens": 467,
+  "raw_response": "{\"document_type\": \"invoice\", \"language\": \"de\", \"supplier_name\": \"Softwarehaus Nord GmbH\", \"supplier_address\": \"Großer Burstah 31 20457 Hamburg Deutschland\", \"supplier_vat_id\": \"DE842684656\", \"buyer_name\": \"Atelier Lémanique Sàrl\", \"invoice_number\": \"2026-1093\", \"invoice_date\": \"2026-10-01\", \"due_date\": \"2026-10-15\", \"currency\": \"EUR\", \"prices_include_vat\": false, \"reverse_charge\": true, \"lines\": [{\"description\": \"Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027\", \"quantity\": 10.0, \"unit_price\": 240.0, \"vat_rate\": 0.0, \"net_amount\": 2400.0}, {\"description\": \"Onboarding-Workshop (remote, 1 Tag)\", \"quantity\": 1.0, \"unit_price\": 600.0, \"vat_rate\": 0.0, \"net_amount\": 600.0}], \"vat_summary\": [{\"rate\": 0.0, \"base\": 3000.0, \"vat_amount\": 0.0}], \"subtotal_net\": 3000.0, \"total_vat\": 0.0, \"total_gross\": 3000.0, \"iban\": \"DE68321223307924402685\", \"payment_reference\": null, \"related_document\": null, \"field_confidence\": {\"supplier_name\": 1.0, \"invoice_number\": 1.0, \"invoice_date\": 1.0, \"total_gross\": 1.0, \"iban\": 1.0, \"lines\": 1.0}, \"uncertain\": []}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "de",
+    "supplier_name": "Softwarehaus Nord GmbH",
+    "supplier_address": "Großer Burstah 31 20457 Hamburg Deutschland",
+    "supplier_vat_id": "DE842684656",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-1093",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-10-15",
+    "currency": "EUR",
+    "prices_include_vat": false,
+    "reverse_charge": true,
+    "lines": [
+      {
+        "description": "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+        "quantity": 10,
+        "unit_price": 240,
+        "vat_rate": 0,
+        "net_amount": 2400
+      },
+      {
+        "description": "Onboarding-Workshop (remote, 1 Tag)",
+        "quantity": 1,
+        "unit_price": 600,
+        "vat_rate": 0,
+        "net_amount": 600
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 0,
+        "base": 3000,
+        "vat_amount": 0
+      }
+    ],
+    "subtotal_net": 3000,
+    "total_vat": 0,
+    "total_gross": 3000,
+    "iban": "DE68321223307924402685",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

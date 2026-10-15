@@ -1,0 +1,590 @@
+[
+  {
+    "id": "inv-001",
+    "file": "/docs/inv-001.jpg",
+    "received_at": "2026-09-02T08:14:00Z",
+    "channel": "email (PDF)",
+    "condition": "digital",
+    "scenario": "Clean German invoice with a Swiss QR-bill payment slip.",
+    "expected_route": "approve",
+    "expected_flags": [],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Druckerei Aare AG",
+      "supplier_vat_id": "CHE-016.613.183",
+      "invoice_number": "2026-0418",
+      "invoice_date": "2026-09-01",
+      "due_date": "2026-09-11",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+          "quantity": 2000.0,
+          "unit_price": 0.21,
+          "vat_rate": 8.1,
+          "line_amount": 420.0
+        },
+        {
+          "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+          "quantity": 500.0,
+          "unit_price": 3.4,
+          "vat_rate": 8.1,
+          "line_amount": 1700.0
+        },
+        {
+          "description": "Gestaltung und Satz",
+          "quantity": 4.0,
+          "unit_price": 120.0,
+          "vat_rate": 8.1,
+          "line_amount": 480.0
+        }
+      ],
+      "subtotal_net": 2600.0,
+      "total_vat": 210.6,
+      "total_gross": 2810.6,
+      "iban": "CH1030808526018159083",
+      "payment_reference": "121547280385280841485253888",
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-002",
+    "file": "/docs/inv-002.jpg",
+    "received_at": "2026-09-09T10:02:00Z",
+    "channel": "paper, scanned",
+    "condition": "scan",
+    "scenario": "French catering invoice mixing the 2.6% food rate and the 8.1% service rate. Scanned at an angle.",
+    "expected_route": "approve",
+    "expected_flags": [],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Boulangerie du Flon Sàrl",
+      "supplier_vat_id": "CHE-948.219.932",
+      "invoice_number": "F-26-1187",
+      "invoice_date": "2026-09-08",
+      "due_date": "2026-10-08",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Plateaux de mini-sandwiches (40 pièces)",
+          "quantity": 3.0,
+          "unit_price": 64.0,
+          "vat_rate": 2.6,
+          "line_amount": 192.0
+        },
+        {
+          "description": "Viennoiseries assorties",
+          "quantity": 60.0,
+          "unit_price": 2.2,
+          "vat_rate": 2.6,
+          "line_amount": 132.0
+        },
+        {
+          "description": "Jus de fruits frais 1 L",
+          "quantity": 12.0,
+          "unit_price": 4.5,
+          "vat_rate": 2.6,
+          "line_amount": 54.0
+        },
+        {
+          "description": "Service traiteur et mise en place (heures)",
+          "quantity": 2.0,
+          "unit_price": 55.0,
+          "vat_rate": 8.1,
+          "line_amount": 110.0
+        },
+        {
+          "description": "Livraison",
+          "quantity": 1.0,
+          "unit_price": 25.0,
+          "vat_rate": 8.1,
+          "line_amount": 25.0
+        }
+      ],
+      "subtotal_net": 513.0,
+      "total_vat": null,
+      "total_gross": 533.77,
+      "iban": "CH8909000609139099603",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-003",
+    "file": "/docs/inv-003.jpg",
+    "received_at": "2026-09-15T07:40:00Z",
+    "channel": "phone photo (expense)",
+    "condition": "photo",
+    "scenario": "Hotel folio with the 3.8% lodging rate, the 8.1% standard rate and a VAT-exempt tourist tax. Phone photo.",
+    "expected_route": "approve",
+    "expected_flags": [],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Hôtel des Alpes SA",
+      "supplier_vat_id": "CHE-797.543.236",
+      "invoice_number": "88213",
+      "invoice_date": "2026-09-14",
+      "due_date": null,
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Chambre double, 2 nuits",
+          "quantity": 2.0,
+          "unit_price": 185.0,
+          "vat_rate": 3.8,
+          "line_amount": 370.0
+        },
+        {
+          "description": "Petit-déjeuner",
+          "quantity": 4.0,
+          "unit_price": 22.0,
+          "vat_rate": 3.8,
+          "line_amount": 88.0
+        },
+        {
+          "description": "Minibar",
+          "quantity": 1.0,
+          "unit_price": 18.5,
+          "vat_rate": 8.1,
+          "line_amount": 18.5
+        },
+        {
+          "description": "Parking",
+          "quantity": 2.0,
+          "unit_price": 15.0,
+          "vat_rate": 8.1,
+          "line_amount": 30.0
+        },
+        {
+          "description": "Taxe de séjour (non soumise à la TVA)",
+          "quantity": 4.0,
+          "unit_price": 3.5,
+          "vat_rate": 0.0,
+          "line_amount": 14.0
+        }
+      ],
+      "subtotal_net": 520.5,
+      "total_vat": null,
+      "total_gross": 541.83,
+      "iban": "CH9800765518190937865",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-004",
+    "file": "/docs/inv-004.jpg",
+    "received_at": "2026-09-23T13:20:00Z",
+    "channel": "email (scan)",
+    "condition": "scan_light",
+    "scenario": "Arithmetic is correct, but the supplier still charges 7.7% VAT, a rate that ended on 31 Dec 2023.",
+    "expected_route": "review",
+    "expected_flags": [
+      "vat_rate_valid"
+    ],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Elektro Brunner GmbH",
+      "supplier_vat_id": "CHE-625.276.018",
+      "invoice_number": "RE-26-00731",
+      "invoice_date": "2026-09-22",
+      "due_date": "2026-10-22",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Installation Bürobeleuchtung LED",
+          "quantity": 1.0,
+          "unit_price": 1850.0,
+          "vat_rate": 7.7,
+          "line_amount": 1850.0
+        },
+        {
+          "description": "Material (Leuchten, Kabel, Kleinmaterial)",
+          "quantity": 1.0,
+          "unit_price": 940.0,
+          "vat_rate": 7.7,
+          "line_amount": 940.0
+        },
+        {
+          "description": "Anfahrt Pauschale",
+          "quantity": 1.0,
+          "unit_price": 65.0,
+          "vat_rate": 7.7,
+          "line_amount": 65.0
+        }
+      ],
+      "subtotal_net": 2855.0,
+      "total_vat": 219.84,
+      "total_gross": 3074.84,
+      "iban": "CH6700700194875749118",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-005",
+    "file": "/docs/inv-005.jpg",
+    "received_at": "2026-09-25T09:05:00Z",
+    "channel": "paper, scanned",
+    "condition": "scan",
+    "scenario": "The lines add up to CHF 1'240.00 but the invoice prints a subtotal of 1'420.00 and charges VAT on it.",
+    "expected_route": "review",
+    "expected_flags": [
+      "line_sum"
+    ],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Papeterie Rive SA",
+      "supplier_vat_id": "CHE-710.497.462",
+      "invoice_number": "2026/553",
+      "invoice_date": "2026-09-24",
+      "due_date": "2026-10-24",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Papier A4 80 g, carton 5 x 500 feuilles",
+          "quantity": 12.0,
+          "unit_price": 38.5,
+          "vat_rate": 8.1,
+          "line_amount": 462.0
+        },
+        {
+          "description": "Classeurs fédéraux A4",
+          "quantity": 40.0,
+          "unit_price": 6.2,
+          "vat_rate": 8.1,
+          "line_amount": 248.0
+        },
+        {
+          "description": "Cartouches toner noir",
+          "quantity": 4.0,
+          "unit_price": 132.5,
+          "vat_rate": 8.1,
+          "line_amount": 530.0
+        }
+      ],
+      "subtotal_net": 1420.0,
+      "total_vat": 115.02,
+      "total_gross": 1535.02,
+      "iban": "CH8900788895559797114",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-006",
+    "file": "/docs/inv-006.jpg",
+    "received_at": "2026-09-29T15:47:00Z",
+    "channel": "phone photo (forwarded)",
+    "condition": "photo",
+    "scenario": "A payment reminder for invoice 2026-0418, which is already in the inbox. Paying both would pay twice.",
+    "expected_route": "hold",
+    "expected_flags": [
+      "duplicate"
+    ],
+    "truth": {
+      "document_type": "payment_reminder",
+      "supplier_name": "Druckerei Aare AG",
+      "supplier_vat_id": "CHE-016.613.183",
+      "invoice_number": "2026-0418",
+      "invoice_date": "2026-09-28",
+      "due_date": "2026-10-08",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+          "quantity": 2000.0,
+          "unit_price": 0.21,
+          "vat_rate": 8.1,
+          "line_amount": 420.0
+        },
+        {
+          "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+          "quantity": 500.0,
+          "unit_price": 3.4,
+          "vat_rate": 8.1,
+          "line_amount": 1700.0
+        },
+        {
+          "description": "Gestaltung und Satz",
+          "quantity": 4.0,
+          "unit_price": 120.0,
+          "vat_rate": 8.1,
+          "line_amount": 480.0
+        }
+      ],
+      "subtotal_net": 2600.0,
+      "total_vat": 210.6,
+      "total_gross": 2810.6,
+      "iban": "CH1030808526018159083",
+      "payment_reference": "121547280385280841485253888",
+      "related_document": "2026-0418"
+    }
+  },
+  {
+    "id": "inv-007",
+    "file": "/docs/inv-007.jpg",
+    "received_at": "2026-10-01T06:58:00Z",
+    "channel": "email (PDF)",
+    "condition": "digital",
+    "scenario": "A known supplier's invoice says it has new bank details. The IBAN is valid but has never been on file.",
+    "expected_route": "hold",
+    "expected_flags": [
+      "bank_account_history"
+    ],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Nettoyage Léman Services Sàrl",
+      "supplier_vat_id": "CHE-366.712.765",
+      "invoice_number": "2026-09-112",
+      "invoice_date": "2026-09-30",
+      "due_date": "2026-10-30",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Nettoyage des bureaux, septembre 2026 (forfait)",
+          "quantity": 1.0,
+          "unit_price": 1200.0,
+          "vat_rate": 8.1,
+          "line_amount": 1200.0
+        },
+        {
+          "description": "Nettoyage des vitres",
+          "quantity": 1.0,
+          "unit_price": 280.0,
+          "vat_rate": 8.1,
+          "line_amount": 280.0
+        }
+      ],
+      "subtotal_net": 1480.0,
+      "total_vat": 119.88,
+      "total_gross": 1599.88,
+      "iban": "CH9608686459571177774",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-008",
+    "file": "/docs/inv-008.jpg",
+    "received_at": "2026-10-02T11:30:00Z",
+    "channel": "email (PDF)",
+    "condition": "digital",
+    "scenario": "Foreign supplier invoicing in EUR with German number formatting and reverse charge. No Swiss VAT on the invoice.",
+    "expected_route": "approve",
+    "expected_flags": [],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Softwarehaus Nord GmbH",
+      "supplier_vat_id": "DE842684656",
+      "invoice_number": "2026-1093",
+      "invoice_date": "2026-10-01",
+      "due_date": "2026-10-15",
+      "currency": "EUR",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+          "quantity": 10.0,
+          "unit_price": 240.0,
+          "vat_rate": 0.0,
+          "line_amount": 2400.0
+        },
+        {
+          "description": "Onboarding-Workshop (remote, 1 Tag)",
+          "quantity": 1.0,
+          "unit_price": 600.0,
+          "vat_rate": 0.0,
+          "line_amount": 600.0
+        }
+      ],
+      "subtotal_net": 3000.0,
+      "total_vat": 0.0,
+      "total_gross": 3000.0,
+      "iban": "DE68321223307924402685",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-009",
+    "file": "/docs/inv-009.jpg",
+    "received_at": "2026-10-06T08:10:00Z",
+    "channel": "email (scan)",
+    "condition": "scan_light",
+    "scenario": "A credit note with negative amounts, linked to invoice RE-26-00731.",
+    "expected_route": "approve",
+    "expected_flags": [],
+    "truth": {
+      "document_type": "credit_note",
+      "supplier_name": "Elektro Brunner GmbH",
+      "supplier_vat_id": "CHE-625.276.018",
+      "invoice_number": "GS-26-0044",
+      "invoice_date": "2026-10-05",
+      "due_date": null,
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Rücknahme Leuchten (2 Stk., unbenutzt)",
+          "quantity": -2.0,
+          "unit_price": 85.0,
+          "vat_rate": 8.1,
+          "line_amount": -170.0
+        }
+      ],
+      "subtotal_net": -170.0,
+      "total_vat": -13.77,
+      "total_gross": -183.77,
+      "iban": null,
+      "payment_reference": null,
+      "related_document": "RE-26-00731"
+    }
+  },
+  {
+    "id": "inv-010",
+    "file": "/docs/inv-010.jpg",
+    "received_at": "2026-10-07T17:22:00Z",
+    "channel": "phone photo (expense)",
+    "condition": "receipt_photo",
+    "scenario": "A crumpled till receipt from a vendor that is not in the supplier master. Prices include VAT.",
+    "expected_route": "review",
+    "expected_flags": [
+      "supplier_match"
+    ],
+    "truth": {
+      "document_type": "receipt",
+      "supplier_name": "Kiosk de la Gare",
+      "supplier_vat_id": "CHE-721.590.108",
+      "invoice_number": "004417",
+      "invoice_date": "2026-10-06",
+      "due_date": null,
+      "currency": "CHF",
+      "prices_include_vat": true,
+      "lines": [
+        {
+          "description": "Café crème",
+          "quantity": 2.0,
+          "unit_price": null,
+          "vat_rate": null,
+          "line_amount": 8.4
+        },
+        {
+          "description": "Croissant",
+          "quantity": 2.0,
+          "unit_price": null,
+          "vat_rate": null,
+          "line_amount": 4.6
+        },
+        {
+          "description": "Eau minérale 50 cl",
+          "quantity": 1.0,
+          "unit_price": null,
+          "vat_rate": null,
+          "line_amount": 2.9
+        }
+      ],
+      "subtotal_net": null,
+      "total_vat": 0.4,
+      "total_gross": 15.9,
+      "iban": null,
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-011",
+    "file": "/docs/inv-011.jpg",
+    "received_at": "2026-10-08T09:44:00Z",
+    "channel": "paper, scanned",
+    "condition": "scan",
+    "scenario": "The IBAN printed on the invoice has two adjacent digits swapped, so its checksum fails.",
+    "expected_route": "review",
+    "expected_flags": [
+      "iban_checksum"
+    ],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Transports Rhône SA",
+      "supplier_vat_id": "CHE-617.603.138",
+      "invoice_number": "TR-2026-2291",
+      "invoice_date": "2026-10-07",
+      "due_date": "2026-11-06",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Transport mobilier Lausanne - Genève",
+          "quantity": 1.0,
+          "unit_price": 780.0,
+          "vat_rate": 8.1,
+          "line_amount": 780.0
+        },
+        {
+          "description": "Manutention (2 personnes, 3 h)",
+          "quantity": 6.0,
+          "unit_price": 65.0,
+          "vat_rate": 8.1,
+          "line_amount": 390.0
+        }
+      ],
+      "subtotal_net": 1170.0,
+      "total_vat": 94.77,
+      "total_gross": 1264.77,
+      "iban": "CH1608440959289078666",
+      "payment_reference": null,
+      "related_document": null
+    }
+  },
+  {
+    "id": "inv-012",
+    "file": "/docs/inv-012.jpg",
+    "received_at": "2026-10-10T14:03:00Z",
+    "channel": "email (PDF)",
+    "condition": "digital",
+    "scenario": "A regular supplier, but the invoice carries the bank account it closed in March 2025. Only visible with supplier history (SCD type 2).",
+    "expected_route": "hold",
+    "expected_flags": [
+      "bank_account_history"
+    ],
+    "truth": {
+      "document_type": "invoice",
+      "supplier_name": "Papeterie Rive SA",
+      "supplier_vat_id": "CHE-710.497.462",
+      "invoice_number": "2026/601",
+      "invoice_date": "2026-10-09",
+      "due_date": "2026-11-08",
+      "currency": "CHF",
+      "prices_include_vat": false,
+      "lines": [
+        {
+          "description": "Enveloppes C5, boîte de 500",
+          "quantity": 10.0,
+          "unit_price": 12.0,
+          "vat_rate": 8.1,
+          "line_amount": 120.0
+        },
+        {
+          "description": "Stylos à bille bleus",
+          "quantity": 50.0,
+          "unit_price": 1.8,
+          "vat_rate": 8.1,
+          "line_amount": 90.0
+        }
+      ],
+      "subtotal_net": 210.0,
+      "total_vat": 17.01,
+      "total_gross": 227.01,
+      "iban": "CH3900483928159013962",
+      "payment_reference": null,
+      "related_document": null
+    }
+  }
+]

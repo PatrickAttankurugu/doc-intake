@@ -1,0 +1,73 @@
+{
+  "document_id": "inv-005",
+  "source_sha256": "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+  "source_bytes": 99584,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash-lite",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:16:56.913Z",
+  "latency_ms": 2657,
+  "input_tokens": 688,
+  "output_tokens": 636,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Papeterie Rive SA\",\n  \"supplier_address\": \"Rue du Rhône 88 · 1204 Genève\",\n  \"supplier_vat_id\": \"CHE-710.497.462 TVA\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026/553\",\n  \"invoice_date\": \"2026-09-24\",\n  \"due_date\": \"2026-10-24\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Papier A4 80 g, carton 5 x 500 feuilles\",\n      \"quantity\": 12.0,\n      \"unit_price\": 38.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 462.0\n    },\n    {\n      \"description\": \"Classeurs fédéraux A4\",\n      \"quantity\": 40.0,\n      \"unit_price\": 6.2,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 248.0\n    },\n    {\n      \"description\": \"Cartouches toner noir\",\n      \"quantity\": 4.0,\n      \"unit_price\": 132.5,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 530.0\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1420.0,\n      \"vat_amount\": 115.02\n    }\n  ],\n  \"subtotal_net\": 1420.0,\n  \"total_vat\": 115.02,\n  \"total_gross\": 1535.02,\n  \"iban\": \"CH8900788895559797114\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Papeterie Rive SA",
+    "supplier_address": "Rue du Rhône 88 · 1204 Genève",
+    "supplier_vat_id": "CHE-710.497.462 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026/553",
+    "invoice_date": "2026-09-24",
+    "due_date": "2026-10-24",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton 5 x 500 feuilles",
+        "quantity": 12,
+        "unit_price": 38.5,
+        "vat_rate": 8.1,
+        "line_amount": 462
+      },
+      {
+        "description": "Classeurs fédéraux A4",
+        "quantity": 40,
+        "unit_price": 6.2,
+        "vat_rate": 8.1,
+        "line_amount": 248
+      },
+      {
+        "description": "Cartouches toner noir",
+        "quantity": 4,
+        "unit_price": 132.5,
+        "vat_rate": 8.1,
+        "line_amount": 530
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1420,
+        "vat_amount": 115.02
+      }
+    ],
+    "subtotal_net": 1420,
+    "total_vat": 115.02,
+    "total_gross": 1535.02,
+    "iban": "CH8900788895559797114",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

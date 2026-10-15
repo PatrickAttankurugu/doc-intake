@@ -1,0 +1,73 @@
+{
+  "document_id": "inv-004",
+  "source_sha256": "52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db",
+  "source_bytes": 71437,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:11:46.169Z",
+  "latency_ms": 11938,
+  "input_tokens": 646,
+  "output_tokens": 636,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Elektro Brunner GmbH\",\n  \"supplier_address\": \"Hardstrasse 210 8005 Zürich\",\n  \"supplier_vat_id\": \"CHE-625.276.018 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"RE-26-00731\",\n  \"invoice_date\": \"2026-09-22\",\n  \"due_date\": \"2026-10-22\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Installation Bürobeleuchtung LED\",\n      \"quantity\": 1.0,\n      \"unit_price\": 1850.00,\n      \"vat_rate\": 7.7,\n      \"net_amount\": 1850.00\n    },\n    {\n      \"description\": \"Material (Leuchten, Kabel, Kleinmaterial)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 940.00,\n      \"vat_rate\": 7.7,\n      \"net_amount\": 940.00\n    },\n    {\n      \"description\": \"Anfahrt Pauschale\",\n      \"quantity\": 1.0,\n      \"unit_price\": 65.00,\n      \"vat_rate\": 7.7,\n      \"net_amount\": 65.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 7.7,\n      \"base\": 2855.00,\n      \"vat_amount\": 219.84\n    }\n  ],\n  \"subtotal_net\": 2855.00,\n  \"total_vat\": 219.84,\n  \"total_gross\": 3074.84,\n  \"iban\": \"CH6700700194875749118\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "de",
+    "supplier_name": "Elektro Brunner GmbH",
+    "supplier_address": "Hardstrasse 210 8005 Zürich",
+    "supplier_vat_id": "CHE-625.276.018 MWST",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "RE-26-00731",
+    "invoice_date": "2026-09-22",
+    "due_date": "2026-10-22",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Installation Bürobeleuchtung LED",
+        "quantity": 1,
+        "unit_price": 1850,
+        "vat_rate": 7.7,
+        "net_amount": 1850
+      },
+      {
+        "description": "Material (Leuchten, Kabel, Kleinmaterial)",
+        "quantity": 1,
+        "unit_price": 940,
+        "vat_rate": 7.7,
+        "net_amount": 940
+      },
+      {
+        "description": "Anfahrt Pauschale",
+        "quantity": 1,
+        "unit_price": 65,
+        "vat_rate": 7.7,
+        "net_amount": 65
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 7.7,
+        "base": 2855,
+        "vat_amount": 219.84
+      }
+    ],
+    "subtotal_net": 2855,
+    "total_vat": 219.84,
+    "total_gross": 3074.84,
+    "iban": "CH6700700194875749118",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

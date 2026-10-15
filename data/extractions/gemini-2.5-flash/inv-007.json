@@ -1,0 +1,66 @@
+{
+  "document_id": "inv-007",
+  "source_sha256": "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+  "source_bytes": 81671,
+  "mime_type": "image/jpeg",
+  "model": "gemini-2.5-flash",
+  "prompt_version": "ap-extract/v3",
+  "extracted_at": "2026-10-15T09:12:27.395Z",
+  "latency_ms": 8996,
+  "input_tokens": 646,
+  "output_tokens": 580,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"fr\",\n  \"supplier_name\": \"Nettoyage Léman Services Sàrl\",\n  \"supplier_address\": \"Chemin de Malley 3 1007 Lausanne\",\n  \"supplier_vat_id\": \"CHE-366.712.765\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-09-112\",\n  \"invoice_date\": \"2026-09-30\",\n  \"due_date\": \"2026-10-30\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Nettoyage des bureaux, septembre 2026 (forfait)\",\n      \"quantity\": 1.0,\n      \"unit_price\": 1200.00,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 1200.00\n    },\n    {\n      \"description\": \"Nettoyage des vitres\",\n      \"quantity\": 1.0,\n      \"unit_price\": 280.00,\n      \"vat_rate\": 8.1,\n      \"net_amount\": 280.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 1480.00,\n      \"vat_amount\": 119.88\n    }\n  ],\n  \"subtotal_net\": 1480.00,\n  \"total_vat\": 119.88,\n  \"total_gross\": 1599.88,\n  \"iban\": \"CH9608686459571177774\",\n  \"payment_reference\": null,\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Nettoyage Léman Services Sàrl",
+    "supplier_address": "Chemin de Malley 3 1007 Lausanne",
+    "supplier_vat_id": "CHE-366.712.765",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-09-112",
+    "invoice_date": "2026-09-30",
+    "due_date": "2026-10-30",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Nettoyage des bureaux, septembre 2026 (forfait)",
+        "quantity": 1,
+        "unit_price": 1200,
+        "vat_rate": 8.1,
+        "net_amount": 1200
+      },
+      {
+        "description": "Nettoyage des vitres",
+        "quantity": 1,
+        "unit_price": 280,
+        "vat_rate": 8.1,
+        "net_amount": 280
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1480,
+        "vat_amount": 119.88
+      }
+    ],
+    "subtotal_net": 1480,
+    "total_vat": 119.88,
+    "total_gross": 1599.88,
+    "iban": "CH9608686459571177774",
+    "payment_reference": null,
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

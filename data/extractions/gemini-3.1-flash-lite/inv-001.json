@@ -1,0 +1,73 @@
+{
+  "document_id": "inv-001",
+  "source_sha256": "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+  "source_bytes": 118069,
+  "mime_type": "image/jpeg",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T09:20:33.215Z",
+  "latency_ms": 3892,
+  "input_tokens": 1522,
+  "output_tokens": 679,
+  "raw_response": "{\n  \"document_type\": \"invoice\",\n  \"language\": \"de\",\n  \"supplier_name\": \"Druckerei Aare AG\",\n  \"supplier_address\": \"Mattenenge 12 3011 Bern\",\n  \"supplier_vat_id\": \"CHE-016.613.183 MWST\",\n  \"buyer_name\": \"Atelier Lémanique Sàrl\",\n  \"invoice_number\": \"2026-0418\",\n  \"invoice_date\": \"2026-09-01\",\n  \"due_date\": \"2026-09-11\",\n  \"currency\": \"CHF\",\n  \"prices_include_vat\": false,\n  \"reverse_charge\": false,\n  \"lines\": [\n    {\n      \"description\": \"Flyer A5, 4/4-farbig, 2'000 Ex.\",\n      \"quantity\": 2000,\n      \"unit_price\": 0.21,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 420.00\n    },\n    {\n      \"description\": \"Broschüre A4, 16 Seiten, 500 Ex.\",\n      \"quantity\": 500,\n      \"unit_price\": 3.4,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 1700.00\n    },\n    {\n      \"description\": \"Gestaltung und Satz\",\n      \"quantity\": 4,\n      \"unit_price\": 120.0,\n      \"vat_rate\": 8.1,\n      \"line_amount\": 480.00\n    }\n  ],\n  \"vat_summary\": [\n    {\n      \"rate\": 8.1,\n      \"base\": 2600.00,\n      \"vat_amount\": 210.60\n    }\n  ],\n  \"subtotal_net\": 2600.00,\n  \"total_vat\": 210.60,\n  \"total_gross\": 2810.60,\n  \"iban\": \"CH1030808526018159083\",\n  \"payment_reference\": \"121547280385280841485253888\",\n  \"related_document\": null,\n  \"field_confidence\": {\n    \"supplier_name\": 1.0,\n    \"invoice_number\": 1.0,\n    \"invoice_date\": 1.0,\n    \"total_gross\": 1.0,\n    \"iban\": 1.0,\n    \"lines\": 1.0\n  },\n  \"uncertain\": []\n}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "de",
+    "supplier_name": "Druckerei Aare AG",
+    "supplier_address": "Mattenenge 12 3011 Bern",
+    "supplier_vat_id": "CHE-016.613.183 MWST",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-0418",
+    "invoice_date": "2026-09-01",
+    "due_date": "2026-09-11",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+        "quantity": 2000,
+        "unit_price": 0.21,
+        "vat_rate": 8.1,
+        "line_amount": 420
+      },
+      {
+        "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+        "quantity": 500,
+        "unit_price": 3.4,
+        "vat_rate": 8.1,
+        "line_amount": 1700
+      },
+      {
+        "description": "Gestaltung und Satz",
+        "quantity": 4,
+        "unit_price": 120,
+        "vat_rate": 8.1,
+        "line_amount": 480
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 2600,
+        "vat_amount": 210.6
+      }
+    ],
+    "subtotal_net": 2600,
+    "total_vat": 210.6,
+    "total_gross": 2810.6,
+    "iban": "CH1030808526018159083",
+    "payment_reference": "121547280385280841485253888",
+    "related_document": null,
+    "field_confidence": {
+      "supplier_name": 1,
+      "invoice_number": 1,
+      "invoice_date": 1,
+      "total_gross": 1,
+      "iban": 1,
+      "lines": 1
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}
