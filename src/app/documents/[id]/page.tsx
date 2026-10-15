@@ -27,7 +27,7 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link href="/" className="text-muted hover:text-ink">← Inbox</Link>
+        <Link href="/" className="text-muted hover:text-ink">← Overview</Link>
         <div className="flex gap-4">
           {prev ? <Link href={`/documents/${prev.id}`} className="text-muted hover:text-ink">← Previous</Link> : <span />}
           {next && <Link href={`/documents/${next.id}`} className="text-muted hover:text-ink">Next →</Link>}

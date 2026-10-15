@@ -99,7 +99,7 @@ export function ReviewPanel({ doc, master, seen }: { doc: ProcessedDocument; mas
       <div className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="text-sm font-semibold">Review this document</div>
-          <div className="text-xs text-muted">Act as the reviewer. Every action is appended to the log below and the rules re-run.</div>
+          <div className="text-xs text-muted">Act as the reviewer. Each action is logged and the rules re-run.</div>
         </div>
         {finalLabel ? (
           <span className="rounded-full bg-ink/5 px-3 py-1 text-sm font-medium">{finalLabel}</span>
@@ -111,12 +111,9 @@ export function ReviewPanel({ doc, master, seen }: { doc: ProcessedDocument; mas
       {!state.closed && (
         <div className="px-4 py-3 space-y-3">
           {state.route === "approve" ? (
-            <p className="text-sm text-approve">All checks now pass. The document can post to the ledger and enter the payment run.</p>
+            <p className="text-sm text-approve">All checks now pass. The document can post.</p>
           ) : (
-            <p className="text-sm text-muted">
-              Open: {state.reasons.join(", ")}.{" "}
-              {state.route === "hold" && "There is no approve-anyway button for a hold: it clears only when its cause is fixed."}
-            </p>
+            state.route === "hold" && <p className="text-sm text-muted">No approve-anyway button: a hold clears only when its cause is fixed.</p>
           )}
           <div className="flex flex-wrap gap-2">
             <Btn on={mode === "correct"} onClick={() => setMode(mode === "correct" ? null : "correct")}>Correct a field</Btn>
@@ -211,7 +208,7 @@ export function ReviewPanel({ doc, master, seen }: { doc: ProcessedDocument; mas
         </div>
       ))}
 
-      <div className="px-4 py-3 border-t border-line">
+      {log.length > 0 && <div className="px-4 py-3 border-t border-line">
         <div className="text-sm font-medium mb-2">review_action log <span className="text-xs text-muted font-normal">(append-only; this demo keeps it in your browser)</span></div>
         <ol className="space-y-1.5 text-xs">
           <li className="flex gap-2">
@@ -229,10 +226,8 @@ export function ReviewPanel({ doc, master, seen }: { doc: ProcessedDocument; mas
             </li>
           ))}
         </ol>
-        {log.length > 0 && (
-          <button onClick={() => setLog([])} className="mt-2 text-xs text-muted underline">Reset demo</button>
-        )}
-      </div>
+        <button onClick={() => setLog([])} className="mt-2 text-xs text-muted underline">Reset demo</button>
+      </div>}
     </div>
   );
 }

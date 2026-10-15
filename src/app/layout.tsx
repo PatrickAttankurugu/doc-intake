@@ -14,12 +14,10 @@ export const metadata: Metadata = {
 };
 
 const nav = [
-  { href: "/", label: "Inbox" },
+  { href: "/", label: "Overview" },
   { href: "/data-model", label: "Data model" },
   { href: "/warehouse", label: "Warehouse" },
-  { href: "/accuracy", label: "Accuracy" },
-  { href: "/architecture", label: "Architecture" },
-  { href: "/try", label: "Try your own" },
+  { href: "/architecture", label: "Design" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
             <Link href="/" className="flex items-baseline gap-2">
               <span className="font-semibold tracking-tight text-lg">Intake</span>
-              <span className="text-xs text-muted hidden sm:inline">financial document pipeline</span>
             </Link>
             <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
               {nav.map((n) => (
@@ -44,8 +41,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8">{children}</main>
         <footer className="border-t border-line">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 text-xs text-muted flex flex-col sm:flex-row gap-2 justify-between">
-            <span>Built by Patrick Attankurugu as a working demonstration.</span>
-            <span>Every company, VAT number, IBAN and document here is synthetic.</span>
+            <span>
+              Built by Patrick Attankurugu. All data is synthetic.
+            </span>
+            <span className="flex gap-4">
+              <Link href="/accuracy" className="hover:text-ink">Accuracy</Link>
+              <Link href="/try" className="hover:text-ink">Try your own</Link>
+            </span>
           </div>
         </footer>
       </body>

@@ -1,12 +1,12 @@
 import { scoreFields } from "@/lib/evaluate";
 import { formatIban } from "@/lib/identifiers";
 import type { InboxItem, ProcessedDocument } from "@/lib/types";
-import { Card, CheckRow, ROUTE_LABEL, RouteBadge, SectionTitle, money } from "./ui";
+import { Card, CheckRow, Disclosure, ROUTE_LABEL, RouteBadge, money } from "./ui";
 
 const ROUTE_EXPLAIN = {
-  approve: "Every check passed. The document can post to the ledger and enter the payment run without a person touching it.",
-  review: "Something does not add up or could not be read with confidence. A person looks at the flagged items before it posts.",
-  hold: "Payment is blocked. This is a fraud or double-payment control, and it needs to be cleared by someone with authority.",
+  approve: "Every check passed. Posts without a person touching it.",
+  review: "A person checks the flagged items before it posts.",
+  hold: "Payment blocked until someone with authority clears it.",
 } as const;
 
 export function DocumentView({
@@ -63,7 +63,7 @@ export function DocumentView({
           ) : (
             <Card className="p-6 text-sm text-muted">Source preview not available for this file type.</Card>
           )}
-          {imageSrc && <p className="text-xs text-faint">The source exactly as received. Click to open full size.</p>}
+          {imageSrc && <p className="text-xs text-faint">Source as received. Click for full size.</p>}
         </div>
 
         <div className="space-y-6 min-w-0">
@@ -91,18 +91,10 @@ export function DocumentView({
 
           {reviewSlot}
 
-          <div>
-            <SectionTitle
-              sub={
-                truth
-                  ? "What the model read, with its own confidence. The last column compares against the answer key used to generate the document."
-                  : "What the model read, with its own confidence."
-              }
-            >
-              Extracted fields
-            </SectionTitle>
+          <div className="space-y-2">
+          <Disclosure title="What the model read" meta={x ? `${fields.length} fields` : "parse failed"}>
             {x ? (
-              <Card className="overflow-x-auto">
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="text-xs text-muted text-left">
                     <tr className="border-b border-line">
@@ -132,23 +124,18 @@ export function DocumentView({
                     })}
                   </tbody>
                 </table>
-              </Card>
+              </div>
             ) : (
-              <Card className="p-4 text-sm text-hold">The model output could not be parsed. {doc.record.parse_error}</Card>
+              <div className="p-4 text-sm text-hold">The model output could not be parsed. {doc.record.parse_error}</div>
             )}
-          </div>
+          </Disclosure>
 
           {x && x.lines.length > 0 && (
-            <div>
-              <SectionTitle sub={x.prices_include_vat ? "Amounts include VAT, as printed on the receipt." : "Amounts before VAT, as printed."}>
-                Line items ({x.lines.length})
-                {scored && (
-                  <span className={`ml-2 text-xs font-normal ${scored.get("line_items")?.correct ? "text-approve" : "text-hold"}`}>
-                    {scored.get("line_items")?.correct ? "✓ all lines match the key" : "✕ differs from the key"}
-                  </span>
-                )}
-              </SectionTitle>
-              <Card className="overflow-x-auto">
+            <Disclosure
+              title={`Line items (${x.lines.length})`}
+              meta={scored ? (scored.get("line_items")?.correct ? "all match the key" : "differs from the key") : undefined}
+            >
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm min-w-[480px]">
                   <thead className="text-xs text-muted text-left">
                     <tr className="border-b border-line">
@@ -171,50 +158,35 @@ export function DocumentView({
                     ))}
                   </tbody>
                 </table>
-              </Card>
-            </div>
+              </div>
+            </Disclosure>
           )}
 
-          <div>
-            <SectionTitle sub="Deterministic rules. No model involved, so the same input always gives the same answer.">
-              Checks ({doc.checks.filter((c) => c.status === "pass").length} passed of {doc.checks.filter((c) => c.status !== "skip").length} applicable)
-            </SectionTitle>
-            <Card>
-              <ul className="divide-y divide-line">
-                {doc.checks.filter((c) => c.status === "fail" || c.status === "warn").map((c) => (
+          <Disclosure
+            title="Rule checks"
+            meta={`${doc.checks.filter((c) => c.status === "pass").length} of ${doc.checks.filter((c) => c.status !== "skip").length} passed`}
+          >
+            <ul className="divide-y divide-line">
+              {[...doc.checks]
+                .sort((a, b) => ["fail", "warn", "pass", "skip"].indexOf(a.status) - ["fail", "warn", "pass", "skip"].indexOf(b.status))
+                .map((c) => (
                   <CheckRow key={c.id} c={c} />
                 ))}
-              </ul>
-              <details className={doc.checks.some((c) => c.status === "fail" || c.status === "warn") ? "border-t border-line" : ""}>
-                <summary className="cursor-pointer px-4 py-3 text-sm text-accent">
-                  {doc.checks.filter((c) => c.status === "pass").length} passed
-                  {doc.checks.some((c) => c.status === "skip") ? `, ${doc.checks.filter((c) => c.status === "skip").length} not applicable` : ""}
-                </summary>
-                <ul className="divide-y divide-line border-t border-line">
-                  {doc.checks.filter((c) => c.status === "pass" || c.status === "skip").map((c) => (
-                    <CheckRow key={c.id} c={c} />
-                  ))}
-                </ul>
-              </details>
-            </Card>
-          </div>
+            </ul>
+          </Disclosure>
 
           {x && x.uncertain.length > 0 && (
-            <div>
-              <SectionTitle sub="Notes the model raised about its own reading.">Model uncertainty notes</SectionTitle>
-              <Card className="p-4">
-                <ul className="list-disc pl-5 text-sm text-muted space-y-1">
-                  {x.uncertain.map((u, i) => (
-                    <li key={i}>{u}</li>
-                  ))}
-                </ul>
-              </Card>
-            </div>
+            <Disclosure title="Model's own uncertainty notes" meta={`${x.uncertain.length}`}>
+              <ul className="list-disc pl-9 pr-4 py-3 text-sm text-muted space-y-1">
+                {x.uncertain.map((u, i) => (
+                  <li key={i}>{u}</li>
+                ))}
+              </ul>
+            </Disclosure>
           )}
 
-          <div>
-            <SectionTitle sub="Enough to reproduce or re-run this result later, for example when a better model arrives.">Audit record</SectionTitle>
-            <Card className="p-4 text-sm">
+          <Disclosure title="Audit record" meta="model, prompt, source hash">
+            <div className="p-4 text-sm">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5">
                 <dt className="text-muted">Decision</dt>
                 <dd>{ROUTE_LABEL[doc.route]}{doc.supplier ? ` · supplier ${doc.supplier.supplier_id}, supplier_sk ${doc.supplier.supplier_sk}` : ""}</dd>
@@ -239,7 +211,8 @@ export function DocumentView({
                   {doc.record.raw_response}
                 </pre>
               </details>
-            </Card>
+            </div>
+          </Disclosure>
           </div>
         </div>
       </div>

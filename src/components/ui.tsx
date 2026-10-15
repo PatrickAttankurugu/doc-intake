@@ -68,7 +68,21 @@ export function SectionTitle({ children, sub }: { children: React.ReactNode; sub
   );
 }
 
-export const money = (n: number | null | undefined, currency?: string | null) =>
+// A collapsed section: the title is always visible, the body opens on click.
+export function Disclosure({ title, meta, children }: { title: React.ReactNode; meta?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-lg border border-line bg-card">
+      <summary className="cursor-pointer list-none flex items-center gap-3 px-4 py-3 text-sm">
+        <span className="text-faint transition-transform group-open:rotate-90">›</span>
+        <span className="font-medium">{title}</span>
+        {meta && <span className="ml-auto text-xs text-muted">{meta}</span>}
+      </summary>
+      <div className="border-t border-line">{children}</div>
+    </details>
+  );
+}
+
+export const money =(n: number | null | undefined, currency?: string | null) =>
   n === null || n === undefined
     ? "–"
     : `${currency ? currency + " " : ""}${n.toLocaleString("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
