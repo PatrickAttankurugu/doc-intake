@@ -1,0 +1,95 @@
+{
+  "document_id": "inv-003",
+  "source_sha256": "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+  "source_bytes": 56034,
+  "mime_type": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T14:29:53.506Z",
+  "latency_ms": 6010,
+  "input_tokens": 3498,
+  "output_tokens": 662,
+  "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Hôtel des Alpes SA\",\"supplier_address\":\"Avenue de la Gare 7, 1950 Sion\",\"supplier_vat_id\":\"CHE-797.543.236 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"88213\",\"invoice_date\":\"2026-09-14\",\"due_date\":\"\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Chambre double, 2 nuits\",\"quantity\":2,\"unit_price\":185.0,\"vat_rate\":3.8,\"line_amount\":370.0},{\"description\":\"Petit-déjeuner\",\"quantity\":4,\"unit_price\":22.0,\"vat_rate\":3.8,\"line_amount\":88.0},{\"description\":\"Minibar\",\"quantity\":1,\"unit_price\":18.5,\"vat_rate\":8.1,\"line_amount\":18.5},{\"description\":\"Parking\",\"quantity\":2,\"unit_price\":15.0,\"vat_rate\":8.1,\"line_amount\":30.0},{\"description\":\"Taxe de séjour (non soumise à la TVA)\",\"quantity\":4,\"unit_price\":3.5,\"vat_rate\":0,\"line_amount\":14.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":48.5,\"vat_amount\":3.93},{\"rate\":3.8,\"base\":458.0,\"vat_amount\":17.4}],\"subtotal_net\":520.5,\"total_vat\":null,\"total_gross\":541.83,\"iban\":\"CH980076551819093786 5\",\"payment_reference\":\"\",\"related_document\":\"\",\"field_confidence\":{\"supplier_name\":0.97,\"invoice_number\":0.95,\"invoice_date\":0.95,\"total_gross\":0.95,\"iban\":0.85,\"lines\":0.92},\"uncertain\":[\"Payable à 30 jours net; due date not printed\",\"Total VAT not printed separately\"]}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Hôtel des Alpes SA",
+    "supplier_address": "Avenue de la Gare 7, 1950 Sion",
+    "supplier_vat_id": "CHE-797.543.236 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "88213",
+    "invoice_date": "2026-09-14",
+    "due_date": "",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Chambre double, 2 nuits",
+        "quantity": 2,
+        "unit_price": 185,
+        "vat_rate": 3.8,
+        "line_amount": 370
+      },
+      {
+        "description": "Petit-déjeuner",
+        "quantity": 4,
+        "unit_price": 22,
+        "vat_rate": 3.8,
+        "line_amount": 88
+      },
+      {
+        "description": "Minibar",
+        "quantity": 1,
+        "unit_price": 18.5,
+        "vat_rate": 8.1,
+        "line_amount": 18.5
+      },
+      {
+        "description": "Parking",
+        "quantity": 2,
+        "unit_price": 15,
+        "vat_rate": 8.1,
+        "line_amount": 30
+      },
+      {
+        "description": "Taxe de séjour (non soumise à la TVA)",
+        "quantity": 4,
+        "unit_price": 3.5,
+        "vat_rate": 0,
+        "line_amount": 14
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 48.5,
+        "vat_amount": 3.93
+      },
+      {
+        "rate": 3.8,
+        "base": 458,
+        "vat_amount": 17.4
+      }
+    ],
+    "subtotal_net": 520.5,
+    "total_vat": null,
+    "total_gross": 541.83,
+    "iban": "CH980076551819093786 5",
+    "payment_reference": "",
+    "related_document": "",
+    "field_confidence": {
+      "supplier_name": 0.97,
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "total_gross": 0.95,
+      "iban": 0.85,
+      "lines": 0.92
+    },
+    "uncertain": [
+      "Payable à 30 jours net; due date not printed",
+      "Total VAT not printed separately"
+    ]
+  },
+  "parse_error": null
+}

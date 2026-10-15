@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "500", "600"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  title: "Intake: financial document pipeline",
+  title: "Intake: accounts-payable pipeline",
   description:
-    "A working demo: messy supplier invoices, receipts and reminders are read by an LLM, checked by deterministic rules and routed to post, review or payment hold.",
+    "A working accounts-payable pipeline: supplier invoices, receipts and credit notes are read by a model, checked by deterministic rules, routed to post, review or payment hold, and modelled in a warehouse.",
   robots: { index: false, follow: false },
 };
 
@@ -17,37 +17,33 @@ const nav = [
   { href: "/", label: "Overview" },
   { href: "/data-model", label: "Data model" },
   { href: "/warehouse", label: "Warehouse" },
+  { href: "/accuracy", label: "Accuracy" },
   { href: "/architecture", label: "Design" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <header className="border-b border-line bg-card">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
-            <Link href="/" className="flex items-baseline gap-2">
-              <span className="font-semibold tracking-tight text-lg">Intake</span>
-            </Link>
-            <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 h-14 flex items-center gap-x-8">
+            <Link href="/" className="font-semibold tracking-tight">Intake</Link>
+            <nav className="no-scrollbar flex flex-1 items-center gap-x-5 overflow-x-auto text-sm whitespace-nowrap">
               {nav.map((n) => (
                 <Link key={n.href} href={n.href} className="text-muted hover:text-ink">
                   {n.label}
                 </Link>
               ))}
             </nav>
+            <Link href="/try" className="shrink-0 rounded-md bg-ink px-3 py-1.5 text-sm font-medium text-white hover:bg-ink/85">
+              Try it
+            </Link>
           </div>
         </header>
-        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-8">{children}</main>
+        <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-10">{children}</main>
         <footer className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 text-xs text-muted flex flex-col sm:flex-row gap-2 justify-between">
-            <span>
-              Built by Patrick Attankurugu. All data is synthetic.
-            </span>
-            <span className="flex gap-4">
-              <Link href="/accuracy" className="hover:text-ink">Accuracy</Link>
-              <Link href="/try" className="hover:text-ink">Try your own</Link>
-            </span>
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-6 text-xs text-muted">
+            Built by Patrick Attankurugu. Every company, VAT number, IBAN and document in the inbox is synthetic.
           </div>
         </footer>
       </body>

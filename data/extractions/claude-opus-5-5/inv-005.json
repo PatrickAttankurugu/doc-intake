@@ -1,0 +1,76 @@
+{
+  "document_id": "inv-005",
+  "source_sha256": "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+  "source_bytes": 99584,
+  "mime_type": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T14:30:09.685Z",
+  "latency_ms": 10153,
+  "input_tokens": 3379,
+  "output_tokens": 578,
+  "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Papeterie Rive SA\",\"supplier_address\":\"Rue du Rhône 88, 1204 Genève\",\"supplier_vat_id\":\"CHE-710.497.462 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026/553\",\"invoice_date\":\"2026-09-24\",\"due_date\":\"2026-10-24\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Papier A4 80 g, carton 5 x 500 feuilles\",\"quantity\":12,\"unit_price\":38.5,\"vat_rate\":8.1,\"line_amount\":462.0},{\"description\":\"Classeurs fédéraux A4\",\"quantity\":40,\"unit_price\":6.2,\"vat_rate\":8.1,\"line_amount\":248.0},{\"description\":\"Cartouches toner noir\",\"quantity\":4,\"unit_price\":132.5,\"vat_rate\":8.1,\"line_amount\":530.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":1420.0,\"vat_amount\":115.02}],\"subtotal_net\":1420.0,\"total_vat\":115.02,\"total_gross\":1535.02,\"iban\":\"CH8900788895559797114\",\"payment_reference\":\"\",\"related_document\":\"\",\"field_confidence\":{\"supplier_name\":0.97,\"invoice_number\":0.95,\"invoice_date\":0.95,\"total_gross\":0.95,\"iban\":0.85,\"lines\":0.93},\"uncertain\":[\"Line amounts as printed sum to 1240.00, not the printed Total HT of 1420.00\",\"Printed IBAN has 21 characters; verify\"]}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Papeterie Rive SA",
+    "supplier_address": "Rue du Rhône 88, 1204 Genève",
+    "supplier_vat_id": "CHE-710.497.462 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026/553",
+    "invoice_date": "2026-09-24",
+    "due_date": "2026-10-24",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Papier A4 80 g, carton 5 x 500 feuilles",
+        "quantity": 12,
+        "unit_price": 38.5,
+        "vat_rate": 8.1,
+        "line_amount": 462
+      },
+      {
+        "description": "Classeurs fédéraux A4",
+        "quantity": 40,
+        "unit_price": 6.2,
+        "vat_rate": 8.1,
+        "line_amount": 248
+      },
+      {
+        "description": "Cartouches toner noir",
+        "quantity": 4,
+        "unit_price": 132.5,
+        "vat_rate": 8.1,
+        "line_amount": 530
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1420,
+        "vat_amount": 115.02
+      }
+    ],
+    "subtotal_net": 1420,
+    "total_vat": 115.02,
+    "total_gross": 1535.02,
+    "iban": "CH8900788895559797114",
+    "payment_reference": "",
+    "related_document": "",
+    "field_confidence": {
+      "supplier_name": 0.97,
+      "invoice_number": 0.95,
+      "invoice_date": 0.95,
+      "total_gross": 0.95,
+      "iban": 0.85,
+      "lines": 0.93
+    },
+    "uncertain": [
+      "Line amounts as printed sum to 1240.00, not the printed Total HT of 1420.00",
+      "Printed IBAN has 21 characters; verify"
+    ]
+  },
+  "parse_error": null
+}

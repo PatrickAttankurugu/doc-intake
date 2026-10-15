@@ -144,11 +144,11 @@ export function StarSchema() {
             <rect x={b.x} y={b.y} width={W} height={HEAD + b.cols.length * ROW + 6} rx={6} className="fill-card stroke-line" strokeWidth={1.2} />
             <rect x={b.x} y={b.y} width={W} height={HEAD} rx={6} className={b.kind === "fact" ? "fill-accent" : "fill-ink"} />
             <rect x={b.x} y={b.y + HEAD - 6} width={W} height={6} className={b.kind === "fact" ? "fill-accent" : "fill-ink"} />
-            <text x={b.x + 10} y={b.y + 18} className="fill-white" fontSize={12.5} fontFamily="var(--font-geist-mono)" fontWeight={600}>{b.title}</text>
+            <text x={b.x + 10} y={b.y + 18} className="fill-white" fontSize={12.5} fontFamily="var(--font-plex-mono)" fontWeight={600}>{b.title}</text>
             <text x={b.x + W - 10} y={b.y + 18} textAnchor="end" className="fill-white" fontSize={10} opacity={0.8}>{b.kind}</text>
             {b.cols.map((c, i) => (
               <g key={c.n}>
-                <text x={b.x + 10} y={b.y + HEAD + i * ROW + 14} className="fill-ink" fontSize={11.5} fontFamily="var(--font-geist-mono)">{c.n}</text>
+                <text x={b.x + 10} y={b.y + HEAD + i * ROW + 14} className="fill-ink" fontSize={11.5} fontFamily="var(--font-plex-mono)">{c.n}</text>
                 {c.k && <text x={b.x + W - 10} y={b.y + HEAD + i * ROW + 14} textAnchor="end" className={c.k.includes("PK") ? "fill-review" : "fill-faint"} fontSize={9.5} fontWeight={600}>{c.k}</text>}
               </g>
             ))}

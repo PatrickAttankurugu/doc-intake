@@ -1,0 +1,73 @@
+{
+  "document_id": "inv-001",
+  "source_sha256": "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+  "source_bytes": 118069,
+  "mime_type": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T14:29:41.411Z",
+  "latency_ms": 6773,
+  "input_tokens": 3644,
+  "output_tokens": 559,
+  "raw_response": "{\"document_type\":\"invoice\",\"language\":\"de\",\"supplier_name\":\"Druckerei Aare AG\",\"supplier_address\":\"Mattenenge 12, 3011 Bern\",\"supplier_vat_id\":\"CHE-016.613.183 MWST\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026-0418\",\"invoice_date\":\"2026-09-01\",\"due_date\":\"2026-09-11\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Flyer A5, 4/4-farbig, 2'000 Ex.\",\"quantity\":2000,\"unit_price\":0.21,\"vat_rate\":8.1,\"line_amount\":420.0},{\"description\":\"Broschüre A4, 16 Seiten, 500 Ex.\",\"quantity\":500,\"unit_price\":3.4,\"vat_rate\":8.1,\"line_amount\":1700.0},{\"description\":\"Gestaltung und Satz\",\"quantity\":4,\"unit_price\":120.0,\"vat_rate\":8.1,\"line_amount\":480.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":2600.0,\"vat_amount\":210.6}],\"subtotal_net\":2600.0,\"total_vat\":210.6,\"total_gross\":2810.6,\"iban\":\"CH1030808526018159083\",\"payment_reference\":\"12 15472 80385 28084 14852 53888\",\"related_document\":\"\",\"field_confidence\":{\"supplier_name\":0.98,\"invoice_number\":0.97,\"invoice_date\":0.97,\"total_gross\":0.97,\"iban\":0.93,\"lines\":0.95},\"uncertain\":[]}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "de",
+    "supplier_name": "Druckerei Aare AG",
+    "supplier_address": "Mattenenge 12, 3011 Bern",
+    "supplier_vat_id": "CHE-016.613.183 MWST",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-0418",
+    "invoice_date": "2026-09-01",
+    "due_date": "2026-09-11",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+        "quantity": 2000,
+        "unit_price": 0.21,
+        "vat_rate": 8.1,
+        "line_amount": 420
+      },
+      {
+        "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+        "quantity": 500,
+        "unit_price": 3.4,
+        "vat_rate": 8.1,
+        "line_amount": 1700
+      },
+      {
+        "description": "Gestaltung und Satz",
+        "quantity": 4,
+        "unit_price": 120,
+        "vat_rate": 8.1,
+        "line_amount": 480
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 2600,
+        "vat_amount": 210.6
+      }
+    ],
+    "subtotal_net": 2600,
+    "total_vat": 210.6,
+    "total_gross": 2810.6,
+    "iban": "CH1030808526018159083",
+    "payment_reference": "12 15472 80385 28084 14852 53888",
+    "related_document": "",
+    "field_confidence": {
+      "supplier_name": 0.98,
+      "invoice_number": 0.97,
+      "invoice_date": 0.97,
+      "total_gross": 0.97,
+      "iban": 0.93,
+      "lines": 0.95
+    },
+    "uncertain": []
+  },
+  "parse_error": null
+}

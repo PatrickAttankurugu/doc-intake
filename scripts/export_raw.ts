@@ -5,6 +5,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { inbox, master, processed } from "../src/lib/data";
+import { rawRows } from "../src/lib/raw-layer";
 
 const out = join(__dirname, "..", "warehouse", "raw");
 mkdirSync(out, { recursive: true });
@@ -14,48 +15,10 @@ const write = (name: string, rows: unknown[]) => {
 };
 
 const byId = new Map(inbox.map((i) => [i.id, i]));
-const RULES_VERSION = "rules/v1";
+const rows = processed.map((p) => rawRows(p, byId.get(p.id)!.channel));
 
-write("raw_document", processed.map((p) => ({
-  document_id: p.id,
-  received_at: p.received_at,
-  channel: byId.get(p.id)!.channel,
-  source_uri: `s3://ap-inbox/originals/${p.record.source_sha256}.jpg`,
-  source_sha256: p.record.source_sha256,
-  mime_type: p.record.mime_type,
-  source_bytes: p.record.source_bytes,
-})));
-
-write("raw_extraction", processed.map((p) => ({
-  extraction_id: `${p.id}:${p.record.model}:${p.record.prompt_version}`,
-  document_id: p.id,
-  model: p.record.model,
-  prompt_version: p.record.prompt_version,
-  extracted_at: p.record.extracted_at,
-  latency_ms: p.record.latency_ms,
-  input_tokens: p.record.input_tokens,
-  output_tokens: p.record.output_tokens,
-  parse_error: p.record.parse_error,
-  raw_response: p.record.raw_response, // stored as text, parsed in staging
-})));
-
-write("raw_check_result", processed.flatMap((p) => p.checks.map((c) => ({
-  extraction_id: `${p.id}:${p.record.model}:${p.record.prompt_version}`,
-  rules_version: RULES_VERSION,
-  check_id: c.id,
-  status: c.status,
-  severity: c.severity,
-  detail: c.detail,
-}))));
-
-write("raw_routing_decision", processed.map((p) => ({
-  document_id: p.id,
-  extraction_id: `${p.id}:${p.record.model}:${p.record.prompt_version}`,
-  rules_version: RULES_VERSION,
-  supplier_id: p.supplier?.supplier_id ?? null,
-  route: p.route,
-  reasons: p.reasons.join("; "),
-  decided_at: p.record.extracted_at,
-})));
-
+write("raw_document", rows.flatMap((r) => r.raw_document));
+write("raw_extraction", rows.flatMap((r) => r.raw_extraction));
+write("raw_check_result", rows.flatMap((r) => r.raw_check_result));
+write("raw_routing_decision", rows.flatMap((r) => r.raw_routing_decision));
 write("raw_erp_supplier", master);

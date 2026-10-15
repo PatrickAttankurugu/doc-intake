@@ -3,19 +3,19 @@
 @theme inline {
   --color-paper: #f7f6f2;
   --color-card: #ffffff;
-  --color-ink: #14181f;
+  --color-ink: #16202e;
   --color-muted: #5b6370;
   --color-faint: #8a919c;
   --color-line: #e4e2db;
-  --color-accent: #1d4ed8;
+  --color-accent: #2c5282;
   --color-approve: #047857;
   --color-approve-bg: #e7f5ef;
   --color-review: #a16207;
   --color-review-bg: #fdf4dc;
   --color-hold: #b42318;
   --color-hold-bg: #fdecea;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
@@ -26,13 +26,16 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
 }
 
 .num {
   font-variant-numeric: tabular-nums;
 }
 
-.prose-tight p + p {
-  margin-top: 0.75rem;
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

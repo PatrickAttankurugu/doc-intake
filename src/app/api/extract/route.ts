@@ -1,80 +1,112 @@
-import { randomUUID } from "node:crypto";
-import { master, processed } from "@/lib/data";
-import { extractDocument } from "@/lib/gemini";
+import { createHash, randomUUID } from "node:crypto";
+import Anthropic from "@anthropic-ai/sdk";
+import { extractWithClaude } from "@/lib/claude";
+import { getItem, master, processed } from "@/lib/data";
 import { processSingle } from "@/lib/pipeline";
+import { rawRows } from "@/lib/raw-layer";
 
-export const maxDuration = 120;
-
-// One shared time budget across model fallbacks, inside the function limit.
-const BUDGET_MS = 110_000;
-const MAX_ATTEMPT_MS = 55_000;
-const MIN_ATTEMPT_MS = 15_000; // not worth starting a model with less time than this
+export const maxDuration = 60;
 
 const MAX_BYTES = 4 * 1024 * 1024; // stays under the platform request body limit
-// Tried in order; on a busy or quota-exhausted model the next one is used.
-const MODELS = (process.env.GEMINI_MODELS ?? "gemini-3-flash-preview,gemini-3.8-flash,gemini-3.1-flash-lite").split(",");
-const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
+const EXTRACT_TIMEOUT_MS = 50_000;
 
-// Best-effort abuse limits. In-memory, so per server instance: enough for a demo,
-// not a substitute for a shared rate limiter in production.
-const WINDOW_MS = 10 * 60 * 1000;
-const PER_IP = 6;
-const hits = new Map<string, number[]>();
-
-function limited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= PER_IP) return true;
-  recent.push(now);
-  hits.set(ip, recent);
-  return false;
+// Declared types are not trusted: the first bytes decide what the file is.
+function sniff(b: Uint8Array): string | null {
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "image/jpeg";
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "image/png";
+  if (String.fromCharCode(...b.slice(0, 4)) === "RIFF" && String.fromCharCode(...b.slice(8, 12)) === "WEBP") return "image/webp";
+  if (String.fromCharCode(...b.slice(0, 5)) === "%PDF-") return "application/pdf";
+  return null;
 }
 
+// Best-effort abuse limits, in memory and so per server instance. Enough for a public demo;
+// production would use a shared limiter and authenticated users.
+const WINDOW_MS = 10 * 60 * 1000;
+const PER_IP = 8;
+const PER_INSTANCE_DAY = 300;
+const hits = new Map<string, number[]>();
+let day = "";
+let dayCount = 0;
+
+function limited(ip: string): string | null {
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) { day = today; dayCount = 0; }
+  if (dayCount >= PER_INSTANCE_DAY) return "The demo has reached its daily limit. Please try again tomorrow.";
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= PER_IP) return `Limit reached: ${PER_IP} documents per 10 minutes. Please try again shortly.`;
+  recent.push(now);
+  hits.set(ip, recent);
+  dayCount++;
+  return null;
+}
+
+const fail = (error: string, status: number) => Response.json({ error }, { status });
+
 export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || process.env.TRY_DISABLED === "1") {
-    return Response.json({ error: "Live extraction is switched off on this deployment." }, { status: 503 });
-  }
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (limited(ip)) {
-    return Response.json({ error: "Rate limit reached: 6 documents per 10 minutes. Please try again shortly." }, { status: 429 });
+  if (!process.env.ANTHROPIC_API_KEY || process.env.TRY_DISABLED === "1") {
+    return fail("Live extraction is switched off on this deployment.", 503);
   }
 
   let file: File | null = null;
+  let sampleId: string | null = null;
   try {
     const form = await request.formData();
     const f = form.get("file");
     if (f instanceof File) file = f;
+    const s = form.get("sample");
+    if (typeof s === "string" && getItem(s)) sampleId = s;
   } catch {
-    return Response.json({ error: "Expected a multipart upload with a 'file' field." }, { status: 400 });
+    return fail("Expected a multipart upload with a 'file' field.", 400);
   }
-  if (!file) return Response.json({ error: "No file received." }, { status: 400 });
-  if (!ALLOWED.has(file.type)) return Response.json({ error: "Upload a JPEG, PNG, WebP or PDF." }, { status: 415 });
-  if (file.size > MAX_BYTES) return Response.json({ error: "File is larger than 4 MB." }, { status: 413 });
-
+  if (!file) return fail("No file received.", 400);
+  if (file.size > MAX_BYTES) return fail("File is larger than 4 MB.", 413);
   const bytes = new Uint8Array(await file.arrayBuffer());
-  const documentId = `upload-${randomUUID().slice(0, 8)}`;
-  let lastError = "";
-  const started = Date.now();
-  for (const model of MODELS) {
-    const remaining = BUDGET_MS - (Date.now() - started);
-    if (remaining < MIN_ATTEMPT_MS) break;
-    try {
-      const record = await extractDocument({
-        documentId, bytes, mimeType: file.type, model, apiKey, signal: AbortSignal.timeout(Math.min(MAX_ATTEMPT_MS, remaining)),
-      });
-      // Checked against the demo supplier master and inbox, so a re-upload of a sample is caught as a duplicate.
-      const result = processSingle(record, master, processed);
-      return Response.json({ result });
-    } catch (e) {
-      lastError = (e as Error).name === "TimeoutError" ? "timeout 503" : (e as Error).message;
-      console.error(`[extract] ${documentId} ${model}: ${lastError.slice(0, 300)}`);
-      if (!/\b(429|500|503)\b/.test(lastError)) break; // not a capacity problem: another model will not help
-    }
-  }
-  const busy = /\b(429|503)\b/.test(lastError);
-  return Response.json(
-    { error: busy ? "All demo models are busy or have used today's free quota. Please try again later." : "Extraction failed. Please try another file." },
-    { status: busy ? 503 : 502 },
-  );
+  const mimeType = sniff(bytes);
+  if (!mimeType) return fail("Upload a JPEG, PNG, WebP or PDF.", 415);
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const limit = limited(ip);
+  if (limit) return fail(limit, 429);
+
+  const documentId = `up-${randomUUID().slice(0, 8)}`;
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (event: object) => controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      try {
+        send({
+          stage: "landed",
+          document_id: documentId,
+          source_sha256: createHash("sha256").update(bytes).digest("hex"),
+          mime_type: mimeType,
+          source_bytes: bytes.byteLength,
+        });
+        const record = await extractWithClaude({
+          documentId, bytes, mimeType, client: new Anthropic({ maxRetries: 1 }), signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS),
+        });
+        send({ stage: "extracted", model: record.model, latency_ms: record.latency_ms, parse_error: record.parse_error });
+        // An upload is checked against the whole demo inbox. A re-run inbox document is checked against the
+        // inbox as it stood when that document first arrived, so it reproduces its original decision
+        // instead of being held as a duplicate of itself.
+        const sample = sampleId ? getItem(sampleId)! : null;
+        const history = sample ? processed.filter((p) => p.received_at < sample.received_at) : processed;
+        const result = processSingle(record, master, history);
+        send({ stage: "routed", result, rows: rawRows(result, sample ? `re-run of ${sample.id}` : "upload") });
+      } catch (e) {
+        const err = e as Error;
+        console.error(`[extract] ${documentId}: ${err.name} ${err.message.slice(0, 300)}`);
+        const message =
+          err.name === "TimeoutError" || err instanceof Anthropic.APIConnectionTimeoutError
+            ? "The model took too long to respond. Please try again."
+            : err instanceof Anthropic.RateLimitError || (err instanceof Anthropic.APIError && (err.status ?? 0) >= 500)
+              ? "The model is busy right now. Please try again in a minute."
+              : "Extraction failed. Please try another file.";
+        send({ stage: "error", error: message });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "application/x-ndjson", "cache-control": "no-store" } });
 }

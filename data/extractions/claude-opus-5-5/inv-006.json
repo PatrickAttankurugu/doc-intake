@@ -1,0 +1,76 @@
+{
+  "document_id": "inv-006",
+  "source_sha256": "1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1",
+  "source_bytes": 80171,
+  "mime_type": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T14:30:15.986Z",
+  "latency_ms": 6297,
+  "input_tokens": 3498,
+  "output_tokens": 623,
+  "raw_response": "{\"document_type\":\"payment_reminder\",\"language\":\"de\",\"supplier_name\":\"Druckerei Aare AG\",\"supplier_address\":\"Mattenenge 12, 3011 Bern\",\"supplier_vat_id\":\"CHE-016.613.183 MWST\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026-0418\",\"invoice_date\":\"2026-09-28\",\"due_date\":\"2026-10-08\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Flyer A5, 4/4-farbig, 2'000 Ex.\",\"quantity\":2000,\"unit_price\":0.21,\"vat_rate\":8.1,\"line_amount\":420.0},{\"description\":\"Broschüre A4, 16 Seiten, 500 Ex.\",\"quantity\":500,\"unit_price\":3.4,\"vat_rate\":8.1,\"line_amount\":1700.0},{\"description\":\"Gestaltung und Satz\",\"quantity\":4,\"unit_price\":120.0,\"vat_rate\":8.1,\"line_amount\":480.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":2600.0,\"vat_amount\":210.6}],\"subtotal_net\":2600.0,\"total_vat\":210.6,\"total_gross\":2810.6,\"iban\":\"CH1030808526018159083\",\"payment_reference\":\"12 15472 80385 28084 14852 53888\",\"related_document\":\"2026-0418\",\"field_confidence\":{\"supplier_name\":0.97,\"invoice_number\":0.95,\"invoice_date\":0.8,\"total_gross\":0.96,\"iban\":0.85,\"lines\":0.92},\"uncertain\":[\"Invoice date: reminder dated 28.09.2026; original invoice dated 01.09.2026\",\"IBAN as printed has 21 characters; one may be missing or misread\"]}",
+  "parsed": {
+    "document_type": "payment_reminder",
+    "language": "de",
+    "supplier_name": "Druckerei Aare AG",
+    "supplier_address": "Mattenenge 12, 3011 Bern",
+    "supplier_vat_id": "CHE-016.613.183 MWST",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-0418",
+    "invoice_date": "2026-09-28",
+    "due_date": "2026-10-08",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Flyer A5, 4/4-farbig, 2'000 Ex.",
+        "quantity": 2000,
+        "unit_price": 0.21,
+        "vat_rate": 8.1,
+        "line_amount": 420
+      },
+      {
+        "description": "Broschüre A4, 16 Seiten, 500 Ex.",
+        "quantity": 500,
+        "unit_price": 3.4,
+        "vat_rate": 8.1,
+        "line_amount": 1700
+      },
+      {
+        "description": "Gestaltung und Satz",
+        "quantity": 4,
+        "unit_price": 120,
+        "vat_rate": 8.1,
+        "line_amount": 480
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 2600,
+        "vat_amount": 210.6
+      }
+    ],
+    "subtotal_net": 2600,
+    "total_vat": 210.6,
+    "total_gross": 2810.6,
+    "iban": "CH1030808526018159083",
+    "payment_reference": "12 15472 80385 28084 14852 53888",
+    "related_document": "2026-0418",
+    "field_confidence": {
+      "supplier_name": 0.97,
+      "invoice_number": 0.95,
+      "invoice_date": 0.8,
+      "total_gross": 0.96,
+      "iban": 0.85,
+      "lines": 0.92
+    },
+    "uncertain": [
+      "Invoice date: reminder dated 28.09.2026; original invoice dated 01.09.2026",
+      "IBAN as printed has 21 characters; one may be missing or misread"
+    ]
+  },
+  "parse_error": null
+}

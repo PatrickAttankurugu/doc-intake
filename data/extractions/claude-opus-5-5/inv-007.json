@@ -1,0 +1,69 @@
+{
+  "document_id": "inv-007",
+  "source_sha256": "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+  "source_bytes": 81671,
+  "mime_type": "image/jpeg",
+  "model": "claude-opus-5-5",
+  "prompt_version": "ap-extract/v4",
+  "extracted_at": "2026-10-15T14:30:23.767Z",
+  "latency_ms": 7771,
+  "input_tokens": 3644,
+  "output_tokens": 562,
+  "raw_response": "{\"document_type\":\"invoice\",\"language\":\"fr\",\"supplier_name\":\"Nettoyage Léman Services Sàrl\",\"supplier_address\":\"Chemin de Malley 3, 1007 Lausanne\",\"supplier_vat_id\":\"CHE-366.712.765 TVA\",\"buyer_name\":\"Atelier Lémanique Sàrl\",\"invoice_number\":\"2026-09-112\",\"invoice_date\":\"2026-09-30\",\"due_date\":\"2026-10-30\",\"currency\":\"CHF\",\"prices_include_vat\":false,\"reverse_charge\":false,\"lines\":[{\"description\":\"Nettoyage des bureaux, septembre 2026 (forfait)\",\"quantity\":1,\"unit_price\":1200.0,\"vat_rate\":8.1,\"line_amount\":1200.0},{\"description\":\"Nettoyage des vitres\",\"quantity\":1,\"unit_price\":280.0,\"vat_rate\":8.1,\"line_amount\":280.0}],\"vat_summary\":[{\"rate\":8.1,\"base\":1480.0,\"vat_amount\":119.88}],\"subtotal_net\":1480.0,\"total_vat\":119.88,\"total_gross\":1599.88,\"iban\":\"CH9608686459571177774\",\"payment_reference\":\"\",\"related_document\":\"\",\"field_confidence\":{\"supplier_name\":0.97,\"invoice_number\":0.97,\"invoice_date\":0.97,\"total_gross\":0.97,\"iban\":0.9,\"lines\":0.95},\"uncertain\":[\"Document announces new bank details (possible payment-diversion fraud); verify IBAN with supplier through a known channel before paying.\",\"IBAN as printed has 21 characters (CH IBANs have 21) – transcribed as printed.\"]}",
+  "parsed": {
+    "document_type": "invoice",
+    "language": "fr",
+    "supplier_name": "Nettoyage Léman Services Sàrl",
+    "supplier_address": "Chemin de Malley 3, 1007 Lausanne",
+    "supplier_vat_id": "CHE-366.712.765 TVA",
+    "buyer_name": "Atelier Lémanique Sàrl",
+    "invoice_number": "2026-09-112",
+    "invoice_date": "2026-09-30",
+    "due_date": "2026-10-30",
+    "currency": "CHF",
+    "prices_include_vat": false,
+    "reverse_charge": false,
+    "lines": [
+      {
+        "description": "Nettoyage des bureaux, septembre 2026 (forfait)",
+        "quantity": 1,
+        "unit_price": 1200,
+        "vat_rate": 8.1,
+        "line_amount": 1200
+      },
+      {
+        "description": "Nettoyage des vitres",
+        "quantity": 1,
+        "unit_price": 280,
+        "vat_rate": 8.1,
+        "line_amount": 280
+      }
+    ],
+    "vat_summary": [
+      {
+        "rate": 8.1,
+        "base": 1480,
+        "vat_amount": 119.88
+      }
+    ],
+    "subtotal_net": 1480,
+    "total_vat": 119.88,
+    "total_gross": 1599.88,
+    "iban": "CH9608686459571177774",
+    "payment_reference": "",
+    "related_document": "",
+    "field_confidence": {
+      "supplier_name": 0.97,
+      "invoice_number": 0.97,
+      "invoice_date": 0.97,
+      "total_gross": 0.97,
+      "iban": 0.9,
+      "lines": 0.95
+    },
+    "uncertain": [
+      "Document announces new bank details (possible payment-diversion fraud); verify IBAN with supplier through a known channel before paying.",
+      "IBAN as printed has 21 characters (CH IBANs have 21) – transcribed as printed."
+    ]
+  },
+  "parse_error": null
+}

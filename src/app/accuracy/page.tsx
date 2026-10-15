@@ -111,15 +111,21 @@ export default function AccuracyPage() {
             every prompt or model change before it ships.
           </p>
           <p>
-            The confidence the model reports about itself is a weak signal. The lighter model reported 1.0 on every field
+            The confidence the model reports about itself is a weak signal. gemini-3.1-flash-lite reported 1.0 on every field
             of the hotel folio it misread. That is why routing leans on checks that can be computed: arithmetic, check
             digits, supplier history. In production, confidence thresholds would be calibrated against the labelled set
             instead of trusted as reported.
           </p>
           <p>
-            A wrong extraction does not have to mean a wrong payment. The lighter model decided the hotel folio&apos;s prices
+            A wrong extraction does not have to mean a wrong payment. gemini-3.1-flash-lite decided the hotel folio&apos;s prices
             included VAT. The VAT arithmetic then failed, and the document went to review instead of the payment run. The
             same applies to a misread digit in an amount or an IBAN: the arithmetic or the check digit breaks.
+          </p>
+          <p>
+            Claude&apos;s one miss is a rule break, not a misreading: the till receipt prints a single VAT rate in its totals,
+            and the model copied that rate onto each line, where none is printed. It did not change the routing (the vendor
+            is unknown, so the receipt goes to review either way). In a production loop this becomes a prompt change and a
+            regression case in the evaluation set.
           </p>
         </div>
       </section>

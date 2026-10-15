@@ -15,12 +15,14 @@ export function DocumentView({
   truth,
   scenario,
   reviewSlot,
+  sourceIsPdf = false,
 }: {
   doc: ProcessedDocument;
   imageSrc: string | null;
   truth?: InboxItem["truth"];
   scenario?: string;
   reviewSlot?: React.ReactNode;
+  sourceIsPdf?: boolean;
 }) {
   const x = doc.extraction;
   const scored = truth ? new Map(scoreFields(truth, x).map((f) => [f.field, f])) : null;
@@ -55,7 +57,9 @@ export function DocumentView({
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <div className="space-y-3 lg:sticky lg:top-4 self-start">
-          {imageSrc ? (
+          {imageSrc && sourceIsPdf ? (
+            <iframe src={imageSrc} title="Source document" className="w-full h-[640px] rounded-lg border border-line bg-card" />
+          ) : imageSrc ? (
             <a href={imageSrc} target="_blank" rel="noreferrer" className="block rounded-lg border border-line bg-card overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={imageSrc} alt="Source document" className="w-full h-auto" />
@@ -63,7 +67,7 @@ export function DocumentView({
           ) : (
             <Card className="p-6 text-sm text-muted">Source preview not available for this file type.</Card>
           )}
-          {imageSrc && <p className="text-xs text-faint">Source as received. Click for full size.</p>}
+          {imageSrc && <p className="text-xs text-faint">Source as received.{sourceIsPdf ? "" : " Click for full size."}</p>}
         </div>
 
         <div className="space-y-6 min-w-0">

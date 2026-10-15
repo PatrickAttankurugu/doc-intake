@@ -4,25 +4,33 @@ import { Disclosure, RouteBadge, money } from "@/components/ui";
 import { counts, inbox, primaryEval, processed } from "@/lib/data";
 
 const START_HERE = [
-  { id: "inv-007", route: "hold" as const, title: "A supplier \"changed banks\"" },
-  { id: "inv-006", route: "hold" as const, title: "The same invoice, twice" },
-  { id: "inv-005", route: "review" as const, title: "The supplier's arithmetic is wrong" },
+  { id: "inv-007", route: "hold" as const, title: "New bank details on a known supplier", body: "The IBAN is valid but has never been on file." },
+  { id: "inv-006", route: "hold" as const, title: "Reminder for an invoice already received", body: "Paying it would pay the same invoice twice." },
+  { id: "inv-005", route: "review" as const, title: "Subtotal that does not match the lines", body: "Transcribed as printed, caught by the arithmetic check." },
 ];
 
 const DATA_SIDE = [
-  { href: "/data-model", title: "Data model", body: "Star schema, supplier history, lineage" },
-  { href: "/warehouse", title: "Warehouse", body: "Versioned SQL, data tests, auditor queries" },
+  { href: "/data-model", title: "Data model", body: "Raw layer, star schema at line grain, supplier history as a type 2 dimension, lineage." },
+  { href: "/warehouse", title: "Warehouse", body: "Versioned SQL built in DuckDB, data tests that fail the build, and the queries an auditor asks." },
 ];
 
 export default function OverviewPage() {
   const byId = new Map(inbox.map((i) => [i.id, i]));
   return (
     <div className="space-y-14">
-      <section className="max-w-2xl pt-4">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
-          Messy supplier documents in. Checked, auditable ledger rows out.
+      <section className="max-w-2xl pt-2">
+        <p className="text-sm text-muted">Accounts-payable intake, end to end</p>
+        <h1 className="mt-2 text-3xl sm:text-[2.5rem] font-semibold tracking-tight leading-tight">
+          Supplier documents to auditable ledger rows
         </h1>
-        <p className="mt-4 text-lg text-muted">An LLM reads. Rules decide. Nothing is paid on the model&apos;s word alone.</p>
+        <p className="mt-4 text-lg text-muted leading-relaxed">
+          A model transcribes each invoice, receipt or credit note. Deterministic controls decide whether it posts, goes to
+          a reviewer or is held from payment. Every step is stored and modelled in a warehouse.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/try" className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85">Run a document yourself</Link>
+          <Link href="/data-model" className="rounded-md border border-line bg-card px-4 py-2 text-sm font-medium hover:border-ink/40">See the data model</Link>
+        </div>
       </section>
 
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-line bg-line">
@@ -33,24 +41,24 @@ export default function OverviewPage() {
       </section>
 
       <section>
-        <h2 className="text-sm font-medium text-muted mb-3">Start here</h2>
+        <h2 className="text-sm font-medium text-muted mb-3">Three documents from the inbox, three different controls</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {START_HERE.map((s) => (
             <Link key={s.id} href={`/documents/${s.id}`} className="group rounded-lg border border-line bg-card p-5 hover:border-faint transition-colors">
               <RouteBadge route={s.route} />
-              <div className="mt-3 font-medium">{s.title}</div>
-              <span className="mt-3 inline-block text-sm text-accent group-hover:underline">Open →</span>
+              <div className="mt-3 font-medium group-hover:underline underline-offset-4">{s.title}</div>
+              <p className="mt-1 text-sm text-muted">{s.body}</p>
             </Link>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="text-sm font-medium text-muted mb-3">The data architecture</h2>
+        <h2 className="text-sm font-medium text-muted mb-3">Data architecture</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {DATA_SIDE.map((d) => (
             <Link key={d.href} href={d.href} className="group rounded-lg border border-line bg-card p-5 hover:border-faint transition-colors">
-              <div className="font-medium">{d.title} <span className="text-accent">→</span></div>
+              <div className="font-medium group-hover:underline underline-offset-4">{d.title}</div>
               <p className="text-sm text-muted mt-1">{d.body}</p>
             </Link>
           ))}

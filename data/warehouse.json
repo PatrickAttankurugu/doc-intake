@@ -1,6 +1,6 @@
 {
  "engine": "DuckDB 1.5.4",
- "built_at": "2026-10-15T10:42:45Z",
+ "built_at": "2026-10-15T14:33:12Z",
  "sources": [
   {
    "name": "raw_check_result",
@@ -215,11 +215,11 @@
    ],
    "sample_rows": [
     [
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "inv-001",
-     "gemini-3.8-flash",
+     "claude-opus-5-5",
      "ap-extract/v4",
-     "2026-10-15T09:20:38.406000",
+     "2026-10-15T14:29:41.411000",
      "invoice",
      "Druckerei Aare AG",
      "CHE-016.613.183 MWST",
@@ -234,16 +234,16 @@
      "2810.60",
      "CH1030808526018159083",
      "12 15472 80385 28084 14852 53888",
-     null,
+     "",
      "[{\"description\":\"Flyer A5, 4/4-farbig, 2'000 Ex.\",\"quantity\":2000,\"unit_price\":0.21,\"vat_rate\":8.1,\"line_amount\":420.0},{\"description\":\"Broschüre A4, 16 Seiten, 500 Ex.\",\"quantity\":500,\"unit_price\":3.4,\"vat_rate\":8.1,\"line_amount\":1700.0},{\"description\":\"Gestaltung und Satz\",\"quantity\":4,\"unit_price\":120.0,\"vat_rate\":8.1,\"line_amount\":480.0}]",
      "[{\"rate\":8.1,\"base\":2600.0,\"vat_amount\":210.6}]"
     ],
     [
-     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002:claude-opus-5-5:ap-extract/v4",
      "inv-002",
-     "gemini-3.8-flash",
+     "claude-opus-5-5",
      "ap-extract/v4",
-     "2026-10-15T09:21:03.715000",
+     "2026-10-15T14:29:47.491000",
      "invoice",
      "Boulangerie du Flon Sàrl",
      "CHE-948.219.932 TVA",
@@ -257,17 +257,17 @@
      null,
      "533.77",
      "CH8909000609139099603",
-     null,
-     null,
-     "[{\"description\":\"Plateaux de mini-sandwiches (40 pièces)\",\"quantity\":3.0,\"unit_price\":64.0,\"vat_rate\":2.6,\"line_amount\":192.0},{\"description\":\"Viennoiseries assorties\",\"quantity\":60.0,\"unit_price\":2.2,\"vat_rate\":2.6,\"line_amount\":132.0},{\"description\":\"Jus de fruits frais 1 L\",\"quantity\":12.0,\"unit_price\":4.5,\"vat_rate\":2.6,\"line_amount\":54.0},{\"description\":\"Service traiteur et mise en place (heures)\",\"quantity\":2.0,\"unit_price\":55.0,\"vat_rate\":8.1,\"line_amount\":110.0},{\"description\":\"Livraison\",\"quantity\":1.0,\"unit_price\":25.0,\"vat_rate\":8.1,\"line_amount\":25.0}]",
+     "",
+     "",
+     "[{\"description\":\"Plateaux de mini-sandwiches (40 pièces)\",\"quantity\":3,\"unit_price\":64.0,\"vat_rate\":2.6,\"line_amount\":192.0},{\"description\":\"Viennoiseries assorties\",\"quantity\":60,\"unit_price\":2.2,\"vat_rate\":2.6,\"line_amount\":132.0},{\"description\":\"Jus de fruits frais 1 L\",\"quantity\":12,\"unit_price\":4.5,\"vat_rate\":2.6,\"line_amount\":54.0},{\"description\":\"Service traiteur et mise en place (heures)\",\"quantity\":2,\"unit_price\":55.0,\"vat_rate\":8.1,\"line_amount\":110.0},{\"description\":\"Livraison\",\"quantity\":1,\"unit_price\":25.0,\"vat_rate\":8.1,\"line_amount\":25.0}]",
      "[{\"rate\":8.1,\"base\":135.0,\"vat_amount\":10.94},{\"rate\":2.6,\"base\":378.0,\"vat_amount\":9.83}]"
     ],
     [
-     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003:claude-opus-5-5:ap-extract/v4",
      "inv-003",
-     "gemini-3.8-flash",
+     "claude-opus-5-5",
      "ap-extract/v4",
-     "2026-10-15T09:21:22.939000",
+     "2026-10-15T14:29:53.506000",
      "invoice",
      "Hôtel des Alpes SA",
      "CHE-797.543.236 TVA",
@@ -281,17 +281,17 @@
      null,
      "541.83",
      "CH9800765518190937865",
-     null,
-     null,
-     "[{\"description\":\"Chambre double, 2 nuits\",\"quantity\":2.0,\"unit_price\":185.0,\"vat_rate\":3.8,\"line_amount\":370.0},{\"description\":\"Petit-déjeuner\",\"quantity\":4.0,\"unit_price\":22.0,\"vat_rate\":3.8,\"line_amount\":88.0},{\"description\":\"Minibar\",\"quantity\":1.0,\"unit_price\":18.5,\"vat_rate\":8.1,\"line_amount\":18.5},{\"description\":\"Parking\",\"quantity\":2.0,\"unit_price\":15.0,\"vat_rate\":8.1,\"line_amount\":30.0},{\"description\":\"Taxe de séjour (non soumise à la TVA)\",\"quantity\":4.0,\"unit_price\":3.5,\"vat_rate\":0.0,\"line_amount\":14.0}]",
+     "",
+     "",
+     "[{\"description\":\"Chambre double, 2 nuits\",\"quantity\":2,\"unit_price\":185.0,\"vat_rate\":3.8,\"line_amount\":370.0},{\"description\":\"Petit-déjeuner\",\"quantity\":4,\"unit_price\":22.0,\"vat_rate\":3.8,\"line_amount\":88.0},{\"description\":\"Minibar\",\"quantity\":1,\"unit_price\":18.5,\"vat_rate\":8.1,\"line_amount\":18.5},{\"description\":\"Parking\",\"quantity\":2,\"unit_price\":15.0,\"vat_rate\":8.1,\"line_amount\":30.0},{\"description\":\"Taxe de séjour (non soumise à la TVA)\",\"quantity\":4,\"unit_price\":3.5,\"vat_rate\":0,\"line_amount\":14.0}]",
      "[{\"rate\":8.1,\"base\":48.5,\"vat_amount\":3.93},{\"rate\":3.8,\"base\":458.0,\"vat_amount\":17.4}]"
     ],
     [
-     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004:claude-opus-5-5:ap-extract/v4",
      "inv-004",
-     "gemini-3.8-flash",
+     "claude-opus-5-5",
      "ap-extract/v4",
-     "2026-10-15T09:21:30.808000",
+     "2026-10-15T14:29:59.528000",
      "invoice",
      "Elektro Brunner GmbH",
      "CHE-625.276.018 MWST",
@@ -305,17 +305,17 @@
      "219.84",
      "3074.84",
      "CH6700700194875749118",
-     null,
-     null,
-     "[{\"description\":\"Installation Bürobeleuchtung LED\",\"quantity\":1.0,\"unit_price\":1850.0,\"vat_rate\":7.7,\"line_amount\":1850.0},{\"description\":\"Material (Leuchten, Kabel, Kleinmaterial)\",\"quantity\":1.0,\"unit_price\":940.0,\"vat_rate\":7.7,\"line_amount\":940.0},{\"description\":\"Anfahrt Pauschale\",\"quantity\":1.0,\"unit_price\":65.0,\"vat_rate\":7.7,\"line_amount\":65.0}]",
+     "",
+     "",
+     "[{\"description\":\"Installation Bürobeleuchtung LED\",\"quantity\":1,\"unit_price\":1850.0,\"vat_rate\":7.7,\"line_amount\":1850.0},{\"description\":\"Material (Leuchten, Kabel, Kleinmaterial)\",\"quantity\":1,\"unit_price\":940.0,\"vat_rate\":7.7,\"line_amount\":940.0},{\"description\":\"Anfahrt Pauschale\",\"quantity\":1,\"unit_price\":65.0,\"vat_rate\":7.7,\"line_amount\":65.0}]",
      "[{\"rate\":7.7,\"base\":2855.0,\"vat_amount\":219.84}]"
     ],
     [
-     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005:claude-opus-5-5:ap-extract/v4",
      "inv-005",
-     "gemini-3.8-flash",
+     "claude-opus-5-5",
      "ap-extract/v4",
-     "2026-10-15T09:21:39.494000",
+     "2026-10-15T14:30:09.685000",
      "invoice",
      "Papeterie Rive SA",
      "CHE-710.497.462 TVA",
@@ -329,9 +329,9 @@
      "115.02",
      "1535.02",
      "CH8900788895559797114",
-     null,
-     null,
-     "[{\"description\":\"Papier A4 80 g, carton 5 x 500 feuilles\",\"quantity\":12.0,\"unit_price\":38.5,\"vat_rate\":8.1,\"line_amount\":462.0},{\"description\":\"Classeurs fédéraux A4\",\"quantity\":40.0,\"unit_price\":6.2,\"vat_rate\":8.1,\"line_amount\":248.0},{\"description\":\"Cartouches toner noir\",\"quantity\":4.0,\"unit_price\":132.5,\"vat_rate\":8.1,\"line_amount\":530.0}]",
+     "",
+     "",
+     "[{\"description\":\"Papier A4 80 g, carton 5 x 500 feuilles\",\"quantity\":12,\"unit_price\":38.5,\"vat_rate\":8.1,\"line_amount\":462.0},{\"description\":\"Classeurs fédéraux A4\",\"quantity\":40,\"unit_price\":6.2,\"vat_rate\":8.1,\"line_amount\":248.0},{\"description\":\"Cartouches toner noir\",\"quantity\":4,\"unit_price\":132.5,\"vat_rate\":8.1,\"line_amount\":530.0}]",
      "[{\"rate\":8.1,\"base\":1420.0,\"vat_amount\":115.02}]"
     ]
    ]
@@ -391,7 +391,7 @@
    ],
    "sample_rows": [
     [
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "inv-001",
      3,
      "Gestaltung und Satz",
@@ -401,7 +401,7 @@
      "480.00"
     ],
     [
-     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002:claude-opus-5-5:ap-extract/v4",
      "inv-002",
      5,
      "Livraison",
@@ -411,7 +411,7 @@
      "25.00"
     ],
     [
-     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003:claude-opus-5-5:ap-extract/v4",
      "inv-003",
      5,
      "Taxe de séjour (non soumise à la TVA)",
@@ -421,7 +421,7 @@
      "14.00"
     ],
     [
-     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004:claude-opus-5-5:ap-extract/v4",
      "inv-004",
      3,
      "Anfahrt Pauschale",
@@ -431,7 +431,7 @@
      "65.00"
     ],
     [
-     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005:claude-opus-5-5:ap-extract/v4",
      "inv-005",
      3,
      "Cartouches toner noir",
@@ -482,35 +482,35 @@
    ],
    "sample_rows": [
     [
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "inv-001",
      "8.10",
      "2600.00",
      "210.60"
     ],
     [
-     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002:claude-opus-5-5:ap-extract/v4",
      "inv-002",
      "2.60",
      "378.00",
      "9.83"
     ],
     [
-     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003:claude-opus-5-5:ap-extract/v4",
      "inv-003",
      "3.80",
      "458.00",
      "17.40"
     ],
     [
-     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004:claude-opus-5-5:ap-extract/v4",
      "inv-004",
      "7.70",
      "2855.00",
      "219.84"
     ],
     [
-     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005:claude-opus-5-5:ap-extract/v4",
      "inv-005",
      "8.10",
      "1420.00",
@@ -884,7 +884,7 @@
    "sample_rows": [
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-02T08:14:00",
      "email (PDF)",
@@ -904,7 +904,7 @@
     ],
     [
      "inv-002",
-     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-09T10:02:00",
      "paper, scanned",
@@ -924,7 +924,7 @@
     ],
     [
      "inv-003",
-     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-15T07:40:00",
      "phone photo (expense)",
@@ -944,7 +944,7 @@
     ],
     [
      "inv-004",
-     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-23T13:20:00",
      "email (scan)",
@@ -964,7 +964,7 @@
     ],
     [
      "inv-005",
-     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-25T09:05:00",
      "paper, scanned",
@@ -984,7 +984,7 @@
     ],
     [
      "inv-006",
-     "inv-006:gemini-3.8-flash:ap-extract/v4",
+     "inv-006:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-09-29T15:47:00",
      "phone photo (forwarded)",
@@ -1004,7 +1004,7 @@
     ],
     [
      "inv-007",
-     "inv-007:gemini-3.8-flash:ap-extract/v4",
+     "inv-007:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-01T06:58:00",
      "email (PDF)",
@@ -1024,7 +1024,7 @@
     ],
     [
      "inv-008",
-     "inv-008:gemini-3.8-flash:ap-extract/v4",
+     "inv-008:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-02T11:30:00",
      "email (PDF)",
@@ -1044,7 +1044,7 @@
     ],
     [
      "inv-009",
-     "inv-009:gemini-3.8-flash:ap-extract/v4",
+     "inv-009:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-06T08:10:00",
      "email (scan)",
@@ -1064,7 +1064,7 @@
     ],
     [
      "inv-010",
-     "inv-010:gemini-3.8-flash:ap-extract/v4",
+     "inv-010:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-07T17:22:00",
      "phone photo (expense)",
@@ -1084,7 +1084,7 @@
     ],
     [
      "inv-011",
-     "inv-011:gemini-3.8-flash:ap-extract/v4",
+     "inv-011:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-08T09:44:00",
      "paper, scanned",
@@ -1104,7 +1104,7 @@
     ],
     [
      "inv-012",
-     "inv-012:gemini-3.8-flash:ap-extract/v4",
+     "inv-012:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      "2026-10-10T14:03:00",
      "email (PDF)",
@@ -1443,7 +1443,7 @@
    "sample_rows": [
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1454,7 +1454,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1465,7 +1465,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1476,7 +1476,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1487,7 +1487,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1498,7 +1498,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1509,7 +1509,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1520,7 +1520,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1531,7 +1531,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1542,7 +1542,7 @@
     ],
     [
      "inv-001",
-     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001:claude-opus-5-5:ap-extract/v4",
      "rules/v1",
      1,
      "email (PDF)",
@@ -1811,13 +1811,13 @@
      "review",
      4,
      "5890.53",
-     "Invalid IBAN | Lines do not add up | Unknown supplier | Invalid or outdated VAT rate"
+     "Lines do not add up | Unknown supplier | Invalid IBAN | Invalid or outdated VAT rate"
     ],
     [
      "hold",
      3,
      "4637.49",
-     "Bank details not on file | Duplicate of an earlier document"
+     "Duplicate of an earlier document | Bank details not on file"
     ]
    ]
   }
