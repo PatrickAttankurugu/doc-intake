@@ -58,6 +58,7 @@ export async function POST(request: Request) {
       return Response.json({ result });
     } catch (e) {
       lastError = (e as Error).message;
+      console.error(`[extract] ${documentId} ${model}: ${lastError.slice(0, 300)}`);
       if (!/\b(429|500|503)\b/.test(lastError)) break; // not a capacity problem: another model will not help
     }
   }
