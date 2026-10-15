@@ -40,7 +40,8 @@ const production = [
   ["Swiss data protection", "Under the revised FADP, supplier invoices carry personal data (sole traders, contact names). Choose a model endpoint with contractual no-training terms and an EU or Swiss region, keep a record of processing, and mask personal fields before anything leaves the ingest boundary where possible."],
   ["Model strategy", "Keep the extraction behind one interface (as here) so the provider is swappable. Route easy documents to a small, cheap model and escalate to a stronger one only on failed checks or low calibrated confidence."],
   ["Evaluation", "A labelled set of several hundred real documents, run in CI on every prompt or model change. Ship only on a non-regression in routing accuracy."],
-  ["Review workflow", "A queue where a reviewer sees the source next to the extracted fields, corrects them, and the correction is stored as a new version, never an overwrite. Corrections feed the evaluation set."],
+  ["Review workflow", "Demonstrated on each held or review document: corrections are appended as new versions, bank changes add a supplier version, and the rules re-run. Production persists review_action in Postgres with authenticated reviewers and four-eyes approval on bank changes, and feeds corrections into the evaluation set."],
+  ["Volume and cost", "About 1,500 input and 500 output tokens per document in these runs. At 10,000 documents a month that is roughly 15 million input and 5 million output tokens; multiply by the provider's current price. Routing easy documents to a smaller model cuts most of it."],
   ["Integrations", "eBill and QR-bill intake, supplier master sync from the ERP, VIES lookup for EU VAT numbers, UID register lookup for Swiss ones, payment files in ISO 20022 pain.001."],
 ];
 
@@ -89,7 +90,7 @@ export default function ArchitecturePage() {
       </section>
 
       <section>
-        <SectionTitle sub="This demo runs on static data and one API route. A production build adds the following.">From demo to production</SectionTitle>
+        <SectionTitle sub="This demo stores its operational records as files, builds the warehouse with DuckDB at deploy time, and runs one live API route. A production build adds the following.">From demo to production</SectionTitle>
         <Card>
           <dl className="divide-y divide-line">
             {production.map(([k, v]) => (
@@ -125,8 +126,9 @@ export default function ArchitecturePage() {
           </p>
           <p>
             Extraction is real: each image was sent to the model API and the raw responses are stored and shown on each
-            document page. The validation rules run when the site is built, and run again live on the upload page. Stack:
-            TypeScript, Next.js, Zod for the schema boundary, Vitest for the rules.
+            document page. The validation rules run when the site is built, and run again live on the upload page. The warehouse is versioned SQL built with DuckDB, with
+            data tests that fail the build. Stack: TypeScript, Next.js, Zod for the schema boundary, Vitest for the rules,
+            Python and DuckDB for the warehouse.
           </p>
         </div>
       </section>

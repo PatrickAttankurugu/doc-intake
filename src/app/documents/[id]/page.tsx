@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DocumentView } from "@/components/document-view";
-import { getItem, getProcessed, processed } from "@/lib/data";
+import { ReviewPanel } from "@/components/review-panel";
+import { getItem, getProcessed, master, processed } from "@/lib/data";
+import { seenBefore } from "@/lib/pipeline";
 
 export function generateStaticParams() {
   return processed.map((p) => ({ id: p.id }));
@@ -39,7 +41,13 @@ export default async function DocumentPage({ params }: PageProps<"/documents/[id
           Received {item.received_at.replace("T", " ").slice(0, 16)} UTC · {item.channel} · document {idx + 1} of {processed.length}
         </p>
       </div>
-      <DocumentView doc={doc} imageSrc={item.file} truth={item.truth} scenario={item.scenario} />
+      <DocumentView
+        doc={doc}
+        imageSrc={item.file}
+        truth={item.truth}
+        scenario={item.scenario}
+        reviewSlot={doc.route !== "approve" ? <ReviewPanel doc={doc} master={master} seen={seenBefore(processed, doc.id)} /> : undefined}
+      />
     </div>
   );
 }

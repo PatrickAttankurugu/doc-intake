@@ -14,11 +14,13 @@ export function DocumentView({
   imageSrc,
   truth,
   scenario,
+  reviewSlot,
 }: {
   doc: ProcessedDocument;
   imageSrc: string | null;
   truth?: InboxItem["truth"];
   scenario?: string;
+  reviewSlot?: React.ReactNode;
 }) {
   const x = doc.extraction;
   const scored = truth ? new Map(scoreFields(truth, x).map((f) => [f.field, f])) : null;
@@ -86,6 +88,8 @@ export function DocumentView({
               </ul>
             )}
           </Card>
+
+          {reviewSlot}
 
           <div>
             <SectionTitle
@@ -177,10 +181,21 @@ export function DocumentView({
             </SectionTitle>
             <Card>
               <ul className="divide-y divide-line">
-                {doc.checks.map((c) => (
+                {doc.checks.filter((c) => c.status === "fail" || c.status === "warn").map((c) => (
                   <CheckRow key={c.id} c={c} />
                 ))}
               </ul>
+              <details className={doc.checks.some((c) => c.status === "fail" || c.status === "warn") ? "border-t border-line" : ""}>
+                <summary className="cursor-pointer px-4 py-3 text-sm text-accent">
+                  {doc.checks.filter((c) => c.status === "pass").length} passed
+                  {doc.checks.some((c) => c.status === "skip") ? `, ${doc.checks.filter((c) => c.status === "skip").length} not applicable` : ""}
+                </summary>
+                <ul className="divide-y divide-line border-t border-line">
+                  {doc.checks.filter((c) => c.status === "pass" || c.status === "skip").map((c) => (
+                    <CheckRow key={c.id} c={c} />
+                  ))}
+                </ul>
+              </details>
             </Card>
           </div>
 

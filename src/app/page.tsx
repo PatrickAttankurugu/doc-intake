@@ -3,6 +3,27 @@ import Link from "next/link";
 import { Card, PipelineDiagram, RouteBadge, money, pct } from "@/components/ui";
 import { counts, inbox, PRIMARY_MODEL, primaryEval, processed } from "@/lib/data";
 
+const START_HERE = [
+  {
+    id: "inv-007",
+    route: "hold" as const,
+    title: "A supplier \"changed banks\"",
+    body: "Valid IBAN, real supplier, correct amounts. It is held because that account has never been on file. Clear it by recording a verified call-back and watch the supplier history gain a new version.",
+  },
+  {
+    id: "inv-006",
+    route: "hold" as const,
+    title: "The same invoice, twice",
+    body: "A phone photo of a payment reminder for an invoice already in the system. Both look legitimate; paying both pays twice.",
+  },
+  {
+    id: "inv-005",
+    route: "review" as const,
+    title: "The supplier's arithmetic is wrong",
+    body: "The lines sum to 1'240 but the invoice charges VAT on 1'420. The model reported what was printed instead of fixing it, so the rule caught it.",
+  },
+];
+
 export default function InboxPage() {
   const byId = new Map(inbox.map((i) => [i.id, i]));
   const flagsPlanted = inbox.reduce((a, i) => a + i.expected_flags.length, 0);
@@ -32,6 +53,28 @@ export default function InboxPage() {
           note={`${Math.round(primaryEval.flagRecall * flagsPlanted)}/${flagsPlanted} planted problems caught · ${pct(primaryEval.fieldAccuracy)} of fields read correctly. See how this is measured.`}
           href="/accuracy"
         />
+      </section>
+
+      <section>
+        <h2 className="text-base font-semibold tracking-tight mb-1">Start here: three documents, two minutes</h2>
+        <p className="text-sm text-muted mb-3">Each shows a different control. Open one, then try resolving it in the review panel.</p>
+        <div className="grid gap-3 md:grid-cols-3">
+          {START_HERE.map((s) => (
+            <Link key={s.id} href={`/documents/${s.id}`} className="group rounded-lg border border-line bg-card p-4 hover:border-faint transition-colors">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-mono text-faint">{s.id}</span>
+                <RouteBadge route={s.route} />
+              </div>
+              <div className="mt-2 font-medium leading-snug">{s.title}</div>
+              <p className="text-sm text-muted mt-1 leading-relaxed">{s.body}</p>
+              <span className="mt-2 inline-block text-sm text-accent group-hover:underline">Open the document →</span>
+            </Link>
+          ))}
+        </div>
+        <p className="text-sm text-muted mt-3">
+          For the data side, see the <Link href="/data-model" className="text-accent underline">data model</Link> and the{" "}
+          <Link href="/warehouse" className="text-accent underline">warehouse SQL with its results</Link>.
+        </p>
       </section>
 
       <section>

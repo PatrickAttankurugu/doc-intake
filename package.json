@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "data:warehouse": "tsx scripts/export_raw.ts && python -I scripts/build_warehouse.py"
   },
   "dependencies": {
     "next": "16.4.1",

@@ -1,0 +1,110 @@
+[
+ {
+  "document_id": "inv-001",
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S001",
+  "route": "approve",
+  "reasons": "",
+  "decided_at": "2026-10-15T09:20:38.406Z"
+ },
+ {
+  "document_id": "inv-002",
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S002",
+  "route": "approve",
+  "reasons": "",
+  "decided_at": "2026-10-15T09:21:03.715Z"
+ },
+ {
+  "document_id": "inv-003",
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S003",
+  "route": "approve",
+  "reasons": "",
+  "decided_at": "2026-10-15T09:21:22.939Z"
+ },
+ {
+  "document_id": "inv-004",
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S004",
+  "route": "review",
+  "reasons": "Invalid or outdated VAT rate",
+  "decided_at": "2026-10-15T09:21:30.808Z"
+ },
+ {
+  "document_id": "inv-005",
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S005",
+  "route": "review",
+  "reasons": "Lines do not add up",
+  "decided_at": "2026-10-15T09:21:39.494Z"
+ },
+ {
+  "document_id": "inv-006",
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S001",
+  "route": "hold",
+  "reasons": "Duplicate of an earlier document",
+  "decided_at": "2026-10-15T09:22:02.794Z"
+ },
+ {
+  "document_id": "inv-007",
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S006",
+  "route": "hold",
+  "reasons": "Bank details not on file",
+  "decided_at": "2026-10-15T09:22:16.997Z"
+ },
+ {
+  "document_id": "inv-008",
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S007",
+  "route": "approve",
+  "reasons": "",
+  "decided_at": "2026-10-15T09:22:26.985Z"
+ },
+ {
+  "document_id": "inv-009",
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S004",
+  "route": "approve",
+  "reasons": "",
+  "decided_at": "2026-10-15T09:23:21.353Z"
+ },
+ {
+  "document_id": "inv-010",
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": null,
+  "route": "review",
+  "reasons": "Unknown supplier",
+  "decided_at": "2026-10-15T09:23:30.433Z"
+ },
+ {
+  "document_id": "inv-011",
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S008",
+  "route": "review",
+  "reasons": "Invalid IBAN",
+  "decided_at": "2026-10-15T09:24:14.378Z"
+ },
+ {
+  "document_id": "inv-012",
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "supplier_id": "S005",
+  "route": "hold",
+  "reasons": "Bank details not on file",
+  "decided_at": "2026-10-15T09:24:32.981Z"
+ }
+]

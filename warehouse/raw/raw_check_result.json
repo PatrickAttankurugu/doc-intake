@@ -1,0 +1,1266 @@
+[
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "3 lines sum to 2600.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-016.613.183 MWST: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S001 Druckerei Aare AG by VAT number."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH10 3080 8526 0181 5908 3 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "pass",
+  "severity": "review",
+  "detail": "QR-IBAN with a valid 27-digit QR reference (mod-10 check passes)."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-01, due 2026-09-11."
+ },
+ {
+  "extraction_id": "inv-001:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "5 lines sum to 513.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 2.6%, 8.1%."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-948.219.932 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S002 Boulangerie du Flon Sàrl by VAT number."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH89 0900 0609 1390 9960 3 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-08, due 2026-10-08."
+ },
+ {
+  "extraction_id": "inv-002:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "5 lines sum to 520.50, matching the document."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 3.8%, 8.1%, 0%."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-797.543.236 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S003 Hôtel des Alpes SA by VAT number."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH98 0076 5518 1909 3786 5 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-14."
+ },
+ {
+  "extraction_id": "inv-003:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "3 lines sum to 2855.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "fail",
+  "severity": "review",
+  "detail": "7.7% ended on 31 Dec 2023. From 1 Jan 2024 the rates are 8.1%, 3.8% and 2.6%. Ask the supplier for a corrected invoice before reclaiming input VAT."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-625.276.018 MWST: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S004 Elektro Brunner GmbH by VAT number."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH67 0070 0194 8757 4911 8 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-22, due 2026-10-22."
+ },
+ {
+  "extraction_id": "inv-004:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "fail",
+  "severity": "review",
+  "detail": "Lines sum to 1240.00 but the document states a net subtotal of 1420.00 (difference 180.00)."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-710.497.462 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S005 Papeterie Rive SA by VAT number."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH89 0078 8895 5597 9711 4 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2025-04-01)."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-24, due 2026-10-24."
+ },
+ {
+  "extraction_id": "inv-005:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "3 lines sum to 2600.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-016.613.183 MWST: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S001 Druckerei Aare AG by VAT number."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH10 3080 8526 0181 5908 3 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "pass",
+  "severity": "review",
+  "detail": "QR-IBAN with a valid 27-digit QR reference (mod-10 check passes)."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-28, due 2026-10-08."
+ },
+ {
+  "extraction_id": "inv-006:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "fail",
+  "severity": "hold",
+  "detail": "Reminder for invoice 2026-0418, already received as inv-001. Paying this would pay twice."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "2 lines sum to 1480.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-366.712.765 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S006 Nettoyage Léman Services Sàrl by VAT number."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH96 0868 6459 5711 7777 4 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "fail",
+  "severity": "hold",
+  "detail": "This IBAN has never been on file for Nettoyage Léman Services Sàrl. New bank details on an invoice are the classic payment-diversion pattern. Verify by calling the supplier on the number already on file, not one on the invoice."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-09-30, due 2026-10-30."
+ },
+ {
+  "extraction_id": "inv-007:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "2 lines sum to 3000.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Reverse charge: no VAT charged, as expected."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "skip",
+  "severity": "info",
+  "detail": "Foreign supplier: Swiss VAT rates do not apply."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "DE842684656: valid German format (verify live via VIES in production)."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S007 Softwarehaus Nord GmbH by VAT number."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "DE68 3212 2330 7924 4026 85 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "Matches the current account on file (valid from 2023-06-01)."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-10-01, due 2026-10-15."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "currency",
+  "status": "warn",
+  "severity": "info",
+  "detail": "Invoiced in EUR; converted to CHF at the payment-date rate."
+ },
+ {
+  "extraction_id": "inv-008:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "reverse_charge",
+  "status": "warn",
+  "severity": "info",
+  "detail": "Services from abroad: declare Swiss acquisition tax (Bezugsteuer) on the VAT return."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "1 lines sum to -170.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-625.276.018 MWST: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S004 Elektro Brunner GmbH by VAT number."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No payment details on this document type."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "skip",
+  "severity": "info",
+  "detail": "Needs a valid IBAN."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-10-05."
+ },
+ {
+  "extraction_id": "inv-009:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Credit note linked to RE-26-00731 (inv-004); it will reduce that payable."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "3 lines sum to 15.90, matching the document."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 2.6%."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-721.590.108: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "fail",
+  "severity": "review",
+  "detail": "\"KIOSK DE LA GARE\" is not in the supplier master. Onboard or treat as an expense claim."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No payment details on this document type."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "skip",
+  "severity": "info",
+  "detail": "Needs a known supplier."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-10-06."
+ },
+ {
+  "extraction_id": "inv-010:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "2 lines sum to 1170.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-617.603.138 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S008 Transports Rhône SA by VAT number."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "fail",
+  "severity": "review",
+  "detail": "CH16 0844 0959 2890 7866 6 fails the mod-97 check. It is the IBAN on file (CH16 0844 0995 2890 7866 6) with two adjacent digits swapped: a typing error, not a new account."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "skip",
+  "severity": "info",
+  "detail": "Needs a valid IBAN."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-10-07, due 2026-11-06."
+ },
+ {
+  "extraction_id": "inv-011:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "schema",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Parsed and type-checked against the extraction schema."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "required_fields",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Supplier, number, date, currency and total all present."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "confidence",
+  "status": "pass",
+  "severity": "review",
+  "detail": "All key fields at or above 0.8."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "line_sum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "2 lines sum to 210.00, matching the document."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_math",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_rate_valid",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Rates used: 8.1%."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "vat_id",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CHE-710.497.462 TVA: Swiss UID check digit is valid."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "supplier_match",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Matched S005 Papeterie Rive SA by VAT number."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "iban_checksum",
+  "status": "pass",
+  "severity": "review",
+  "detail": "CH39 0048 3928 1590 1396 2 passes the mod-97 check."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "bank_account_history",
+  "status": "fail",
+  "severity": "hold",
+  "detail": "Matches an account this supplier closed: valid 2021-01-01 to 2025-03-31. The current account on file is CH89 0078 8895 5597 9711 4. Likely an outdated template; confirm before paying."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "payment_reference",
+  "status": "skip",
+  "severity": "info",
+  "detail": "No structured reference required."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "dates",
+  "status": "pass",
+  "severity": "review",
+  "detail": "Dated 2026-10-09, due 2026-11-08."
+ },
+ {
+  "extraction_id": "inv-012:gemini-3.8-flash:ap-extract/v4",
+  "rules_version": "rules/v1",
+  "check_id": "duplicate",
+  "status": "pass",
+  "severity": "hold",
+  "detail": "No earlier document from this supplier with the same number or amount."
+ }
+]

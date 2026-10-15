@@ -32,6 +32,21 @@ export function processBatch(
   return out;
 }
 
+/** The duplicate-check history as seen by a given document: everything that arrived before it. */
+export function seenBefore(history: ProcessedDocument[], id: string): SeenDocument[] {
+  const me = history.find((d) => d.id === id);
+  return history
+    .filter((d) => d.extraction && (!me || d.received_at < me.received_at))
+    .map((d) => ({
+      id: d.id,
+      supplier_id: d.supplier?.supplier_id ?? null,
+      invoice_number: d.extraction!.invoice_number,
+      invoice_date: d.extraction!.invoice_date,
+      total_gross: d.extraction!.total_gross,
+      document_type: d.extraction!.document_type,
+    }));
+}
+
 /** Process one uploaded document against the demo batch (used by the live upload page). */
 export function processSingle(
   record: ExtractionRecord,

@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 
 const nav = [
   { href: "/", label: "Inbox" },
-  { href: "/ledger", label: "Ledger" },
+  { href: "/data-model", label: "Data model" },
+  { href: "/warehouse", label: "Warehouse" },
   { href: "/accuracy", label: "Accuracy" },
   { href: "/architecture", label: "Architecture" },
   { href: "/try", label: "Try your own" },

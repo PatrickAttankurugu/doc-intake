@@ -1,0 +1,110 @@
+[
+ {
+  "supplier_sk": 1,
+  "supplier_id": "S001",
+  "name": "Druckerei Aare AG",
+  "vat_id": "CHE-016.613.183",
+  "iban": "CH1030808526018159083",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 2,
+  "supplier_id": "S002",
+  "name": "Boulangerie du Flon Sàrl",
+  "vat_id": "CHE-948.219.932",
+  "iban": "CH8909000609139099603",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 3,
+  "supplier_id": "S003",
+  "name": "Hôtel des Alpes SA",
+  "vat_id": "CHE-797.543.236",
+  "iban": "CH9800765518190937865",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 4,
+  "supplier_id": "S004",
+  "name": "Elektro Brunner GmbH",
+  "vat_id": "CHE-625.276.018",
+  "iban": "CH6700700194875749118",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 5,
+  "supplier_id": "S005",
+  "name": "Papeterie Rive SA",
+  "vat_id": "CHE-710.497.462",
+  "iban": "CH3900483928159013962",
+  "country": "CH",
+  "valid_from": "2021-01-01",
+  "valid_to": "2025-03-31",
+  "is_current": false,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 6,
+  "supplier_id": "S005",
+  "name": "Papeterie Rive SA",
+  "vat_id": "CHE-710.497.462",
+  "iban": "CH8900788895559797114",
+  "country": "CH",
+  "valid_from": "2025-04-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Bank change, verified by call-back 2025-03-28"
+ },
+ {
+  "supplier_sk": 7,
+  "supplier_id": "S006",
+  "name": "Nettoyage Léman Services Sàrl",
+  "vat_id": "CHE-366.712.765",
+  "iban": "CH9300767507529170342",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 8,
+  "supplier_id": "S007",
+  "name": "Softwarehaus Nord GmbH",
+  "vat_id": "DE842684656",
+  "iban": "DE68321223307924402685",
+  "country": "DE",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ },
+ {
+  "supplier_sk": 9,
+  "supplier_id": "S008",
+  "name": "Transports Rhône SA",
+  "vat_id": "CHE-617.603.138",
+  "iban": "CH1608440995289078666",
+  "country": "CH",
+  "valid_from": "2023-06-01",
+  "valid_to": null,
+  "is_current": true,
+  "change_reason": "Initial onboarding"
+ }
+]

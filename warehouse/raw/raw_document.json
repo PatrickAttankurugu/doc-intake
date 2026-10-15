@@ -1,0 +1,110 @@
+[
+ {
+  "document_id": "inv-001",
+  "received_at": "2026-09-02T08:14:00Z",
+  "channel": "email (PDF)",
+  "source_uri": "s3://ap-inbox/originals/934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722.jpg",
+  "source_sha256": "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+  "mime_type": "image/jpeg",
+  "source_bytes": 118069
+ },
+ {
+  "document_id": "inv-002",
+  "received_at": "2026-09-09T10:02:00Z",
+  "channel": "paper, scanned",
+  "source_uri": "s3://ap-inbox/originals/e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede.jpg",
+  "source_sha256": "e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede",
+  "mime_type": "image/jpeg",
+  "source_bytes": 106008
+ },
+ {
+  "document_id": "inv-003",
+  "received_at": "2026-09-15T07:40:00Z",
+  "channel": "phone photo (expense)",
+  "source_uri": "s3://ap-inbox/originals/0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571.jpg",
+  "source_sha256": "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+  "mime_type": "image/jpeg",
+  "source_bytes": 56034
+ },
+ {
+  "document_id": "inv-004",
+  "received_at": "2026-09-23T13:20:00Z",
+  "channel": "email (scan)",
+  "source_uri": "s3://ap-inbox/originals/52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db.jpg",
+  "source_sha256": "52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db",
+  "mime_type": "image/jpeg",
+  "source_bytes": 71437
+ },
+ {
+  "document_id": "inv-005",
+  "received_at": "2026-09-25T09:05:00Z",
+  "channel": "paper, scanned",
+  "source_uri": "s3://ap-inbox/originals/3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff.jpg",
+  "source_sha256": "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+  "mime_type": "image/jpeg",
+  "source_bytes": 99584
+ },
+ {
+  "document_id": "inv-006",
+  "received_at": "2026-09-29T15:47:00Z",
+  "channel": "phone photo (forwarded)",
+  "source_uri": "s3://ap-inbox/originals/1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1.jpg",
+  "source_sha256": "1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1",
+  "mime_type": "image/jpeg",
+  "source_bytes": 80171
+ },
+ {
+  "document_id": "inv-007",
+  "received_at": "2026-10-01T06:58:00Z",
+  "channel": "email (PDF)",
+  "source_uri": "s3://ap-inbox/originals/ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5.jpg",
+  "source_sha256": "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+  "mime_type": "image/jpeg",
+  "source_bytes": 81671
+ },
+ {
+  "document_id": "inv-008",
+  "received_at": "2026-10-02T11:30:00Z",
+  "channel": "email (PDF)",
+  "source_uri": "s3://ap-inbox/originals/ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702.jpg",
+  "source_sha256": "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+  "mime_type": "image/jpeg",
+  "source_bytes": 85196
+ },
+ {
+  "document_id": "inv-009",
+  "received_at": "2026-10-06T08:10:00Z",
+  "channel": "email (scan)",
+  "source_uri": "s3://ap-inbox/originals/3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa.jpg",
+  "source_sha256": "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+  "mime_type": "image/jpeg",
+  "source_bytes": 65489
+ },
+ {
+  "document_id": "inv-010",
+  "received_at": "2026-10-07T17:22:00Z",
+  "channel": "phone photo (expense)",
+  "source_uri": "s3://ap-inbox/originals/7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1.jpg",
+  "source_sha256": "7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1",
+  "mime_type": "image/jpeg",
+  "source_bytes": 28010
+ },
+ {
+  "document_id": "inv-011",
+  "received_at": "2026-10-08T09:44:00Z",
+  "channel": "paper, scanned",
+  "source_uri": "s3://ap-inbox/originals/5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0.jpg",
+  "source_sha256": "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+  "mime_type": "image/jpeg",
+  "source_bytes": 99452
+ },
+ {
+  "document_id": "inv-012",
+  "received_at": "2026-10-10T14:03:00Z",
+  "channel": "email (PDF)",
+  "source_uri": "s3://ap-inbox/originals/15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746.jpg",
+  "source_sha256": "15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746",
+  "mime_type": "image/jpeg",
+  "source_bytes": 59937
+ }
+]

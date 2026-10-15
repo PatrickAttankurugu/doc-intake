@@ -1,0 +1,1825 @@
+{
+ "engine": "DuckDB 1.5.4",
+ "built_at": "2026-10-15T10:42:45Z",
+ "sources": [
+  {
+   "name": "raw_check_result",
+   "layer": "raw",
+   "row_count": 158,
+   "columns": [
+    "extraction_id",
+    "rules_version",
+    "check_id",
+    "status",
+    "severity",
+    "detail"
+   ]
+  },
+  {
+   "name": "raw_document",
+   "layer": "raw",
+   "row_count": 12,
+   "columns": [
+    "document_id",
+    "received_at",
+    "channel",
+    "source_uri",
+    "source_sha256",
+    "mime_type",
+    "source_bytes"
+   ]
+  },
+  {
+   "name": "raw_erp_supplier",
+   "layer": "raw",
+   "row_count": 9,
+   "columns": [
+    "supplier_sk",
+    "supplier_id",
+    "name",
+    "vat_id",
+    "iban",
+    "country",
+    "valid_from",
+    "valid_to",
+    "is_current",
+    "change_reason"
+   ]
+  },
+  {
+   "name": "raw_extraction",
+   "layer": "raw",
+   "row_count": 12,
+   "columns": [
+    "extraction_id",
+    "document_id",
+    "model",
+    "prompt_version",
+    "extracted_at",
+    "latency_ms",
+    "input_tokens",
+    "output_tokens",
+    "parse_error",
+    "raw_response"
+   ]
+  },
+  {
+   "name": "raw_routing_decision",
+   "layer": "raw",
+   "row_count": 12,
+   "columns": [
+    "document_id",
+    "extraction_id",
+    "rules_version",
+    "supplier_id",
+    "route",
+    "reasons",
+    "decided_at"
+   ]
+  },
+  {
+   "name": "ref_fx_rate",
+   "layer": "seed",
+   "row_count": 2,
+   "columns": [
+    "rate_date",
+    "currency",
+    "chf_per_unit",
+    "source"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "name": "stg_extraction",
+   "file": "warehouse/models/01_stg_extraction.sql",
+   "layer": "staging",
+   "materialization": "view",
+   "grain": "one row per model extraction of a document",
+   "description": "Parses the model's raw JSON (kept unchanged in raw_extraction) into typed columns. Money as DECIMAL, never floating point.",
+   "sql": "SELECT\n    x.extraction_id,\n    x.document_id,\n    x.model,\n    x.prompt_version,\n    x.extracted_at::TIMESTAMP                                   AS extracted_at,\n    j ->> '$.document_type'                                     AS document_type,\n    j ->> '$.supplier_name'                                     AS supplier_name,\n    j ->> '$.supplier_vat_id'                                   AS supplier_vat_id,\n    j ->> '$.invoice_number'                                    AS invoice_number,\n    TRY_CAST(j ->> '$.invoice_date' AS DATE)                    AS invoice_date,\n    TRY_CAST(j ->> '$.due_date' AS DATE)                        AS due_date,\n    j ->> '$.currency'                                          AS currency,\n    (j ->> '$.prices_include_vat')::BOOLEAN                     AS prices_include_vat,\n    (j ->> '$.reverse_charge')::BOOLEAN                         AS reverse_charge,\n    TRY_CAST(j ->> '$.subtotal_net' AS DECIMAL(18, 2))          AS subtotal_net,\n    TRY_CAST(j ->> '$.total_vat' AS DECIMAL(18, 2))             AS total_vat,\n    TRY_CAST(j ->> '$.total_gross' AS DECIMAL(18, 2))           AS total_gross,\n    replace(upper(j ->> '$.iban'), ' ', '')                     AS iban,\n    j ->> '$.payment_reference'                                 AS payment_reference,\n    j ->> '$.related_document'                                  AS related_document,\n    j -> '$.lines'                                              AS lines_json,\n    j -> '$.vat_summary'                                        AS vat_summary_json\nFROM (\n    SELECT *, raw_response::JSON AS j\n    FROM raw_extraction\n    WHERE parse_error IS NULL\n) x",
+   "columns": [
+    {
+     "name": "extraction_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "model",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "prompt_version",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "extracted_at",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "document_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "supplier_name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "supplier_vat_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "invoice_number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "invoice_date",
+     "type": "DATE"
+    },
+    {
+     "name": "due_date",
+     "type": "DATE"
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "prices_include_vat",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "reverse_charge",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "subtotal_net",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "total_vat",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "total_gross",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "iban",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "payment_reference",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "related_document",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "lines_json",
+     "type": "JSON"
+    },
+    {
+     "name": "vat_summary_json",
+     "type": "JSON"
+    }
+   ],
+   "row_count": 12,
+   "sample_columns": [
+    "extraction_id",
+    "document_id",
+    "model",
+    "prompt_version",
+    "extracted_at",
+    "document_type",
+    "supplier_name",
+    "supplier_vat_id",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "currency",
+    "prices_include_vat",
+    "reverse_charge",
+    "subtotal_net",
+    "total_vat",
+    "total_gross",
+    "iban",
+    "payment_reference",
+    "related_document",
+    "lines_json",
+    "vat_summary_json"
+   ],
+   "sample_rows": [
+    [
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001",
+     "gemini-3.8-flash",
+     "ap-extract/v4",
+     "2026-10-15T09:20:38.406000",
+     "invoice",
+     "Druckerei Aare AG",
+     "CHE-016.613.183 MWST",
+     "2026-0418",
+     "2026-09-01",
+     "2026-09-11",
+     "CHF",
+     false,
+     false,
+     "2600.00",
+     "210.60",
+     "2810.60",
+     "CH1030808526018159083",
+     "12 15472 80385 28084 14852 53888",
+     null,
+     "[{\"description\":\"Flyer A5, 4/4-farbig, 2'000 Ex.\",\"quantity\":2000,\"unit_price\":0.21,\"vat_rate\":8.1,\"line_amount\":420.0},{\"description\":\"Broschüre A4, 16 Seiten, 500 Ex.\",\"quantity\":500,\"unit_price\":3.4,\"vat_rate\":8.1,\"line_amount\":1700.0},{\"description\":\"Gestaltung und Satz\",\"quantity\":4,\"unit_price\":120.0,\"vat_rate\":8.1,\"line_amount\":480.0}]",
+     "[{\"rate\":8.1,\"base\":2600.0,\"vat_amount\":210.6}]"
+    ],
+    [
+     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002",
+     "gemini-3.8-flash",
+     "ap-extract/v4",
+     "2026-10-15T09:21:03.715000",
+     "invoice",
+     "Boulangerie du Flon Sàrl",
+     "CHE-948.219.932 TVA",
+     "F-26-1187",
+     "2026-09-08",
+     "2026-10-08",
+     "CHF",
+     false,
+     false,
+     "513.00",
+     null,
+     "533.77",
+     "CH8909000609139099603",
+     null,
+     null,
+     "[{\"description\":\"Plateaux de mini-sandwiches (40 pièces)\",\"quantity\":3.0,\"unit_price\":64.0,\"vat_rate\":2.6,\"line_amount\":192.0},{\"description\":\"Viennoiseries assorties\",\"quantity\":60.0,\"unit_price\":2.2,\"vat_rate\":2.6,\"line_amount\":132.0},{\"description\":\"Jus de fruits frais 1 L\",\"quantity\":12.0,\"unit_price\":4.5,\"vat_rate\":2.6,\"line_amount\":54.0},{\"description\":\"Service traiteur et mise en place (heures)\",\"quantity\":2.0,\"unit_price\":55.0,\"vat_rate\":8.1,\"line_amount\":110.0},{\"description\":\"Livraison\",\"quantity\":1.0,\"unit_price\":25.0,\"vat_rate\":8.1,\"line_amount\":25.0}]",
+     "[{\"rate\":8.1,\"base\":135.0,\"vat_amount\":10.94},{\"rate\":2.6,\"base\":378.0,\"vat_amount\":9.83}]"
+    ],
+    [
+     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003",
+     "gemini-3.8-flash",
+     "ap-extract/v4",
+     "2026-10-15T09:21:22.939000",
+     "invoice",
+     "Hôtel des Alpes SA",
+     "CHE-797.543.236 TVA",
+     "88213",
+     "2026-09-14",
+     null,
+     "CHF",
+     false,
+     false,
+     "520.50",
+     null,
+     "541.83",
+     "CH9800765518190937865",
+     null,
+     null,
+     "[{\"description\":\"Chambre double, 2 nuits\",\"quantity\":2.0,\"unit_price\":185.0,\"vat_rate\":3.8,\"line_amount\":370.0},{\"description\":\"Petit-déjeuner\",\"quantity\":4.0,\"unit_price\":22.0,\"vat_rate\":3.8,\"line_amount\":88.0},{\"description\":\"Minibar\",\"quantity\":1.0,\"unit_price\":18.5,\"vat_rate\":8.1,\"line_amount\":18.5},{\"description\":\"Parking\",\"quantity\":2.0,\"unit_price\":15.0,\"vat_rate\":8.1,\"line_amount\":30.0},{\"description\":\"Taxe de séjour (non soumise à la TVA)\",\"quantity\":4.0,\"unit_price\":3.5,\"vat_rate\":0.0,\"line_amount\":14.0}]",
+     "[{\"rate\":8.1,\"base\":48.5,\"vat_amount\":3.93},{\"rate\":3.8,\"base\":458.0,\"vat_amount\":17.4}]"
+    ],
+    [
+     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004",
+     "gemini-3.8-flash",
+     "ap-extract/v4",
+     "2026-10-15T09:21:30.808000",
+     "invoice",
+     "Elektro Brunner GmbH",
+     "CHE-625.276.018 MWST",
+     "RE-26-00731",
+     "2026-09-22",
+     "2026-10-22",
+     "CHF",
+     false,
+     false,
+     "2855.00",
+     "219.84",
+     "3074.84",
+     "CH6700700194875749118",
+     null,
+     null,
+     "[{\"description\":\"Installation Bürobeleuchtung LED\",\"quantity\":1.0,\"unit_price\":1850.0,\"vat_rate\":7.7,\"line_amount\":1850.0},{\"description\":\"Material (Leuchten, Kabel, Kleinmaterial)\",\"quantity\":1.0,\"unit_price\":940.0,\"vat_rate\":7.7,\"line_amount\":940.0},{\"description\":\"Anfahrt Pauschale\",\"quantity\":1.0,\"unit_price\":65.0,\"vat_rate\":7.7,\"line_amount\":65.0}]",
+     "[{\"rate\":7.7,\"base\":2855.0,\"vat_amount\":219.84}]"
+    ],
+    [
+     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005",
+     "gemini-3.8-flash",
+     "ap-extract/v4",
+     "2026-10-15T09:21:39.494000",
+     "invoice",
+     "Papeterie Rive SA",
+     "CHE-710.497.462 TVA",
+     "2026/553",
+     "2026-09-24",
+     "2026-10-24",
+     "CHF",
+     false,
+     false,
+     "1420.00",
+     "115.02",
+     "1535.02",
+     "CH8900788895559797114",
+     null,
+     null,
+     "[{\"description\":\"Papier A4 80 g, carton 5 x 500 feuilles\",\"quantity\":12.0,\"unit_price\":38.5,\"vat_rate\":8.1,\"line_amount\":462.0},{\"description\":\"Classeurs fédéraux A4\",\"quantity\":40.0,\"unit_price\":6.2,\"vat_rate\":8.1,\"line_amount\":248.0},{\"description\":\"Cartouches toner noir\",\"quantity\":4.0,\"unit_price\":132.5,\"vat_rate\":8.1,\"line_amount\":530.0}]",
+     "[{\"rate\":8.1,\"base\":1420.0,\"vat_amount\":115.02}]"
+    ]
+   ]
+  },
+  {
+   "name": "stg_extraction_line",
+   "file": "warehouse/models/02_stg_extraction_line.sql",
+   "layer": "staging",
+   "materialization": "view",
+   "grain": "one row per line item as printed on the document",
+   "description": "Unnests the line items. line_amount is the amount exactly as printed (it includes VAT on till receipts).",
+   "sql": "SELECT\n    e.extraction_id,\n    e.document_id,\n    CAST(i + 1 AS INTEGER)                                                  AS line_no,\n    e.lines_json -> ('$[' || i || ']') ->> '$.description'                  AS description,\n    TRY_CAST(e.lines_json -> ('$[' || i || ']') ->> '$.quantity' AS DECIMAL(18, 3))    AS quantity,\n    TRY_CAST(e.lines_json -> ('$[' || i || ']') ->> '$.unit_price' AS DECIMAL(18, 2))  AS unit_price,\n    TRY_CAST(e.lines_json -> ('$[' || i || ']') ->> '$.vat_rate' AS DECIMAL(5, 2))     AS vat_rate,\n    TRY_CAST(e.lines_json -> ('$[' || i || ']') ->> '$.line_amount' AS DECIMAL(18, 2)) AS line_amount\nFROM stg_extraction e\nCROSS JOIN LATERAL (SELECT unnest(range(json_array_length(e.lines_json)::BIGINT)) AS i) n",
+   "columns": [
+    {
+     "name": "extraction_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "line_no",
+     "type": "INTEGER"
+    },
+    {
+     "name": "description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "quantity",
+     "type": "DECIMAL(18,3)"
+    },
+    {
+     "name": "unit_price",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "vat_rate",
+     "type": "DECIMAL(5,2)"
+    },
+    {
+     "name": "line_amount",
+     "type": "DECIMAL(18,2)"
+    }
+   ],
+   "row_count": 34,
+   "sample_columns": [
+    "extraction_id",
+    "document_id",
+    "line_no",
+    "description",
+    "quantity",
+    "unit_price",
+    "vat_rate",
+    "line_amount"
+   ],
+   "sample_rows": [
+    [
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001",
+     3,
+     "Gestaltung und Satz",
+     "4.000",
+     "120.00",
+     "8.10",
+     "480.00"
+    ],
+    [
+     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002",
+     5,
+     "Livraison",
+     "1.000",
+     "25.00",
+     "8.10",
+     "25.00"
+    ],
+    [
+     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003",
+     5,
+     "Taxe de séjour (non soumise à la TVA)",
+     "4.000",
+     "3.50",
+     "0.00",
+     "14.00"
+    ],
+    [
+     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004",
+     3,
+     "Anfahrt Pauschale",
+     "1.000",
+     "65.00",
+     "7.70",
+     "65.00"
+    ],
+    [
+     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005",
+     3,
+     "Cartouches toner noir",
+     "4.000",
+     "132.50",
+     "8.10",
+     "530.00"
+    ]
+   ]
+  },
+  {
+   "name": "stg_vat_summary",
+   "file": "warehouse/models/03_stg_vat_summary.sql",
+   "layer": "staging",
+   "materialization": "view",
+   "grain": "one row per VAT rate printed in the document's totals block",
+   "description": "The VAT the supplier actually charged, per rate. The ledger allocates from these printed amounts so totals reconcile to the cent.",
+   "sql": "SELECT\n    e.extraction_id,\n    e.document_id,\n    TRY_CAST(e.vat_summary_json -> ('$[' || i || ']') ->> '$.rate' AS DECIMAL(5, 2))        AS vat_rate,\n    TRY_CAST(e.vat_summary_json -> ('$[' || i || ']') ->> '$.base' AS DECIMAL(18, 2))       AS base,\n    TRY_CAST(e.vat_summary_json -> ('$[' || i || ']') ->> '$.vat_amount' AS DECIMAL(18, 2)) AS vat_amount\nFROM stg_extraction e\nCROSS JOIN LATERAL (SELECT unnest(range(json_array_length(e.vat_summary_json)::BIGINT)) AS i) n",
+   "columns": [
+    {
+     "name": "extraction_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "vat_rate",
+     "type": "DECIMAL(5,2)"
+    },
+    {
+     "name": "base",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "vat_amount",
+     "type": "DECIMAL(18,2)"
+    }
+   ],
+   "row_count": 14,
+   "sample_columns": [
+    "extraction_id",
+    "document_id",
+    "vat_rate",
+    "base",
+    "vat_amount"
+   ],
+   "sample_rows": [
+    [
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "inv-001",
+     "8.10",
+     "2600.00",
+     "210.60"
+    ],
+    [
+     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "inv-002",
+     "2.60",
+     "378.00",
+     "9.83"
+    ],
+    [
+     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "inv-003",
+     "3.80",
+     "458.00",
+     "17.40"
+    ],
+    [
+     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "inv-004",
+     "7.70",
+     "2855.00",
+     "219.84"
+    ],
+    [
+     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "inv-005",
+     "8.10",
+     "1420.00",
+     "115.02"
+    ]
+   ]
+  },
+  {
+   "name": "dim_supplier",
+   "file": "warehouse/models/10_dim_supplier.sql",
+   "layer": "mart",
+   "materialization": "table",
+   "grain": "one row per version of a supplier record (slowly changing dimension, type 2)",
+   "description": "A bank change closes the old row and opens a new one. supplier_sk identifies one version; supplier_id identifies the supplier across versions.",
+   "sql": "SELECT\n    CAST(supplier_sk AS INTEGER)                                AS supplier_sk,\n    supplier_id,\n    name                                                        AS supplier_name,\n    vat_id,\n    iban,\n    country,\n    CAST(valid_from AS DATE)                                    AS valid_from,\n    COALESCE(CAST(valid_to AS DATE), DATE '9999-12-31')         AS valid_to,\n    is_current,\n    change_reason\nFROM raw_erp_supplier",
+   "columns": [
+    {
+     "name": "supplier_sk",
+     "type": "INTEGER"
+    },
+    {
+     "name": "supplier_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "supplier_name",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "vat_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "iban",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "country",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "valid_from",
+     "type": "DATE"
+    },
+    {
+     "name": "valid_to",
+     "type": "DATE"
+    },
+    {
+     "name": "is_current",
+     "type": "BOOLEAN"
+    },
+    {
+     "name": "change_reason",
+     "type": "VARCHAR"
+    }
+   ],
+   "row_count": 9,
+   "sample_columns": [
+    "supplier_sk",
+    "supplier_id",
+    "supplier_name",
+    "vat_id",
+    "iban",
+    "country",
+    "valid_from",
+    "valid_to",
+    "is_current",
+    "change_reason"
+   ],
+   "sample_rows": [
+    [
+     1,
+     "S001",
+     "Druckerei Aare AG",
+     "CHE-016.613.183",
+     "CH1030808526018159083",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     2,
+     "S002",
+     "Boulangerie du Flon Sàrl",
+     "CHE-948.219.932",
+     "CH8909000609139099603",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     3,
+     "S003",
+     "Hôtel des Alpes SA",
+     "CHE-797.543.236",
+     "CH9800765518190937865",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     4,
+     "S004",
+     "Elektro Brunner GmbH",
+     "CHE-625.276.018",
+     "CH6700700194875749118",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     5,
+     "S005",
+     "Papeterie Rive SA",
+     "CHE-710.497.462",
+     "CH3900483928159013962",
+     "CH",
+     "2021-01-01",
+     "2025-03-31",
+     false,
+     "Initial onboarding"
+    ],
+    [
+     6,
+     "S005",
+     "Papeterie Rive SA",
+     "CHE-710.497.462",
+     "CH8900788895559797114",
+     "CH",
+     "2025-04-01",
+     "9999-12-31",
+     true,
+     "Bank change, verified by call-back 2025-03-28"
+    ],
+    [
+     7,
+     "S006",
+     "Nettoyage Léman Services Sàrl",
+     "CHE-366.712.765",
+     "CH9300767507529170342",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     8,
+     "S007",
+     "Softwarehaus Nord GmbH",
+     "DE842684656",
+     "DE68321223307924402685",
+     "DE",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ],
+    [
+     9,
+     "S008",
+     "Transports Rhône SA",
+     "CHE-617.603.138",
+     "CH1608440995289078666",
+     "CH",
+     "2023-06-01",
+     "9999-12-31",
+     true,
+     "Initial onboarding"
+    ]
+   ]
+  },
+  {
+   "name": "dim_date",
+   "file": "warehouse/models/11_dim_date.sql",
+   "layer": "mart",
+   "materialization": "table",
+   "grain": "one row per calendar day",
+   "description": "Calendar for slicing by month, quarter and Swiss VAT period (quarterly returns are the default).",
+   "sql": "SELECT\n    CAST(d AS DATE)                                             AS date_day,\n    year(d)                                                     AS year,\n    month(d)                                                    AS month,\n    quarter(d)                                                  AS quarter,\n    CAST(year(d) AS VARCHAR) || '-Q' || CAST(quarter(d) AS VARCHAR) AS vat_period,\n    dayofweek(d) IN (0, 6)                                      AS is_weekend\nFROM generate_series(TIMESTAMP '2026-01-01', TIMESTAMP '2026-12-31', INTERVAL 1 DAY) AS t(d)",
+   "columns": [
+    {
+     "name": "date_day",
+     "type": "DATE"
+    },
+    {
+     "name": "year",
+     "type": "BIGINT"
+    },
+    {
+     "name": "month",
+     "type": "BIGINT"
+    },
+    {
+     "name": "quarter",
+     "type": "BIGINT"
+    },
+    {
+     "name": "vat_period",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "is_weekend",
+     "type": "BOOLEAN"
+    }
+   ],
+   "row_count": 365,
+   "sample_columns": [
+    "date_day",
+    "year",
+    "month",
+    "quarter",
+    "vat_period",
+    "is_weekend"
+   ],
+   "sample_rows": [
+    [
+     "2026-01-01",
+     2026,
+     1,
+     1,
+     "2026-Q1",
+     false
+    ],
+    [
+     "2026-01-02",
+     2026,
+     1,
+     1,
+     "2026-Q1",
+     false
+    ],
+    [
+     "2026-01-03",
+     2026,
+     1,
+     1,
+     "2026-Q1",
+     true
+    ],
+    [
+     "2026-01-04",
+     2026,
+     1,
+     1,
+     "2026-Q1",
+     true
+    ],
+    [
+     "2026-01-05",
+     2026,
+     1,
+     1,
+     "2026-Q1",
+     false
+    ]
+   ]
+  },
+  {
+   "name": "fact_document",
+   "file": "warehouse/models/20_fact_document.sql",
+   "layer": "mart",
+   "materialization": "table",
+   "grain": "one row per received document, whatever its route",
+   "description": "Header facts plus the routing decision. The supplier key is resolved point-in-time: the supplier version that was valid on the document date.",
+   "sql": "SELECT\n    r.document_id,\n    r.extraction_id,\n    r.rules_version,\n    CAST(d.received_at AS TIMESTAMP)                            AS received_at,\n    d.channel,\n    d.source_sha256,\n    e.document_type,\n    e.invoice_number,\n    e.invoice_date,\n    e.due_date,\n    s.supplier_sk,\n    r.supplier_id,\n    e.currency,\n    e.total_gross,\n    CAST(e.total_gross * fx.chf_per_unit AS DECIMAL(18, 2))     AS total_gross_chf,\n    e.iban                                                      AS document_iban,\n    r.route,\n    r.reasons\nFROM raw_routing_decision r\nJOIN raw_document d        ON d.document_id = r.document_id\nJOIN stg_extraction e      ON e.extraction_id = r.extraction_id\nLEFT JOIN dim_supplier s   ON s.supplier_id = r.supplier_id\n                          AND e.invoice_date BETWEEN s.valid_from AND s.valid_to\nLEFT JOIN ref_fx_rate fx   ON fx.currency = e.currency\nORDER BY d.received_at",
+   "columns": [
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "extraction_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "rules_version",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "received_at",
+     "type": "TIMESTAMP"
+    },
+    {
+     "name": "channel",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "source_sha256",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "document_type",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "invoice_number",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "invoice_date",
+     "type": "DATE"
+    },
+    {
+     "name": "due_date",
+     "type": "DATE"
+    },
+    {
+     "name": "supplier_sk",
+     "type": "INTEGER"
+    },
+    {
+     "name": "supplier_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "total_gross",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "total_gross_chf",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "document_iban",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "route",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "reasons",
+     "type": "VARCHAR"
+    }
+   ],
+   "row_count": 12,
+   "sample_columns": [
+    "document_id",
+    "extraction_id",
+    "rules_version",
+    "received_at",
+    "channel",
+    "source_sha256",
+    "document_type",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "supplier_sk",
+    "supplier_id",
+    "currency",
+    "total_gross",
+    "total_gross_chf",
+    "document_iban",
+    "route",
+    "reasons"
+   ],
+   "sample_rows": [
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-02T08:14:00",
+     "email (PDF)",
+     "934ff6e742da7397c60d53815ff29e5db6a2f2fcbe2007da83154ff98761a722",
+     "invoice",
+     "2026-0418",
+     "2026-09-01",
+     "2026-09-11",
+     1,
+     "S001",
+     "CHF",
+     "2810.60",
+     "2810.60",
+     "CH1030808526018159083",
+     "approve",
+     ""
+    ],
+    [
+     "inv-002",
+     "inv-002:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-09T10:02:00",
+     "paper, scanned",
+     "e0d6666c3267514eaeaf1634a60b23001d7059bcfd044f993a4e1f720424bede",
+     "invoice",
+     "F-26-1187",
+     "2026-09-08",
+     "2026-10-08",
+     2,
+     "S002",
+     "CHF",
+     "533.77",
+     "533.77",
+     "CH8909000609139099603",
+     "approve",
+     ""
+    ],
+    [
+     "inv-003",
+     "inv-003:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-15T07:40:00",
+     "phone photo (expense)",
+     "0b980a56f5fd87b0277ce806974668b8990e2e3775899f11a97aabe9427e1571",
+     "invoice",
+     "88213",
+     "2026-09-14",
+     null,
+     3,
+     "S003",
+     "CHF",
+     "541.83",
+     "541.83",
+     "CH9800765518190937865",
+     "approve",
+     ""
+    ],
+    [
+     "inv-004",
+     "inv-004:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-23T13:20:00",
+     "email (scan)",
+     "52eb5d3b1c2a3e9006d72ac0e1522b18c1ef71c44af885bcc2f7893eb8cef3db",
+     "invoice",
+     "RE-26-00731",
+     "2026-09-22",
+     "2026-10-22",
+     4,
+     "S004",
+     "CHF",
+     "3074.84",
+     "3074.84",
+     "CH6700700194875749118",
+     "review",
+     "Invalid or outdated VAT rate"
+    ],
+    [
+     "inv-005",
+     "inv-005:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-25T09:05:00",
+     "paper, scanned",
+     "3cf1e61cb293eb548d5d25bfd49455274cadb183c06667c342962670f6af46ff",
+     "invoice",
+     "2026/553",
+     "2026-09-24",
+     "2026-10-24",
+     6,
+     "S005",
+     "CHF",
+     "1535.02",
+     "1535.02",
+     "CH8900788895559797114",
+     "review",
+     "Lines do not add up"
+    ],
+    [
+     "inv-006",
+     "inv-006:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-09-29T15:47:00",
+     "phone photo (forwarded)",
+     "1a8507f2e3b8fa2fb87d67184e0d20a1e25032846d1e0b430ad75c2066b470d1",
+     "payment_reminder",
+     "2026-0418",
+     "2026-09-28",
+     "2026-10-08",
+     1,
+     "S001",
+     "CHF",
+     "2810.60",
+     "2810.60",
+     "CH1030808526018159083",
+     "hold",
+     "Duplicate of an earlier document"
+    ],
+    [
+     "inv-007",
+     "inv-007:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-01T06:58:00",
+     "email (PDF)",
+     "ffbbea4df02df7a0e6a3c25c30dab8b024083f060240712cca596743061d82a5",
+     "invoice",
+     "2026-09-112",
+     "2026-09-30",
+     "2026-10-30",
+     7,
+     "S006",
+     "CHF",
+     "1599.88",
+     "1599.88",
+     "CH9608686459571177774",
+     "hold",
+     "Bank details not on file"
+    ],
+    [
+     "inv-008",
+     "inv-008:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-02T11:30:00",
+     "email (PDF)",
+     "ad144cc0238937307b4e82d0ee12d37b1d9b2f745cc14321a5603f8029c7e702",
+     "invoice",
+     "2026-1093",
+     "2026-10-01",
+     "2026-10-15",
+     8,
+     "S007",
+     "EUR",
+     "3000.00",
+     "2820.00",
+     "DE68321223307924402685",
+     "approve",
+     ""
+    ],
+    [
+     "inv-009",
+     "inv-009:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-06T08:10:00",
+     "email (scan)",
+     "3905ae6b7a3b88c547487f80438d259f68925fedd1fea14540a087f1f70395fa",
+     "credit_note",
+     "GS-26-0044",
+     "2026-10-05",
+     null,
+     4,
+     "S004",
+     "CHF",
+     "-183.77",
+     "-183.77",
+     null,
+     "approve",
+     ""
+    ],
+    [
+     "inv-010",
+     "inv-010:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-07T17:22:00",
+     "phone photo (expense)",
+     "7ef6f6d1731581f3ff81d4d1ab1a09f9fb1fb983528df2ae9d17bff34a52f1c1",
+     "receipt",
+     "004417",
+     "2026-10-06",
+     null,
+     null,
+     null,
+     "CHF",
+     "15.90",
+     "15.90",
+     null,
+     "review",
+     "Unknown supplier"
+    ],
+    [
+     "inv-011",
+     "inv-011:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-08T09:44:00",
+     "paper, scanned",
+     "5546b6b035eb717d6485ba07de5e6eb61816204acc050a14a4707ee9dcb6b5f0",
+     "invoice",
+     "TR-2026-2291",
+     "2026-10-07",
+     "2026-11-06",
+     9,
+     "S008",
+     "CHF",
+     "1264.77",
+     "1264.77",
+     "CH1608440959289078666",
+     "review",
+     "Invalid IBAN"
+    ],
+    [
+     "inv-012",
+     "inv-012:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     "2026-10-10T14:03:00",
+     "email (PDF)",
+     "15c551689fa51be62866f94c9d12132fbdb03671c728f11fcdab85686b33e746",
+     "invoice",
+     "2026/601",
+     "2026-10-09",
+     "2026-11-08",
+     6,
+     "S005",
+     "CHF",
+     "227.01",
+     "227.01",
+     "CH3900483928159013962",
+     "hold",
+     "Bank details not on file"
+    ]
+   ]
+  },
+  {
+   "name": "fact_ap_line",
+   "file": "warehouse/models/21_fact_ap_line.sql",
+   "layer": "mart",
+   "materialization": "table",
+   "grain": "one row per line item of a document that passed every check (route = approve)",
+   "description": "VAT is printed per rate, not per line. Each rate's printed VAT is allocated across its lines by amount, with the rounding remainder on the last line, so line VAT sums to exactly what was invoiced.",
+   "sql": "WITH posted_lines AS (\n    SELECT\n        l.document_id,\n        l.line_no,\n        l.description,\n        f.supplier_sk,\n        f.invoice_date,\n        f.currency,\n        e.prices_include_vat,\n        CASE WHEN e.reverse_charge THEN 0 ELSE COALESCE(l.vat_rate, 0) END AS vat_rate,\n        l.line_amount\n    FROM stg_extraction_line l\n    JOIN fact_document f  ON f.extraction_id = l.extraction_id AND f.route = 'approve'\n    JOIN stg_extraction e ON e.extraction_id = l.extraction_id\n),\nwith_rate_totals AS (\n    SELECT\n        p.*,\n        SUM(p.line_amount) OVER w AS rate_base,\n        ROW_NUMBER() OVER (PARTITION BY p.document_id, p.vat_rate ORDER BY p.line_no DESC) AS rn_from_last,\n        COALESCE(v.vat_amount, ROUND(SUM(p.line_amount) OVER w * p.vat_rate / 100, 2)) AS rate_vat\n    FROM posted_lines p\n    LEFT JOIN stg_vat_summary v ON v.document_id = p.document_id AND v.vat_rate = p.vat_rate\n    WINDOW w AS (PARTITION BY p.document_id, p.vat_rate)\n),\nshares AS (\n    SELECT *,\n        CASE WHEN rate_base = 0 THEN 0\n             ELSE ROUND(rate_vat * line_amount / rate_base, 2) END AS proportional_vat\n    FROM with_rate_totals\n),\nallocated AS (\n    SELECT *,\n        CASE WHEN rn_from_last = 1\n             THEN rate_vat - (SUM(proportional_vat) OVER (PARTITION BY document_id, vat_rate) - proportional_vat)\n             ELSE proportional_vat END AS vat_amount\n    FROM shares\n)\nSELECT\n    a.document_id,\n    a.line_no,\n    a.supplier_sk,\n    a.invoice_date AS date_day,\n    a.description,\n    a.vat_rate,\n    a.currency,\n    CAST(CASE WHEN a.prices_include_vat THEN a.line_amount - a.vat_amount ELSE a.line_amount END AS DECIMAL(18, 2)) AS net_amount,\n    CAST(a.vat_amount AS DECIMAL(18, 2)) AS vat_amount,\n    CAST((CASE WHEN a.prices_include_vat THEN a.line_amount - a.vat_amount ELSE a.line_amount END) * fx.chf_per_unit AS DECIMAL(18, 2)) AS net_amount_chf\nFROM allocated a\nLEFT JOIN ref_fx_rate fx ON fx.currency = a.currency\nORDER BY a.document_id, a.line_no",
+   "columns": [
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "line_no",
+     "type": "INTEGER"
+    },
+    {
+     "name": "supplier_sk",
+     "type": "INTEGER"
+    },
+    {
+     "name": "date_day",
+     "type": "DATE"
+    },
+    {
+     "name": "description",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "vat_rate",
+     "type": "DECIMAL(12,2)"
+    },
+    {
+     "name": "currency",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "net_amount",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "vat_amount",
+     "type": "DECIMAL(18,2)"
+    },
+    {
+     "name": "net_amount_chf",
+     "type": "DECIMAL(18,2)"
+    }
+   ],
+   "row_count": 16,
+   "sample_columns": [
+    "document_id",
+    "line_no",
+    "supplier_sk",
+    "date_day",
+    "description",
+    "vat_rate",
+    "currency",
+    "net_amount",
+    "vat_amount",
+    "net_amount_chf"
+   ],
+   "sample_rows": [
+    [
+     "inv-001",
+     1,
+     1,
+     "2026-09-01",
+     "Flyer A5, 4/4-farbig, 2'000 Ex.",
+     "8.10",
+     "CHF",
+     "420.00",
+     "34.02",
+     "420.00"
+    ],
+    [
+     "inv-001",
+     2,
+     1,
+     "2026-09-01",
+     "Broschüre A4, 16 Seiten, 500 Ex.",
+     "8.10",
+     "CHF",
+     "1700.00",
+     "137.70",
+     "1700.00"
+    ],
+    [
+     "inv-001",
+     3,
+     1,
+     "2026-09-01",
+     "Gestaltung und Satz",
+     "8.10",
+     "CHF",
+     "480.00",
+     "38.88",
+     "480.00"
+    ],
+    [
+     "inv-002",
+     1,
+     2,
+     "2026-09-08",
+     "Plateaux de mini-sandwiches (40 pièces)",
+     "2.60",
+     "CHF",
+     "192.00",
+     "4.99",
+     "192.00"
+    ],
+    [
+     "inv-002",
+     2,
+     2,
+     "2026-09-08",
+     "Viennoiseries assorties",
+     "2.60",
+     "CHF",
+     "132.00",
+     "3.43",
+     "132.00"
+    ],
+    [
+     "inv-002",
+     3,
+     2,
+     "2026-09-08",
+     "Jus de fruits frais 1 L",
+     "2.60",
+     "CHF",
+     "54.00",
+     "1.41",
+     "54.00"
+    ],
+    [
+     "inv-002",
+     4,
+     2,
+     "2026-09-08",
+     "Service traiteur et mise en place (heures)",
+     "8.10",
+     "CHF",
+     "110.00",
+     "8.91",
+     "110.00"
+    ],
+    [
+     "inv-002",
+     5,
+     2,
+     "2026-09-08",
+     "Livraison",
+     "8.10",
+     "CHF",
+     "25.00",
+     "2.03",
+     "25.00"
+    ],
+    [
+     "inv-003",
+     1,
+     3,
+     "2026-09-14",
+     "Chambre double, 2 nuits",
+     "3.80",
+     "CHF",
+     "370.00",
+     "14.06",
+     "370.00"
+    ],
+    [
+     "inv-003",
+     2,
+     3,
+     "2026-09-14",
+     "Petit-déjeuner",
+     "3.80",
+     "CHF",
+     "88.00",
+     "3.34",
+     "88.00"
+    ],
+    [
+     "inv-003",
+     3,
+     3,
+     "2026-09-14",
+     "Minibar",
+     "8.10",
+     "CHF",
+     "18.50",
+     "1.50",
+     "18.50"
+    ],
+    [
+     "inv-003",
+     4,
+     3,
+     "2026-09-14",
+     "Parking",
+     "8.10",
+     "CHF",
+     "30.00",
+     "2.43",
+     "30.00"
+    ],
+    [
+     "inv-003",
+     5,
+     3,
+     "2026-09-14",
+     "Taxe de séjour (non soumise à la TVA)",
+     "0.00",
+     "CHF",
+     "14.00",
+     "0.00",
+     "14.00"
+    ],
+    [
+     "inv-008",
+     1,
+     8,
+     "2026-10-01",
+     "Lizenz DocFlow Pro, 10 Nutzer, 10/2026 bis 09/2027",
+     "0.00",
+     "EUR",
+     "2400.00",
+     "0.00",
+     "2256.00"
+    ],
+    [
+     "inv-008",
+     2,
+     8,
+     "2026-10-01",
+     "Onboarding-Workshop (remote, 1 Tag)",
+     "0.00",
+     "EUR",
+     "600.00",
+     "0.00",
+     "564.00"
+    ],
+    [
+     "inv-009",
+     1,
+     4,
+     "2026-10-05",
+     "Rücknahme Leuchten (2 Stk., unbenutzt)",
+     "8.10",
+     "CHF",
+     "-170.00",
+     "-13.77",
+     "-170.00"
+    ]
+   ]
+  },
+  {
+   "name": "fact_check_result",
+   "file": "warehouse/models/22_fact_check_result.sql",
+   "layer": "mart",
+   "materialization": "table",
+   "grain": "one row per rule evaluated on one extraction",
+   "description": "Every rule outcome, kept as data. Answers \"which checks fail most, for which suppliers and channels\" and proves what the rules saw when a document was routed.",
+   "sql": "SELECT\n    f.document_id,\n    c.extraction_id,\n    c.rules_version,\n    f.supplier_sk,\n    f.channel,\n    c.check_id,\n    c.status,\n    c.severity,\n    c.detail\nFROM raw_check_result c\nJOIN fact_document f ON f.extraction_id = c.extraction_id",
+   "columns": [
+    {
+     "name": "document_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "extraction_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "rules_version",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "supplier_sk",
+     "type": "INTEGER"
+    },
+    {
+     "name": "channel",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "check_id",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "severity",
+     "type": "VARCHAR"
+    },
+    {
+     "name": "detail",
+     "type": "VARCHAR"
+    }
+   ],
+   "row_count": 158,
+   "sample_columns": [
+    "document_id",
+    "extraction_id",
+    "rules_version",
+    "supplier_sk",
+    "channel",
+    "check_id",
+    "status",
+    "severity",
+    "detail"
+   ],
+   "sample_rows": [
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "schema",
+     "pass",
+     "review",
+     "Parsed and type-checked against the extraction schema."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "required_fields",
+     "pass",
+     "review",
+     "Supplier, number, date, currency and total all present."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "confidence",
+     "pass",
+     "review",
+     "All key fields at or above 0.8."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "line_sum",
+     "pass",
+     "review",
+     "3 lines sum to 2600.00, matching the document."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "vat_math",
+     "pass",
+     "review",
+     "Every VAT amount recomputes from its base and rate; net + VAT = gross."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "vat_rate_valid",
+     "pass",
+     "review",
+     "Rates used: 8.1%."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "vat_id",
+     "pass",
+     "review",
+     "CHE-016.613.183 MWST: Swiss UID check digit is valid."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "supplier_match",
+     "pass",
+     "review",
+     "Matched S001 Druckerei Aare AG by VAT number."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "iban_checksum",
+     "pass",
+     "review",
+     "CH10 3080 8526 0181 5908 3 passes the mod-97 check."
+    ],
+    [
+     "inv-001",
+     "inv-001:gemini-3.8-flash:ap-extract/v4",
+     "rules/v1",
+     1,
+     "email (PDF)",
+     "bank_account_history",
+     "pass",
+     "hold",
+     "Matches the current account on file (valid from 2023-06-01)."
+    ]
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "name": "t1_line_vat_reconciles",
+   "file": "warehouse/tests/t1_line_vat_reconciles.sql",
+   "description": "Ledger VAT reconciles to the cent with the VAT printed on each posted document, per rate",
+   "sql": "SELECT l.document_id, l.vat_rate, sum(l.vat_amount) AS ledger_vat, v.vat_amount AS printed_vat\nFROM fact_ap_line l\nJOIN stg_vat_summary v ON v.document_id = l.document_id AND v.vat_rate = l.vat_rate\nGROUP BY l.document_id, l.vat_rate, v.vat_amount\nHAVING sum(l.vat_amount) <> v.vat_amount",
+   "failing_rows": 0
+  },
+  {
+   "name": "t2_scd2_no_overlap",
+   "file": "warehouse/tests/t2_scd2_no_overlap.sql",
+   "description": "No supplier has two versions valid on the same day (SCD type 2 integrity)",
+   "sql": "SELECT a.supplier_id, a.supplier_sk, b.supplier_sk AS overlapping_sk\nFROM dim_supplier a\nJOIN dim_supplier b\n  ON a.supplier_id = b.supplier_id\n AND a.supplier_sk < b.supplier_sk\n AND a.valid_from <= b.valid_to\n AND b.valid_from <= a.valid_to",
+   "failing_rows": 0
+  },
+  {
+   "name": "t3_scd2_one_current",
+   "file": "warehouse/tests/t3_scd2_one_current.sql",
+   "description": "Every supplier has exactly one current version",
+   "sql": "SELECT supplier_id, count(*) FILTER (WHERE is_current) AS current_versions\nFROM dim_supplier\nGROUP BY supplier_id\nHAVING count(*) FILTER (WHERE is_current) <> 1",
+   "failing_rows": 0
+  },
+  {
+   "name": "t4_supplier_resolved",
+   "file": "warehouse/tests/t4_supplier_resolved.sql",
+   "description": "Every document from a known supplier resolves to the supplier version valid on its date",
+   "sql": "SELECT document_id, supplier_id, invoice_date\nFROM fact_document\nWHERE supplier_id IS NOT NULL AND supplier_sk IS NULL",
+   "failing_rows": 0
+  },
+  {
+   "name": "t5_one_row_per_document",
+   "file": "warehouse/tests/t5_one_row_per_document.sql",
+   "description": "fact_document holds exactly one row per received document (its declared grain)",
+   "sql": "SELECT document_id, count(*) AS row_count\nFROM fact_document\nGROUP BY document_id\nHAVING count(*) <> 1\nUNION ALL\nSELECT d.document_id, 0\nFROM raw_document d\nLEFT JOIN fact_document f ON f.document_id = d.document_id\nWHERE f.document_id IS NULL",
+   "failing_rows": 0
+  },
+  {
+   "name": "t6_lines_tie_to_documents",
+   "file": "warehouse/tests/t6_lines_tie_to_documents.sql",
+   "description": "Posted lines tie back to each document's printed total (net + VAT = gross), within 1 cent",
+   "sql": "SELECT f.document_id, f.total_gross, sum(l.net_amount + l.vat_amount) AS ledger_gross\nFROM fact_document f\nJOIN fact_ap_line l ON l.document_id = f.document_id\nWHERE f.route = 'approve'\nGROUP BY f.document_id, f.total_gross\nHAVING abs(sum(l.net_amount + l.vat_amount) - f.total_gross) > 0.01",
+   "failing_rows": 0
+  }
+ ],
+ "queries": [
+  {
+   "name": "q1_bank_account_point_in_time",
+   "file": "warehouse/queries/q1_bank_account_point_in_time.sql",
+   "title": "Which bank account was on file when this document was issued?",
+   "question": "For every document that carries an IBAN, compare it with the supplier's account history. This is the query an auditor asks for after a payment-diversion incident.",
+   "sql": "SELECT\n    f.document_id,\n    s_now.supplier_name,\n    f.invoice_date,\n    f.document_iban,\n    s_then.iban                                     AS iban_on_file_that_day,\n    CASE\n        WHEN f.supplier_id IS NULL               THEN 'unknown supplier'\n        WHEN EXISTS (SELECT 1 FROM fact_check_result c\n                     WHERE c.document_id = f.document_id\n                       AND c.check_id = 'iban_checksum' AND c.status = 'fail') THEN 'invalid IBAN (typing error)'\n        WHEN f.document_iban = s_then.iban       THEN 'matches account on file'\n        WHEN EXISTS (SELECT 1 FROM dim_supplier h\n                     WHERE h.supplier_id = f.supplier_id\n                       AND h.iban = f.document_iban) THEN 'matches a RETIRED account'\n        ELSE 'NEVER on file'\n    END                                             AS verdict\nFROM fact_document f\nLEFT JOIN dim_supplier s_then ON s_then.supplier_id = f.supplier_id\n                             AND f.invoice_date BETWEEN s_then.valid_from AND s_then.valid_to\nLEFT JOIN dim_supplier s_now  ON s_now.supplier_id = f.supplier_id AND s_now.is_current\nWHERE f.document_iban IS NOT NULL\nORDER BY verdict DESC, f.invoice_date",
+   "columns": [
+    "document_id",
+    "supplier_name",
+    "invoice_date",
+    "document_iban",
+    "iban_on_file_that_day",
+    "verdict"
+   ],
+   "rows": [
+    [
+     "inv-001",
+     "Druckerei Aare AG",
+     "2026-09-01",
+     "CH1030808526018159083",
+     "CH1030808526018159083",
+     "matches account on file"
+    ],
+    [
+     "inv-002",
+     "Boulangerie du Flon Sàrl",
+     "2026-09-08",
+     "CH8909000609139099603",
+     "CH8909000609139099603",
+     "matches account on file"
+    ],
+    [
+     "inv-003",
+     "Hôtel des Alpes SA",
+     "2026-09-14",
+     "CH9800765518190937865",
+     "CH9800765518190937865",
+     "matches account on file"
+    ],
+    [
+     "inv-004",
+     "Elektro Brunner GmbH",
+     "2026-09-22",
+     "CH6700700194875749118",
+     "CH6700700194875749118",
+     "matches account on file"
+    ],
+    [
+     "inv-005",
+     "Papeterie Rive SA",
+     "2026-09-24",
+     "CH8900788895559797114",
+     "CH8900788895559797114",
+     "matches account on file"
+    ],
+    [
+     "inv-006",
+     "Druckerei Aare AG",
+     "2026-09-28",
+     "CH1030808526018159083",
+     "CH1030808526018159083",
+     "matches account on file"
+    ],
+    [
+     "inv-008",
+     "Softwarehaus Nord GmbH",
+     "2026-10-01",
+     "DE68321223307924402685",
+     "DE68321223307924402685",
+     "matches account on file"
+    ],
+    [
+     "inv-012",
+     "Papeterie Rive SA",
+     "2026-10-09",
+     "CH3900483928159013962",
+     "CH8900788895559797114",
+     "matches a RETIRED account"
+    ],
+    [
+     "inv-011",
+     "Transports Rhône SA",
+     "2026-10-07",
+     "CH1608440959289078666",
+     "CH1608440995289078666",
+     "invalid IBAN (typing error)"
+    ],
+    [
+     "inv-007",
+     "Nettoyage Léman Services Sàrl",
+     "2026-09-30",
+     "CH9608686459571177774",
+     "CH9300767507529170342",
+     "NEVER on file"
+    ]
+   ]
+  },
+  {
+   "name": "q2_duplicate_candidates",
+   "file": "warehouse/queries/q2_duplicate_candidates.sql",
+   "title": "Possible duplicate payments",
+   "question": "Documents from the same supplier with the same number, or the same amount within 14 days. The same rule the pipeline applies, expressed as a set-based query over the whole history.",
+   "sql": "SELECT\n    later.document_id                               AS document_id,\n    earlier.document_id                             AS earlier_document,\n    later.supplier_id,\n    later.document_type,\n    later.invoice_number,\n    later.total_gross,\n    CASE WHEN later.invoice_number = earlier.invoice_number THEN 'same number'\n         ELSE 'same amount within 14 days' END      AS match_rule\nFROM fact_document later\nJOIN fact_document earlier\n  ON earlier.supplier_id = later.supplier_id\n AND earlier.received_at < later.received_at\n AND earlier.document_type <> 'credit_note'\n AND later.document_type <> 'credit_note'\n AND (earlier.invoice_number = later.invoice_number\n      OR (earlier.total_gross = later.total_gross\n          AND abs(date_diff('day', earlier.invoice_date, later.invoice_date)) <= 14))\nORDER BY later.received_at",
+   "columns": [
+    "document_id",
+    "earlier_document",
+    "supplier_id",
+    "document_type",
+    "invoice_number",
+    "total_gross",
+    "match_rule"
+   ],
+   "rows": [
+    [
+     "inv-006",
+     "inv-001",
+     "S001",
+     "payment_reminder",
+     "2026-0418",
+     "2810.60",
+     "same number"
+    ]
+   ]
+  },
+  {
+   "name": "q3_input_vat_by_period",
+   "file": "warehouse/queries/q3_input_vat_by_period.sql",
+   "title": "Input VAT by VAT period and rate",
+   "question": "What the finance team needs for the quarterly Swiss VAT return: reclaimable input VAT from posted documents, by period and rate. Only possible because the fact table is at line grain.",
+   "sql": "SELECT\n    d.vat_period,\n    l.vat_rate,\n    count(DISTINCT l.document_id)                   AS documents,\n    count(*)                                        AS lines,\n    sum(l.net_amount_chf)                           AS net_chf,\n    sum(CASE WHEN l.currency = 'CHF' THEN l.vat_amount ELSE 0 END) AS input_vat_chf\nFROM fact_ap_line l\nJOIN dim_date d ON d.date_day = l.date_day\nGROUP BY d.vat_period, l.vat_rate\nORDER BY d.vat_period, l.vat_rate DESC",
+   "columns": [
+    "vat_period",
+    "vat_rate",
+    "documents",
+    "lines",
+    "net_chf",
+    "input_vat_chf"
+   ],
+   "rows": [
+    [
+     "2026-Q3",
+     "8.10",
+     3,
+     7,
+     "2783.50",
+     "225.47"
+    ],
+    [
+     "2026-Q3",
+     "3.80",
+     1,
+     2,
+     "458.00",
+     "17.40"
+    ],
+    [
+     "2026-Q3",
+     "2.60",
+     1,
+     3,
+     "378.00",
+     "9.83"
+    ],
+    [
+     "2026-Q3",
+     "0.00",
+     1,
+     1,
+     "14.00",
+     "0.00"
+    ],
+    [
+     "2026-Q4",
+     "8.10",
+     1,
+     1,
+     "-170.00",
+     "-13.77"
+    ],
+    [
+     "2026-Q4",
+     "0.00",
+     1,
+     2,
+     "2820.00",
+     "0.00"
+    ]
+   ]
+  },
+  {
+   "name": "q4_exposure_by_queue",
+   "file": "warehouse/queries/q4_exposure_by_queue.sql",
+   "title": "Payables by queue",
+   "question": "How much money is sitting in each queue, and why. The view a CFO checks before a payment run.",
+   "sql": "SELECT\n    route,\n    count(*)                                        AS documents,\n    sum(total_gross_chf)                            AS gross_chf,\n    string_agg(DISTINCT reasons, ' | ') FILTER (WHERE reasons <> '') AS reasons\nFROM fact_document\nGROUP BY route\nORDER BY CASE route WHEN 'approve' THEN 1 WHEN 'review' THEN 2 ELSE 3 END",
+   "columns": [
+    "route",
+    "documents",
+    "gross_chf",
+    "reasons"
+   ],
+   "rows": [
+    [
+     "approve",
+     5,
+     "6522.43",
+     null
+    ],
+    [
+     "review",
+     4,
+     "5890.53",
+     "Invalid IBAN | Lines do not add up | Unknown supplier | Invalid or outdated VAT rate"
+    ],
+    [
+     "hold",
+     3,
+     "4637.49",
+     "Bank details not on file | Duplicate of an earlier document"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+rate_date,currency,chf_per_unit,source
+2026-10-01,CHF,1.0000,identity
+2026-10-01,EUR,0.9400,illustrative demo rate (production: daily reference rate feed)
