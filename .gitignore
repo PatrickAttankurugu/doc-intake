@@ -46,3 +46,6 @@ scripts/.render/
 
 .vercel
 .env*
+
+# example env file is safe to commit
+!.env.example

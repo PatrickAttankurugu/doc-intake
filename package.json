@@ -7,11 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "eval:table": "tsx scripts/eval-table.ts",
+    "eval:check": "tsx scripts/eval-table.ts --check",
     "data:warehouse": "tsx scripts/export_raw.ts && python -I scripts/build_warehouse.py"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",
+    "fflate": "^0.8.4",
     "next": "16.4.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",

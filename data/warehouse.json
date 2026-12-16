@@ -1,6 +1,6 @@
 {
  "engine": "DuckDB 1.5.4",
- "built_at": "2026-10-15T14:33:12Z",
+ "built_at": "2026-12-16T10:40:58Z",
  "sources": [
   {
    "name": "raw_check_result",
@@ -1793,7 +1793,7 @@
    "file": "warehouse/queries/q4_exposure_by_queue.sql",
    "title": "Payables by queue",
    "question": "How much money is sitting in each queue, and why. The view a CFO checks before a payment run.",
-   "sql": "SELECT\n    route,\n    count(*)                                        AS documents,\n    sum(total_gross_chf)                            AS gross_chf,\n    string_agg(DISTINCT reasons, ' | ') FILTER (WHERE reasons <> '') AS reasons\nFROM fact_document\nGROUP BY route\nORDER BY CASE route WHEN 'approve' THEN 1 WHEN 'review' THEN 2 ELSE 3 END",
+   "sql": "SELECT\n    route,\n    count(*)                                        AS documents,\n    sum(total_gross_chf)                            AS gross_chf,\n    string_agg(DISTINCT reasons, ' | ' ORDER BY reasons) FILTER (WHERE reasons <> '') AS reasons\nFROM fact_document\nGROUP BY route\nORDER BY CASE route WHEN 'approve' THEN 1 WHEN 'review' THEN 2 ELSE 3 END",
    "columns": [
     "route",
     "documents",
@@ -1811,13 +1811,13 @@
      "review",
      4,
      "5890.53",
-     "Lines do not add up | Unknown supplier | Invalid IBAN | Invalid or outdated VAT rate"
+     "Invalid IBAN | Invalid or outdated VAT rate | Lines do not add up | Unknown supplier"
     ],
     [
      "hold",
      3,
      "4637.49",
-     "Duplicate of an earlier document | Bank details not on file"
+     "Bank details not on file | Duplicate of an earlier document"
     ]
    ]
   }
