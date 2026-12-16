@@ -17,6 +17,7 @@ const nav = [
   { href: "/", label: "Overview" },
   { href: "/data-model", label: "Data model" },
   { href: "/warehouse", label: "Warehouse" },
+  { href: "/approvals", label: "Approvals" },
   { href: "/accuracy", label: "Accuracy" },
   { href: "/architecture", label: "Design" },
 ];
