@@ -1,4 +1,11 @@
-# Intake: accounts-payable document pipeline
+# Document Intake: an accounts-payable document pipeline
+
+[![CI](https://github.com/PatrickAttankurugu/doc-intake/actions/workflows/ci.yml/badge.svg)](https://github.com/PatrickAttankurugu/doc-intake/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
+[Live demo](https://intake.patrickattankurugu.com) ·
+[Case study](https://patrickattankurugu.com/projects/document-intake) ·
+[Evaluation](#evaluation-12-synthetic-documents)
 
 Supplier invoices, receipts and credit notes in; checked, approved, auditable ledger rows out.
 
@@ -10,10 +17,19 @@ spreadsheet export. Every extraction is stored with the source file's SHA-256, t
 version, so any decision can be replayed. A DuckDB warehouse models the result, and its data tests fail
 the build when the numbers do not tie.
 
-Live demo: https://intake-ap-demo.vercel.app (upload your own document at `/try`).
-
 All data in this repository is synthetic: the companies, VAT numbers, IBANs and documents were generated
 for the demo.
+
+## What the live demo is
+
+https://intake.patrickattankurugu.com shows the 12 inbox documents with the model output stored for each,
+and runs the rules on them when the site is built. `/try` sends a document you upload to the model and
+runs the rules on the result while you watch.
+
+`/try` depends on a paid model account. When the provider refuses that account (no key, a rejected key
+or no credit), an upload gets a message that says so and does not blame the file. One of the four inbox
+documents offered on that page still runs: the route replays the model output stored for that exact file
+(matched by SHA-256), labels it as stored output with its date and model, and runs the rules on it live.
 
 ## Architecture
 
@@ -74,6 +90,8 @@ How to read it:
 - Twelve documents is a demonstration, not a benchmark. A production evaluation set would be several
   hundred labelled real documents, stratified by supplier, language and capture channel, and re-run on
   every prompt or model change.
+- gemini-3.8-flash scored one field higher than Claude and took about twice as long per document. On 12
+  documents, one field does not separate two models.
 - Claude's one miss: on a till receipt it copied the single printed VAT rate onto each line, where none is
   printed. Routing was unaffected (the vendor is unknown, so the receipt goes to review either way).
 
@@ -109,7 +127,7 @@ call, no API key), so the extraction step can also be swapped for another tool.
 ## Run it
 
     npm ci
-    npm test                                     # 81 unit tests: rules, validators, approval, export, n8n workflow
+    npm test                                     # 86 unit tests: rules, validators, approval, export, upload errors, n8n workflow
     npm run lint && npm run typecheck
     npm run eval:table                           # print the evaluation table from data/runs.json
     npm run data:warehouse                       # build DuckDB warehouse, run data tests (Python 3 + duckdb)
@@ -131,11 +149,12 @@ Environment (see `.env.example`): `ANTHROPIC_API_KEY` for the live upload route 
 | `src/lib/checks.ts`, `identifiers.ts` | The deterministic rules and validators |
 | `src/lib/approval.ts`, `src/lib/export/` | Approval policy, ledger rows, CSV, XLSX, Google Sheets adapter |
 | `src/lib/claude.ts`, `gemini.ts`, `extraction-spec.ts` | Extraction contract and model adapters |
+| `src/lib/extract-errors.ts` | What a failed model call means for the person uploading |
 | `src/app/api/` | `extract` (streamed NDJSON), `rules`, `export` |
 | `data/` | Answer key, supplier master, stored extraction records per model |
 | `warehouse/` | SQL models, data tests, auditor queries, raw layer |
 | `n8n/` | The n8n workflow and its generator |
-| `docs/` | Adapter notes and the service offer |
+| `docs/` | Notes on the Google Sheets adapter |
 
 ## What I would change for production
 
@@ -150,3 +169,7 @@ Environment (see `.env.example`): `ANTHROPIC_API_KEY` for the live upload route 
 - **Live registry lookups.** VIES for EU VAT numbers and the Swiss UID register, cached, in place of format
   and check-digit validation alone.
 - **Shared rate limiting and auth** on the upload route; the current limits are per server instance.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

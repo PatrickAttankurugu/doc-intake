@@ -3,7 +3,7 @@ import { Card, SectionTitle, pct } from "@/components/ui";
 import { FIELDS } from "@/lib/evaluate";
 import { evaluations, inbox } from "@/lib/data";
 
-export const metadata = { title: "Accuracy · Intake" };
+export const metadata = { title: "Accuracy" };
 
 export default function AccuracyPage() {
   const flagsPlanted = inbox.reduce((a, i) => a + i.expected_flags.length, 0);
@@ -13,8 +13,8 @@ export default function AccuracyPage() {
       <section className="max-w-3xl">
         <h1 className="text-2xl font-semibold tracking-tight">Accuracy</h1>
         <p className="mt-2 text-muted leading-relaxed">
-          Every document was generated from an answer key, so extraction can be scored field by field rather than
-          eyeballed. The same twelve documents were run through {evaluations.length} models with the same prompt version.
+          Every document was generated from an answer key, so extraction is scored field by field against
+          what is printed. The same twelve documents were run through {evaluations.length} models with the same prompt version.
           The routing score asks the question that matters to a finance team: did each document land in the right queue?
         </p>
       </section>
@@ -109,6 +109,10 @@ export default function AccuracyPage() {
             Twelve documents is a demonstration, not a benchmark. A production evaluation set would be several hundred real
             documents, labelled by the finance team, stratified by supplier, language and capture channel, and re-run on
             every prompt or model change before it ships.
+          </p>
+          <p>
+            gemini-3.8-flash scored one field higher than Claude and took about twice as long per document. On twelve
+            documents, one field does not separate two models.
           </p>
           <p>
             The confidence the model reports about itself is a weak signal. gemini-3.1-flash-lite reported 1.0 on every field

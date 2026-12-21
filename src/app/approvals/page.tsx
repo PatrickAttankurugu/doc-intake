@@ -1,7 +1,7 @@
 import { processed } from "@/lib/data";
 import { ApprovalsClient, type QueueDoc } from "./approvals-client";
 
-export const metadata = { title: "Approvals · Intake" };
+export const metadata = { title: "Approvals" };
 
 export default function ApprovalsPage() {
   const docs: QueueDoc[] = processed.map((p) => ({

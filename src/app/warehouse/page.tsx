@@ -3,7 +3,7 @@ import { Card, SectionTitle } from "@/components/ui";
 import { ResultTable, Sql } from "@/components/sql";
 import { testsPassed, warehouse } from "@/lib/warehouse";
 
-export const metadata = { title: "Warehouse · Intake" };
+export const metadata = { title: "Warehouse" };
 
 const LAYER_STYLE = {
   staging: "bg-ink/5 text-muted",
