@@ -2,7 +2,7 @@ import { Disclosure, PipelineDiagram, SectionTitle } from "@/components/ui";
 import { PROMPT_VERSION } from "@/lib/extraction-spec";
 import { PRIMARY_MODEL } from "@/lib/data";
 
-export const metadata = { title: "Design · Intake" };
+export const metadata = { title: "Design" };
 
 const decisions = [
   {
@@ -15,7 +15,7 @@ const decisions = [
   },
   {
     t: "Originals and raw model output are kept and replayable",
-    d: "The source file (with its SHA-256), the exact model response, the model id and the prompt version are stored before any validation. When a better model ships, the whole history can be re-extracted and diffed. The accuracy page is that replay, run across three models.",
+    d: "The source file (with its SHA-256), the exact model response, the model id and the prompt version are stored before any validation. When a better model ships, the whole history can be re-extracted and diffed. The accuracy page is that replay, run across three models, and the upload page falls back to the stored output of an inbox document when the live model is unavailable.",
   },
   {
     t: "Model output is validated like any external input",

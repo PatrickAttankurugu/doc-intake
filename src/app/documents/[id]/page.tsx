@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/documents/[id]">) {
   const { id } = await params;
   const p = getProcessed(id);
-  return { title: `${p?.extraction?.supplier_name ?? id} · Intake` };
+  return { title: `${p?.extraction?.supplier_name ?? id}` };
 }
 
 export default async function DocumentPage({ params }: PageProps<"/documents/[id]">) {

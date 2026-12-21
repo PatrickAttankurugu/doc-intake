@@ -9,7 +9,7 @@ import type { ProcessedDocument } from "@/lib/types";
 export type Sample = { id: string; file: string; title: string; note: string };
 
 type Landed = { document_id: string; source_sha256: string; mime_type: string; source_bytes: number };
-type Extracted = { model: string; latency_ms: number; parse_error: string | null };
+type Extracted = { model: string; latency_ms: number; parse_error: string | null; replayed?: boolean; recorded_at?: string | null };
 type Run = {
   name: string;
   preview: string | null;
@@ -92,6 +92,10 @@ export function TryClient({ samples }: { samples: Sample[] }) {
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); const f = e.dataTransfer.files[0]; if (f) start(f, f.name); }}
           onClick={() => !busy && inputRef.current?.click()}
+          onKeyDown={(e) => { if ((e.key === "Enter" || e.key === " ") && !busy) { e.preventDefault(); inputRef.current?.click(); } }}
+          role="button"
+          tabIndex={busy ? -1 : 0}
+          aria-disabled={busy}
           className={`flex flex-col justify-center rounded-lg border border-dashed px-6 py-10 text-center transition-colors ${
             busy ? "opacity-50 cursor-not-allowed border-line" : drag ? "cursor-pointer border-accent bg-accent/5" : "cursor-pointer border-faint/60 bg-card hover:border-ink/40"
           }`}
@@ -101,6 +105,8 @@ export function TryClient({ samples }: { samples: Sample[] }) {
             type="file"
             accept="image/jpeg,image/png,image/webp,application/pdf"
             className="hidden"
+            tabIndex={-1}
+            aria-label="Upload a document"
             onChange={(e) => { const f = e.target.files?.[0]; if (f) start(f, f.name); e.target.value = ""; }}
           />
           <div className="font-medium">Upload a document</div>
@@ -142,6 +148,8 @@ export function TryClient({ samples }: { samples: Sample[] }) {
 }
 
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 function Progress({ run, now }: { run: Run; now: number }) {
   const r = run.routed?.result;
@@ -157,7 +165,9 @@ function Progress({ run, now }: { run: Run; now: number }) {
       label: "Extracted",
       done: !!run.extracted,
       detail: run.extracted
-        ? `${run.extracted.model}, ${secs(run.extracted.latency_ms)}${run.extracted.parse_error ? `, output rejected: ${run.extracted.parse_error}` : ""}`
+        ? run.extracted.replayed
+          ? `${run.extracted.model}, stored${run.extracted.recorded_at ? ` ${day(run.extracted.recorded_at).replace(/ /g, "\u00a0")}` : " output"}`
+          : `${run.extracted.model}, ${secs(run.extracted.latency_ms)}${run.extracted.parse_error ? `, output rejected: ${run.extracted.parse_error}` : ""}`
         : run.landed ? `Reading the document, ${secs(now - run.landed.at)}` : "",
     },
     { label: "Checked", done: !!r, detail: r ? `${passed} of ${applicable} rules passed` : "" },
@@ -165,7 +175,7 @@ function Progress({ run, now }: { run: Run; now: number }) {
   ];
   const active = steps.findIndex((s) => !s.done);
   return (
-    <section className="rounded-lg border border-line bg-card">
+    <section className="rounded-lg border border-line bg-card" aria-live="polite">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-3 border-b border-line">
         <div className="text-sm font-medium truncate">{run.name}</div>
         <div className="text-xs text-muted num">{run.routed ? `Done in ${secs(run.routed.at - run.started)}` : run.error ? "" : secs(now - run.started)}</div>
@@ -181,12 +191,20 @@ function Progress({ run, now }: { run: Run; now: number }) {
                 />
                 <span className={s.done || isActive ? "font-medium" : "text-muted"}>{s.label}</span>
               </div>
-              <div className="text-xs text-muted mt-1 break-all">{s.detail}</div>
+              <div className="text-xs text-muted mt-1 break-words">{s.detail}</div>
             </li>
           );
         })}
       </ol>
-      {run.error && <div className="px-4 py-3 border-t border-line text-sm text-hold">{run.error}</div>}
+      {run.extracted?.replayed && (
+        <div className="px-4 py-3 border-t border-line bg-review-bg/60 text-sm">
+          <span className="font-medium text-review">Stored model output, not a live call. </span>
+          The live model is unavailable on this deployment at the moment, so this is the output{" "}
+          {run.extracted.model} returned for this inbox document
+          {run.extracted.recorded_at ? ` on ${day(run.extracted.recorded_at)}` : ""}. The rules and the routing below ran just now.
+        </div>
+      )}
+      {run.error && <div role="alert" className="px-4 py-3 border-t border-line text-sm text-hold">{run.error}</div>}
     </section>
   );
 }

@@ -3,7 +3,7 @@ import { Lineage, StarSchema, SystemDiagram } from "@/components/diagrams";
 import { Card, SectionTitle } from "@/components/ui";
 import { testsPassed, warehouse } from "@/lib/warehouse";
 
-export const metadata = { title: "Data model · Intake" };
+export const metadata = { title: "Data model" };
 
 const OPERATIONAL = [
   {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Disclosure, RouteBadge, money } from "@/components/ui";
-import { inbox, processed } from "@/lib/data";
+import { Disclosure, RouteBadge, money, pct } from "@/components/ui";
+import { inbox, primaryEval, processed } from "@/lib/data";
 
 const START_HERE = [
   { id: "inv-007", route: "hold" as const, title: "New bank details on a known supplier", body: "The IBAN is valid but has never been on file." },
@@ -16,6 +16,15 @@ const DATA_SIDE = [
 
 export default function OverviewPage() {
   const byId = new Map(inbox.map((i) => [i.id, i]));
+  const e = primaryEval;
+  const fields = Object.values(e.perField).reduce((a, v) => a + v.total, 0);
+  const flags = inbox.reduce((a, i) => a + i.expected_flags.length, 0);
+  const figures = [
+    { value: pct(e.fieldAccuracy), label: `of ${fields} fields read correctly (${e.misses.length} wrong)` },
+    { value: `${Math.round(e.routeAccuracy * inbox.length)} / ${inbox.length}`, label: "documents routed to the right queue" },
+    { value: `${Math.round(e.flagRecall * flags)} / ${flags}`, label: "planted problems caught" },
+    { value: `${(e.medianLatencyMs / 1000).toFixed(1)} s`, label: "median time per document" },
+  ];
   return (
     <div className="space-y-14">
       <section className="max-w-2xl pt-2">
@@ -31,6 +40,24 @@ export default function OverviewPage() {
           <Link href="/try" className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-ink/85">Run a document yourself</Link>
           <Link href="/data-model" className="rounded-md border border-line bg-card px-4 py-2 text-sm font-medium hover:border-ink/40">See the data model</Link>
         </div>
+      </section>
+
+      <section aria-labelledby="measured">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h2 id="measured" className="text-sm font-medium text-muted">
+            Measured on {inbox.length} synthetic documents, with <span className="font-mono text-xs">{e.model}</span>
+          </h2>
+          <Link href="/accuracy" className="text-sm text-accent hover:underline underline-offset-4">Every miss, and two other models</Link>
+        </div>
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+          {figures.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse bg-card px-5 py-4">
+              <dt className="mt-1 text-sm text-muted leading-snug">{f.label}</dt>
+              <dd className="num text-2xl font-semibold tracking-tight">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-xs text-muted">Twelve documents show how the pipeline behaves. They are not a benchmark.</p>
       </section>
 
       <section>

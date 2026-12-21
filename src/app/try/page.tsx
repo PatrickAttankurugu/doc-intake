@@ -1,6 +1,6 @@
 import { TryClient, type Sample } from "./try-client";
 
-export const metadata = { title: "Try it · Intake" };
+export const metadata = { title: "Try it" };
 
 const SAMPLES: Sample[] = [
   { id: "inv-001", file: "/docs/inv-001.jpg", title: "Invoice with QR-bill", note: "Known supplier, German" },
@@ -21,7 +21,9 @@ export default function TryPage() {
           first arrived.
         </p>
         <p className="mt-3 text-xs text-muted">
-          Files are sent to the Anthropic API for extraction and are not stored by this site.
+          Files are sent to the Anthropic API for extraction and are not stored by this site. Do not upload a document
+          you are not free to share. If the live model is unavailable, the four inbox documents still run from their
+          stored model output and are labelled as such.
         </p>
       </section>
       <TryClient samples={SAMPLES} />
